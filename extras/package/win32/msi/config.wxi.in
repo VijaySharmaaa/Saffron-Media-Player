@@ -9,7 +9,7 @@
 
     <?define VerMajor = "@SAFFRON_VERSION_MAJOR@" ?>
     <?define VerMinor = "@SAFFRON_VERSION_MINOR@" ?>
-    <?define VerPatch = "0" ?>
+    <?define VerPatch = "@SAFFRON_VERSION_REVISION@" ?>
     <?define VerExtra = "0" ?>
     <?define Version = "$(var.VerMajor).$(var.VerMinor).$(var.VerPatch)" ?>
     <?define VersionLong = "$(var.Version).$(var.VerExtra)" ?>

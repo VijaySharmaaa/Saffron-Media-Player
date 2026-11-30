@@ -33,10 +33,19 @@
 #include "util/qvlcframe.hpp"
 #include "util/singleton.hpp"
 #include "ui/about.h"
-#include "ui/update.h"
+
+#include <QUrl>
+
+#include <vlc_interrupt.h>
+
+#include <atomic>
 
 class QEvent;
+class QLabel;
+class QProgressBar;
+class QPushButton;
 class QTextBrowser;
+class QTimer;
 
 class HelpDialog : public QVLCFrame, public Singleton<HelpDialog>
 {
@@ -77,32 +86,72 @@ private slots:
     void showCredit();
 };
 
-#if defined(UPDATE_CHECK)
-
-class UpdateDialog : public QVLCFrame, public Singleton<UpdateDialog>
+class UpdateDialog : public QVLCDialog, public Singleton<UpdateDialog>
 {
     Q_OBJECT
 public:
-    static const QEvent::Type UDOkEvent;
-    static const QEvent::Type UDErrorEvent;
-    void updateNotify( bool );
+    static void checkAtStart( intf_thread_t * );
+    void checkNow();
 
 private:
+    enum Job { Lookup, Installer, Sums };
+    enum Action { Retry, Download, OpenPage, Install };
+    enum State { Message, Available, Downloading, Ready };
+
     UpdateDialog( intf_thread_t * );
     virtual ~UpdateDialog();
+    void check();
+    bool startFetch( const QByteArray &url, qint64 limit, FILE *file );
+    void lookedUp( const QByteArray &json, bool ok );
+    void startDownload();
+    void downloaded( const QByteArray &digest, bool ok );
+    void verified( const QByteArray &sums, bool ok );
+    void downloadFailed( const QString &why );
+    void cancelDownload();
+    void dropPartial();
+    QString partPath() const;
+    void showState( const QString &title, const QString &detail );
+    void showAvailable( const QString &note );
+    void showPrimary( Action, const QString &text, const QString &tip = QString() );
 
-    Ui::updateWidget ui;
-    update_t *p_update;
-    void customEvent( QEvent * ) override;
-    bool b_checked;
+    /* one fetch at a time on a VLC thread (QThread clashes with vlc_threads.h
+     * here): the release JSON, the installer or SHA256SUMS.txt; its
+     * interrupt context ends it on a stall, Cancel or close */
+    static void *fetchThread( void * );
+    vlc_thread_t thread;
+    vlc_interrupt_t *ctx; /* non-NULL while a fetch runs */
+    /* what the worker read so far, and when its last bytes came (mdate) */
+    std::atomic<qint64> received;
+    std::atomic<mtime_t> lastData;
+    QByteArray url;
+    qint64 limit;
+    FILE *file; /* the installer being written, or NULL */
+    Job job;
+    Action action; /* of the primary button */
+    State state;
+    bool cancelled;
+    bool manual;
+    QTimer *tick; /* progress and the stall check, while a fetch runs */
+    QLabel *title, *detail, *notes;
+    QProgressBar *progress;
+    QPushButton *primary, *folderButton, *closeButton;
+    QUrl releaseUrl;
+    QString releaseTag, aboutText;
+    QString assetName, filePath;
+    QByteArray assetUrl, sumsUrl, digest;
+    qint64 assetSize;
 
 private slots:
-    void close() Q_DECL_OVERRIDE { toggleVisible(); }
+    void fetched( const QByteArray &data, bool ok );
+    void ticked();
+    void primaryClicked();
+    void closeClicked();
+    void showInFolder();
 
-    void UpdateOrDownload();
+protected:
+    void hideEvent( QHideEvent * ) Q_DECL_OVERRIDE;
 
     friend class    Singleton<UpdateDialog>;
 };
-#endif
 
 #endif

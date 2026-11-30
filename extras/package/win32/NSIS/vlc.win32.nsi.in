@@ -238,6 +238,15 @@ RequestExecutionLevel admin
   !insertmacro MUI_LANGUAGE "Vietnamese"
   !insertmacro LANGFILE_INCLUDE_WITHDEFAULT "VietnameseExtra.nsh" ${VLC_LANGFILE_FALLBACK}
 
+; Version information of the installer itself (its Properties > Details)
+  VIProductVersion @SAFFRON_VERSION_MAJOR@.@SAFFRON_VERSION_MINOR@.@SAFFRON_VERSION_REVISION@.0
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "${PRODUCT_NAME}"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "${PRODUCT_PUBLISHER}"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "Saffron media player installer"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${VERSION}"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${PRODUCT_VERSION}"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "Copyright ${U+00A9} @COPYRIGHT_YEARS@ VideoLAN and VLC Authors; Saffron changes Copyright ${U+00A9} Vijay Sharma"
+
 ; Reserve files for solid compression
   !insertmacro MUI_RESERVEFILE_LANGDLL
 

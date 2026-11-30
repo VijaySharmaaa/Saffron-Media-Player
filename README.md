@@ -17,8 +17,8 @@ Options, command-line switches and hotkeys are the same as in the upstream
 
 ## Download
 
-Get the installer (`saffron-1.0-win64.exe`) or the portable archive
-(`saffron-1.0-win64.zip` or `.7z`) from
+Get the installer (`saffron-1.0.1-win64.exe`) or the portable archive
+(`saffron-1.0.1-win64.zip` or `.7z`) from
 [GitHub Releases](https://github.com/VijaySharmaaa/Saffron-Media-Player/releases).
 Each release also carries the full source code of that version and of the
 third-party libraries it is built with.
@@ -58,13 +58,13 @@ WSL 2 on Windows), inside the upstream Windows build image for the 3.0 branch.
    make -C win64 package-win-common
    ```
 
-   The runnable program is `win64/saffron-1.0/saffron.exe`. Run it with `-vvv`
+   The runnable program is `win64/saffron-1.0.1/saffron.exe`. Run it with `-vvv`
    to see detailed messages.
 
 4. To make the installer, run `make -C win64 package-win32-exe`; it writes
-   `win64/saffron-1.0-win64.exe`. `make -C win64 package-win32-zip` and
-   `package-win32-7zip` make the portable archives `saffron-1.0-win64.zip` and
-   `.7z`, which unpack to a `saffron-1.0` folder.
+   `win64/saffron-1.0.1-win64.exe`. `make -C win64 package-win32-zip` and
+   `package-win32-7zip` make the portable archives `saffron-1.0.1-win64.zip` and
+   `.7z`, which unpack to a `saffron-1.0.1` folder.
 
 ## Licence
 

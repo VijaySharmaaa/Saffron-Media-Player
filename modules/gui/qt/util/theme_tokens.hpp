@@ -402,10 +402,12 @@ namespace RedesignTokens
         static const int ContentPadY = 28, ContentPadX = 32, HeaderBelow = 16;
         /* not in tokens.json: below Cancel and Save, as much as above them */
         static const int FooterBelow = 16;
-        static const int ContentMaxW = 720;   /* the prototype's max-width */
-        /* not in tokens.json: when the page is narrower than the column,
-         * the column leaves this much before a section's scroll bar */
+        /* not in tokens.json: the content column leaves this much before
+         * a section's scroll bar */
         static const int ScrollGap = 8;
+        /* a row's description and notes wrap at this width, a readable
+         * line, while the row fills the page */
+        static const int DescMaxW = 760;
         /* the card and its rows */
         static const int CardRadius = 8, RowMinH = 60, RowPadX = 18, RowPadY = 12;
         static const int RowGap = 20, DescGap = 3, ButtonGap = 8;
@@ -587,6 +589,26 @@ namespace RedesignTokens
          * value rows with a hairline between them */
         static const int InfoKeyW = 170, InfoKeyGap = 12, InfoRowPadX = 12, InfoRowPadY = 8;
         static const int InfoGroupGap = 16, InfoHeadingBelow = 6;
+    }
+}
+
+/* Saffron update check */
+namespace RedesignTokens
+{
+    namespace Dialogs
+    {
+        /* not in tokens.json: the release lookup (a JSON of a few KB) gives
+         * up past this size; the notes show this many lines */
+        static const int UpdateMaxBytes = 256 * 1024;
+        static const int UpdateNotesLines = 8;
+        /* a fetch gives up when its first byte (name lookup, connection, TLS
+         * and redirects) takes UpdateConnectMs, or when no byte comes for
+         * UpdateStallMs after that; checked and shown every UpdateTickMs */
+        static const int UpdateConnectMs = 30000, UpdateStallMs = 15000;
+        static const int UpdateTickMs = 1000;
+        /* the installer: at most this big (and never more than the release
+         * declares) */
+        static const int UpdateMaxInstaller = 512 * 1024 * 1024;
     }
 }
 

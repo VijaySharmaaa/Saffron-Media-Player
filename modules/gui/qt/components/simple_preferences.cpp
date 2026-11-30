@@ -866,17 +866,12 @@ SPrefsPanel::SPrefsPanel( intf_thread_t *_p_intf, QWidget *_parent,
             CONFIG_BOOL( "metadata-network-access", MetadataNetworkAccessMode );
 
             /* UPDATE options */
-#ifdef UPDATE_CHECK
-            CONFIG_BOOL( "qt-updates-notif", updatesBox );
-            CONFIG_GENERIC_NO_BOOL( "qt-updates-days", Integer, NULL,
+            CONFIG_BOOL( "qt-update-check", updatesBox );
+            CONFIG_GENERIC_NO_BOOL( "qt-update-check-days", Integer, NULL,
                     updatesDays );
             ui.updatesDays->setEnabled( ui.updatesBox->isChecked() );
             connect( ui.updatesBox, &QCheckBox::toggled,
                      ui.updatesDays, &QSpinBox::setEnabled );
-#else
-            ui.updatesBox->hide();
-            ui.updatesDays->hide();
-#endif
             /* ONE INSTANCE options */
 #if !defined( _WIN32 ) && !defined(__APPLE__) && !defined(__OS2__)
             if( !module_exists( "dbus" ) )

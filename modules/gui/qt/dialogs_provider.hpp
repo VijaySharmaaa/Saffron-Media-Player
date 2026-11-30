@@ -148,9 +148,7 @@ public slots:
     void vlmDialog();
 #endif
     void helpDialog();
-#if defined(UPDATE_CHECK)
     void updateDialog();
-#endif
     void aboutDialog();
     void gotoTimeDialog();
     void podcastConfigureDialog();

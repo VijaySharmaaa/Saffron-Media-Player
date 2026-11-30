@@ -100,9 +100,6 @@ DialogsProvider::~DialogsProvider()
     VLMDialog::killInstance();
 #endif
     HelpDialog::killInstance();
-#ifdef UPDATE_CHECK
-    UpdateDialog::killInstance();
-#endif
     PluginDialog::killInstance();
     EpgDialog::killInstance();
 
@@ -225,10 +222,8 @@ void DialogsProvider::customEvent( QEvent *event )
         case INTF_DIALOG_WIZARD:
         case INTF_DIALOG_STREAMWIZARD:
             openAndStreamingDialogs(); break;
-#ifdef UPDATE_CHECK
         case INTF_DIALOG_UPDATEVLC:
             updateDialog(); break;
-#endif
         case INTF_DIALOG_EXIT:
             quit(); break;
         default:
@@ -333,12 +328,10 @@ void DialogsProvider::helpDialog()
     HelpDialog::getInstance( p_intf )->toggleVisible();
 }
 
-#ifdef UPDATE_CHECK
 void DialogsProvider::updateDialog()
 {
-    UpdateDialog::getInstance( p_intf )->toggleVisible();
+    UpdateDialog::getInstance( p_intf )->checkNow();
 }
-#endif
 
 void DialogsProvider::aboutDialog()
 {

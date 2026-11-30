@@ -40,10 +40,6 @@ libqt_plugin_la_LIBADD += $(LIBCOM) -lcomctl32 -luuid
 # the Qt version the build found
 libqt_plugin_la_CPPFLAGS += '-DVLC_QT_WSI_H=<QtGui/$(QT_VERSION)/QtGui/qpa/qwindowsysteminterface.h>'
 endif
-if UPDATE_CHECK
-libqt_plugin_la_CPPFLAGS += -DUPDATE_CHECK
-endif
-
 if HAVE_QT_GUI_PRIVATE
 libqt_plugin_la_CPPFLAGS += -DQT_GUI_PRIVATE $(QT_GUI_PRIVATE_CFLAGS)
 endif
@@ -302,7 +298,6 @@ nodist_libqt_plugin_la_SOURCES += \
 	gui/qt/ui/streampanel.h \
 	gui/qt/ui/messages_panel.h \
 	gui/qt/ui/about.h \
-	gui/qt/ui/update.h \
 	gui/qt/ui/fingerprintdialog.h \
 	gui/qt/ui/sout.h
 
@@ -341,7 +336,6 @@ libqt_plugin_la_UI = \
 	gui/qt/ui/streampanel.ui \
 	gui/qt/ui/messages_panel.ui \
 	gui/qt/ui/about.ui \
-	gui/qt/ui/update.ui \
 	gui/qt/ui/sout.ui \
 	gui/qt/ui/vlm.ui \
 	gui/qt/ui/fingerprintdialog.ui

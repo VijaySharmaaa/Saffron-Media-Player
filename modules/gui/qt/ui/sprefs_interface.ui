@@ -500,7 +500,7 @@
       <item row="0" column="0">
        <widget class="QCheckBox" name="updatesBox">
         <property name="text">
-         <string>Activate updates notifier</string>
+         <string>Check for Saffron updates automatically</string>
         </property>
        </widget>
       </item>

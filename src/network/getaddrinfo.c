@@ -120,7 +120,100 @@ int vlc_getaddrinfo (const char *node, unsigned port,
     return getaddrinfo (node, servname, hints, res);
 }
 
-#if defined (_WIN32) || defined (__OS2__) \
+#if defined (_WIN32)
+# include <vlc_atomic.h>
+# include <vlc_interrupt.h>
+# include "libvlc.h"
+
+/* Windows cannot interrupt getaddrinfo(). It runs on a detached thread that
+ * owns copies of its inputs and touches nothing else, so an interrupted
+ * caller returns at once; whichever side ends last frees the request.
+ * shortcut: the thread runs code of this library, so a program that unloads
+ * libvlc while a lookup is still out may crash; switch to GetAddrInfoExW with
+ * GetAddrInfoExCancel (Windows 8 and later) if LibVLC is embedded that way. */
+struct vlc_gai_req
+{
+    atomic_uint refs;
+    vlc_sem_t done;
+    struct addrinfo hints, *result;
+    bool has_hints, has_node;
+    unsigned port;
+    int error;
+    char node[];
+};
+
+static void vlc_gai_release(struct vlc_gai_req *req)
+{
+    if (atomic_fetch_sub(&req->refs, 1) != 1)
+        return;
+    if (req->result != NULL)
+        freeaddrinfo(req->result); /* the caller gave up on it */
+    vlc_sem_destroy(&req->done);
+    free(req);
+}
+
+static void *vlc_gai_thread(void *data)
+{
+    struct vlc_gai_req *req = data;
+
+    req->error = vlc_getaddrinfo(req->has_node ? req->node : NULL, req->port,
+                                 req->has_hints ? &req->hints : NULL,
+                                 &req->result);
+    if (req->error != 0)
+        req->result = NULL;
+    vlc_sem_post(&req->done);
+    vlc_gai_release(req);
+    return NULL;
+}
+
+int vlc_getaddrinfo_i11e(const char *node, unsigned port,
+                         const struct addrinfo *hints, struct addrinfo **res)
+{
+    /* an interruption wakes one wait only: a killed caller (say, trying the
+     * next access module) must not start another lookup */
+    if (vlc_killed())
+        return EAI_AGAIN;
+
+    size_t len = node != NULL ? strlen(node) + 1 : 1;
+    struct vlc_gai_req *req = malloc(sizeof (*req) + len);
+    if (req == NULL)
+        return EAI_MEMORY;
+
+    atomic_init(&req->refs, 2);
+    vlc_sem_init(&req->done, 0);
+    req->has_node = node != NULL;
+    memcpy(req->node, node != NULL ? node : "", len);
+    req->has_hints = hints != NULL;
+    if (hints != NULL)
+    {   /* only the flags, family, socket type and protocol are inputs */
+        req->hints = *hints;
+        req->hints.ai_addrlen = 0;
+        req->hints.ai_canonname = NULL;
+        req->hints.ai_addr = NULL;
+        req->hints.ai_next = NULL;
+    }
+    req->result = NULL;
+    req->port = port;
+    req->error = EAI_AGAIN;
+
+    if (vlc_clone_detach(NULL, vlc_gai_thread, req, VLC_THREAD_PRIORITY_LOW))
+    {
+        vlc_sem_destroy(&req->done);
+        free(req);
+        return EAI_AGAIN;
+    }
+
+    int val = EAI_AGAIN;
+    if (vlc_sem_wait_i11e(&req->done) == 0)
+    {   /* posted by the thread, after it set the error and result */
+        val = req->error;
+        *res = req->result;
+        req->result = NULL;
+    }
+    vlc_gai_release(req);
+    return val;
+}
+#elif defined (__OS2__) \
  || defined (__ANDROID__) || defined (__APPLE__) \
  || defined (__native_client__)
 #warning vlc_getaddr_info_i11e() not implemented!

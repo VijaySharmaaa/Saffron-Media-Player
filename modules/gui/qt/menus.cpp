@@ -877,10 +877,8 @@ QMenu *VLCMenuBar::HelpMenu( QWidget *parent )
     QMenu *menu = new QMenu( parent );
     addDPStaticEntry( menu, qtr( "&Help" ) ,
         RedesignIcons::MenuHelp, SLOT( helpDialog() ), "F1" );
-#ifdef UPDATE_CHECK
     addDPStaticEntry( menu, qtr( "Check for &Updates..." ) , RedesignIcons::MenuUpdates,
                       SLOT( updateDialog() ) );
-#endif
     menu->addSeparator();
     addDPStaticEntry( menu, qtr( I_MENU_ABOUT ), RedesignIcons::MenuAbout,
             SLOT( aboutDialog() ), "Shift+F1", QAction::AboutRole );

@@ -66,16 +66,36 @@ const PrefsPage::Section PrefsPage::sections[] = {
     { N_( "Advanced" ),  RedesignIcons::IconPrefAdvanced },
 };
 
+/* A description or note under a row's name: it wraps at a readable width
+ * while the row, and its control at the end, fill the page. In a line of
+ * its own, as a vertical box would give it the row's width (and the height
+ * for that width) whatever its maximum */
+static void addDescription( QVBoxLayout *text, QLabel *label )
+{
+    label->setProperty( "role", "hint" );
+    label->setFont( Theme::instance()->font( Theme::Meta ) );
+    label->setWordWrap( true );
+    label->setMaximumWidth( Theme::instance()->px( Prefs::DescMaxW ) );
+    QHBoxLayout *line = new QHBoxLayout;
+    line->setSpacing( 0 );
+    line->addWidget( label, 1 );
+    line->addStretch();
+    text->addLayout( line );
+}
+
 /* A row of a card; the rows after the first draw a hairline above them */
 static QFrame *cardRow( QLabel *name, const QString &desc,
                         const QList<QWidget *> &controls, bool first )
 {
     const Theme *t = Theme::instance();
     const int padX = t->px( Prefs::RowPadX ), padY = t->px( Prefs::RowPadY );
-    QFrame *row = ::cardRow( name, desc, controls, first ? "prefsRow" : "prefsRowNext",
+    QFrame *row = ::cardRow( name, QString(), controls, first ? "prefsRow" : "prefsRowNext",
                              QMargins( padX, padY, padX, padY ), t->px( Prefs::RowGap ),
                              t->px( Prefs::DescGap ), t->px( Prefs::ButtonGap ) );
     row->setMinimumHeight( t->px( Prefs::RowMinH ) );
+    if( !desc.isEmpty() )
+        addDescription( static_cast<QVBoxLayout *>( row->layout()->itemAt( 0 )->layout() ),
+                        new QLabel( desc ) );
     return row;
 }
 
@@ -419,13 +439,9 @@ static QFrame *buildRow( const Row &r, const QString &orphan, bool first, QList<
         text->insertWidget( 1 + i, below[i], 0, Qt::AlignLeading );
         addFocus( below[i], order );
     }
+    /* word wrapped: a one-line link would set the page's width */
     foreach( QLabel *note, r.notes )
-    {
-        note->setProperty( "role", "hint" );
-        note->setWordWrap( true );  /* a one-line link would set the page's width */
-        note->setFont( Theme::instance()->font( Theme::Meta ) );
-        text->addWidget( note );
-    }
+        addDescription( text, note );
     new RowFollower( r.lead, row, toggle ? name : NULL );
     if( hidden )
         row->hide();
@@ -581,14 +597,13 @@ static void toRows( QWidget *box, const QString &orphan, bool inCard, bool place
         layout->addStretch( 1 );
 }
 
-/* the prototype's content column: the sections' forms, Advanced and the
- * Cancel/Save row share its edges; a page narrower than the column keeps
- * room for a form's scroll bar, shown or not */
+/* the content column: the sections' forms, Advanced and the Cancel/Save
+ * row share its edges and fill the page's width, less room for a form's
+ * scroll bar, shown or not, so the bar sits at the content's edge */
 static int columnWidth( const QWidget *stack )
 {
     const Theme *t = Theme::instance();
-    return qMin( t->px( Prefs::ContentMaxW ),
-                 stack->width() - t->px( Size::ScrollBarW ) - t->px( Prefs::ScrollGap ) );
+    return stack->width() - t->px( Size::ScrollBarW ) - t->px( Prefs::ScrollGap );
 }
 
 PrefsPage::PrefsPage( intf_thread_t *_p_intf, QWidget *_tabAnchor )

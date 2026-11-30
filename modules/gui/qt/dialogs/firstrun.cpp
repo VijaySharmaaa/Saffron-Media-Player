@@ -40,9 +40,7 @@ FirstRun::FirstRun( QWidget *_p, intf_thread_t *_p_intf  )
 void FirstRun::save()
 {
     config_PutInt( p_intf,  "metadata-network-access", checkbox->isChecked() );
-#ifdef UPDATE_CHECK
-    config_PutInt( p_intf,  "qt-updates-notif", checkbox2->isChecked() );
-#endif
+    config_PutInt( p_intf,  "qt-update-check", checkbox2->isChecked() );
     config_PutInt( p_intf,  "qt-privacy-ask", 0 );
 
     /* FIXME Should not save here. This will not work as expected if another
@@ -96,11 +94,10 @@ void FirstRun::buildPrivDialog()
     checkbox->setChecked( true );
     optionsLayout->addWidget( checkbox, line++, 0 );
 
-#ifdef UPDATE_CHECK
-    checkbox2 = new QCheckBox( qtr( "Regularly check for Saffron updates" ) );
-    checkbox2->setChecked( true );
+    /* off unless ticked: the check asks GitHub, a third party */
+    checkbox2 = new QCheckBox( qtr( "Check for Saffron updates automatically" ) );
+    checkbox2->setChecked( var_InheritBool( p_intf, "qt-update-check" ) );
     optionsLayout->addWidget( checkbox2, line++, 0 );
-#endif
 
     QDialogButtonBox *buttonsBox = new QDialogButtonBox( this );
     buttonsBox->addButton( qtr( "Continue" ), QDialogButtonBox::AcceptRole );

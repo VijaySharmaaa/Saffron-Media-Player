@@ -29,7 +29,6 @@
 #define VLC_MODULE_LICENSE VLC_LICENSE_GPL_2_PLUS
 
 #include <QApplication>
-#include <QDate>
 #include <QMutex>
 
 #include "qt.hpp"
@@ -133,10 +132,10 @@ static void ShowDialog   ( intf_thread_t *, int, int, intf_dialog_args_t * );
                               "follows its changes; it is dark when the dark " \
                               "mode option is enabled." )
 
-#define UPDATER_TEXT N_( "Activate the updates availability notification" )
-#define UPDATER_LONGTEXT N_( "Activate the automatic notification of new " \
-                            "versions of the software. It runs once every " \
-                            "two weeks." )
+#define UPDATER_TEXT N_( "Check for Saffron updates automatically" )
+#define UPDATER_LONGTEXT N_( "At start, look up the latest Saffron release " \
+                            "on its website and say when a newer version " \
+                            "is available. Nothing is downloaded." )
 #define UPDATER_DAYS_TEXT N_("Number of days between two update checks")
 
 #define PRIVACY_TEXT N_( "Ask for network policy at start" )
@@ -288,16 +287,13 @@ vlc_module_begin ()
     add_integer( "qt-redesign-theme", Theme::FollowSystem, QT_THEME_TEXT, QT_THEME_LONGTEXT, false )
             change_integer_list( i_theme_list, psz_theme_list_text )
 
-#ifdef UPDATE_CHECK
-    add_bool( "qt-updates-notif", true, UPDATER_TEXT,
+    add_bool( "qt-update-check", false, UPDATER_TEXT,
               UPDATER_LONGTEXT, false )
-    add_integer_with_range( "qt-updates-days", 3, 0, 180,
+    add_integer_with_range( "qt-update-check-days", 3, 1, 365,
               UPDATER_DAYS_TEXT, UPDATER_DAYS_TEXT, false )
-#else
-    /* kept so command lines that still set them start */
+    /* the upstream updater's, kept so command lines that still set them start */
     add_obsolete_bool( "qt-updates-notif" )
     add_obsolete_integer( "qt-updates-days" )
-#endif
 
 #ifdef _WIN32
     add_bool( "qt-disable-volume-keys"             /* name */,
@@ -597,22 +593,6 @@ static void *ThreadPlatform( void *obj, char *platform_name )
     MainInputManager* mim = MainInputManager::getInstance( p_intf );
     mim->probeCurrentInput();
 
-#ifdef UPDATE_CHECK
-    /* Checking for VLC updates */
-    if( var_InheritBool( p_intf, "qt-updates-notif" ) &&
-        !var_InheritBool( p_intf, "qt-privacy-ask" ) )
-    {
-        int interval = var_InheritInteger( p_intf, "qt-updates-days" );
-        if( QDate::currentDate() >
-             getSettings()->value( "updatedate" ).toDate().addDays( interval ) )
-        {
-            /* The constructor of the update Dialog will do the 1st request */
-            UpdateDialog::getInstance( p_intf );
-            getSettings()->setValue( "updatedate", QDate::currentDate() );
-        }
-    }
-#endif
-
     /* Create the normal interface in non-DP mode */
     MainInterface *p_mi = NULL;
 
@@ -667,10 +647,16 @@ static void *ThreadPlatform( void *obj, char *platform_name )
     p_sys->filepath =
          getSettings()->value( "filedialog-path", homeUrl ).toUrl();
 
+    /* Saffron's release check, on a worker thread; shows only a newer version */
+    UpdateDialog::checkAtStart( p_intf );
+
     /* Launch */
     app.exec();
 
     msg_Dbg( p_intf, "QApp exec() finished" );
+    /* before the main window, its parent: it stops its worker first */
+    UpdateDialog::killInstance();
+
     if (p_mi != NULL)
     {
         var_Destroy( THEPL, "window" );

@@ -4,6 +4,23 @@ Saffron media player release notes
 Saffron media player is based on VLC media player 3.0.25. Unofficial; not
 affiliated with or endorsed by VideoLAN.
 
+Saffron 1.0.1 (based on VLC media player 3.0.25):
+-------------------------------------------------
+
+ * Help > Check for Updates looks up the latest Saffron release on GitHub
+   and says whether a newer version is available, with its notes
+ * Download fetches the release's installer into Downloads\Saffron, with
+   progress and Cancel, and checks it against the release's SHA256SUMS.txt;
+   a file that does not match is deleted. Install now then closes Saffron
+   and starts the installer; Show in folder opens it in File Explorer. A
+   release without an installer offers its release page instead
+ * Optional automatic check at start, off by default: ticked in the
+   first-run privacy dialog or in Preferences > Interface, at most once
+   every 3 days (configurable). It runs silently and shows a window only
+   when a newer version exists; Later stops it offering that version
+ * The setup program now carries its own version information (product,
+   publisher, version, copyright) in its file properties
+
 Saffron 1.0 (based on VLC media player 3.0.25):
 -----------------------------------------------
 

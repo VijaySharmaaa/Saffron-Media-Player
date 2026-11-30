@@ -15,8 +15,9 @@ file are kept.
 
 Main changes: a redesigned Windows interface (modules/gui/qt), the Saffron
 name and artwork, its own settings folder, registry keys and single-instance
-lock so it runs beside a VLC install, its own installers, and the files
-under extras/saffron (artwork sources and build helpers).
+lock so it runs beside a VLC install, its own installers, an update check
+against this project's releases, and the files under extras/saffron
+(artwork sources and build helpers).
 
 Files:
   M	INSTALL
@@ -642,7 +643,7 @@ Files:
   M	modules/gui/qt/ui/profiles.ui
   M	modules/gui/qt/ui/sprefs_interface.ui
   M	modules/gui/qt/ui/sprefs_video.ui
-  M	modules/gui/qt/ui/update.ui
+  D	modules/gui/qt/ui/update.ui
   M	modules/gui/qt/ui/video_effects.ui
   A	modules/gui/qt/util/breakpoints.cpp
   A	modules/gui/qt/util/breakpoints.hpp
@@ -873,6 +874,7 @@ Files:
   M	src/misc/image.c
   M	src/misc/messages.c
   M	src/misc/update.c
+  M	src/network/getaddrinfo.c
   M	src/network/httpd.c
   M	src/posix/specific.c
   M	src/stream_output/sdp.c
