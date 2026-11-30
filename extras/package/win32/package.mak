@@ -1,0 +1,251 @@
+if HAVE_WIN32
+BUILT_SOURCES_distclean += \
+	extras/package/win32/NSIS/vlc.win32.nsi extras/package/win32/NSIS/spad.nsi
+endif
+
+win32_destdir=@PACKAGE_DIR@
+win32_debugdir=$(abs_top_builddir)/symbols-$(VERSION)
+
+7Z_OPTS=-t7z -m0=lzma -mx=9 -mfb=64 -md=32m -ms=on
+
+# The cross build skips vlc-cache-gen (bin/Makefile.am), and only the NSIS
+# installer runs it, at install time. Build plugins/plugins.dat for the 7z
+# too, through wine when it is there. The cache is valid only for these exact
+# DLLs (path, size and mtime of each), so run it after the last change to them.
+# A DLL whose mtime does not match is loaded and probed again at start, like
+# without a cache, but logged as stale: the zips leave plugins.dat out, as
+# Windows' own unzip restores local 2-second DOS times, never the build's.
+# The wine prefix defaults to the build dir: HOME may not be ours in a container.
+# Some wine builds have no winscard.dll, so libaribcam_plugin.dll would not load
+# and miss the cache: a stand-in goes in the prefix (never in the package).
+win32_cachegen = \
+	rm -f "$(win32_destdir)/plugins/plugins.dat"; \
+	export WINEPREFIX="$${WINEPREFIX:-$(abs_top_builddir)/wineprefix}" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=;winscard=n"; \
+	if command -v wine >/dev/null 2>&1 && wineboot -i && \
+	   sys="$$WINEPREFIX/drive_c/windows/system32" && \
+	   { case "$(host_cpu)" in i?86) [ ! -d "$$WINEPREFIX/drive_c/windows/syswow64" ] || sys="$$WINEPREFIX/drive_c/windows/syswow64";; esac; } && \
+	   $(CC) -shared -s -o "$$sys/winscard.dll" "$(top_srcdir)/extras/package/win32/winscard-stub.c" && \
+	   wine "$(win32_destdir)/vlc-cache-gen$(EXEEXT)" "`winepath -w '$(win32_destdir)/plugins'`" ; then \
+	    echo "generated $(win32_destdir)/plugins/plugins.dat"; \
+	else \
+	    echo "no plugins.dat (wine missing or failed): on Windows run vlc-cache-gen.exe plugins in the package folder"; \
+	fi
+
+if HAVE_ARM64
+WINVERSION=saffron-$(SAFFRON_VERSION)-winarm64
+else
+if HAVE_WIN64
+WINVERSION=saffron-$(SAFFRON_VERSION)-win64
+else
+WINVERSION=saffron-$(SAFFRON_VERSION)-win32
+endif
+endif
+
+package-win-install:
+	$(MAKE) install
+	cp '$(DESTDIR)$(libdir)/libvlc.dll.a' '$(DESTDIR)$(libdir)/libvlc.lib'
+	cp '$(DESTDIR)$(libdir)/libvlccore.dll.a' '$(DESTDIR)$(libdir)/libvlccore.lib'
+if ENABLE_PDB
+	cp lib/.libs/libvlc.pdb '$(DESTDIR)$(bindir)'
+	cp src/.libs/libvlccore.pdb '$(DESTDIR)$(bindir)'
+	find '$(DESTDIR)$(libdir)/vlc/plugins' -name "*.dll" -exec sh -c "echo {} | sed -e 's@$(DESTDIR)$(libdir)/vlc/plugins/\(.*\)/\(.*\).dll@modules/.libs/\2.pdb $(DESTDIR)$(libdir)/vlc/plugins/\1@' | xargs -t cp " \;
+endif
+	touch $@
+
+package-win-sdk: package-win-install
+	mkdir -p "$(win32_destdir)/sdk/lib/"
+	cp -r $(prefix)/include "$(win32_destdir)/sdk"
+	cp -r $(prefix)/lib/pkgconfig "$(win32_destdir)/sdk/lib"
+	cp -rv $(prefix)/lib/libvlc.dll.a "$(win32_destdir)/sdk/lib/libvlc.lib"
+	cp -rv $(prefix)/lib/libvlccore.dll.a "$(win32_destdir)/sdk/lib/libvlccore.lib"
+	$(DLLTOOL) -D libvlc.dll -l "$(win32_destdir)/sdk/lib/libvlc.lib" -d "$(top_builddir)/lib/.libs/libvlc.dll.def"
+	echo "INPUT(libvlc.lib)" > "$(win32_destdir)/sdk/lib/vlc.lib"
+	$(DLLTOOL) -D libvlccore.dll -l "$(win32_destdir)/sdk/lib/libvlccore.lib" -d "$(top_builddir)/src/.libs/libvlccore.dll.def"
+	echo "INPUT(libvlccore.lib)" > "$(win32_destdir)/sdk/lib/vlccore.lib"
+
+package-win-common: package-win-install package-win-sdk
+# Executables, major libs
+	find $(prefix) -maxdepth 4 \( -name "*$(LIBEXT)" -o -name "*$(EXEEXT)" \) -exec cp {} "$(win32_destdir)/" \;
+# Built as vlc (plugin and data paths follow PACKAGE), shipped as saffron
+	mv -f "$(win32_destdir)/vlc$(EXEEXT)" "$(win32_destdir)/saffron$(EXEEXT)"
+
+# Text files, clean them from mail addresses
+	for file in AUTHORS THANKS ; \
+		do sed 's/@/_AT_/' < "$(srcdir)/$$file" > "$(win32_destdir)/$${file}.txt"; \
+	done
+	for file in NEWS COPYING README; \
+		do cp "$(srcdir)/$$file" "$(win32_destdir)/$${file}.txt"; \
+	done
+
+	cp $(srcdir)/share/icons/saffron.ico $(win32_destdir)
+	for plugindir in $(prefix)/lib/vlc/plugins/*/; do \
+		plugin_destdir="$(win32_destdir)/plugins/`basename $$plugindir`"; \
+		mkdir -p "$$plugin_destdir"; \
+		find "$$plugindir" -type f \( -not -name '*.la' -and -not -name '*.a' \) -exec cp -v "{}" "$$plugin_destdir" \; ;\
+	done
+	-cp -r $(prefix)/share/locale $(win32_destdir)
+
+# BD-J JAR
+	-cp $(CONTRIB_DIR)/share/java/libbluray*.jar $(win32_destdir)/plugins/access/
+
+if BUILD_LUA
+	mkdir -p $(win32_destdir)/lua/
+	cp -r $(prefix)/lib/vlc/lua/* $(win32_destdir)/lua/
+	cp -r $(prefix)/share/vlc/lua/* $(win32_destdir)/lua/
+endif
+
+if BUILD_SKINS
+	rm -fr $(win32_destdir)/skins
+	cp -r $(prefix)/share/vlc/skins2 $(win32_destdir)/skins
+endif
+
+# HRTF
+	cp -r $(srcdir)/share/hrtfs $(win32_destdir)/
+
+# Convert to DOS line endings
+	find $(win32_destdir) -type f \( -name "*xml" -or -name "*html" -or -name '*js' -or -name '*css' -or -name '*hosts' -or -iname '*txt' -or -name '*.cfg' -or -name '*.lua' \) -exec $(U2D) -q {} \;
+	$(win32_cachegen)
+
+package-win-strip: package-win-common
+	mkdir -p "$(win32_debugdir)"/
+	find $(win32_destdir) -type f \( -name '*$(LIBEXT)' -or -name '*$(EXEEXT)' \) | while read i; \
+	do if test -n "$$i" ; then \
+	    $(OBJCOPY) --only-keep-debug "$$i" "$(win32_debugdir)/`basename $$i.dbg`"; \
+	    $(OBJCOPY) --strip-all "$$i" ; \
+	    $(OBJCOPY) --add-gnu-debuglink="$(win32_debugdir)/`basename $$i.dbg`" "$$i" ; \
+	  fi ; \
+	done
+	$(win32_cachegen)
+
+$(win32_destdir)/NSIS/nsProcess.dll: extras/package/win32/NSIS/nsProcess/nsProcess.c extras/package/win32/NSIS/nsProcess/pluginapi.c
+	mkdir -p "$(win32_destdir)/NSIS/"
+if HAVE_WIN64
+	i686-w64-mingw32-gcc $^ -shared -o $@ -lole32 -static-libgcc -D_UNICODE=1 -DUNICODE=1
+	i686-w64-mingw32-strip $@
+else
+	$(CC) $^ -D_WIN32_IE=0x0601 -shared -o $@ -lole32 -static-libgcc -D_UNICODE=1 -DUNICODE=1
+	$(STRIP) $@
+endif
+
+package-win32-src: package-win-strip
+# Script installer
+	mkdir -p "$(win32_destdir)/NSIS/"
+	cp    $(top_builddir)/extras/package/win32/NSIS/vlc.win32.nsi "$(win32_destdir)/"
+	cp    $(top_builddir)/extras/package/win32/NSIS/spad.nsi      "$(win32_destdir)/"
+	cp -r $(srcdir)/extras/package/win32/NSIS/languages           "$(win32_destdir)/"
+	cp -r $(srcdir)/extras/package/win32/NSIS/helpers             "$(win32_destdir)/"
+	cp "$(top_srcdir)/extras/package/win32/NSIS/nsProcess.nsh" "$(win32_destdir)/NSIS/"
+	cp "$(top_srcdir)"/extras/package/win32/NSIS/saffron-branding*.bmp "$(win32_destdir)/NSIS/"
+
+package-win32-exe: package-win32-src $(win32_destdir)/NSIS/nsProcess.dll extras/package/win32/NSIS/vlc.win32.nsi
+# Create package
+	if makensis -VERSION >/dev/null 2>&1; then \
+	    MAKENSIS="makensis"; \
+	elif [ -x "$(PROGRAMFILES)/NSIS/makensis" ]; then \
+	    MAKENSIS="$(PROGRAMFILES)/NSIS/makensis"; \
+	else \
+	    echo 'Error: cannot locate makensis tool'; exit 1; \
+	fi; \
+	MAKENSIS_VERSION=`makensis -VERSION`; echo $${MAKENSIS_VERSION:1:1}; \
+	if [ $${MAKENSIS_VERSION:1:1} -lt 3 ]; then \
+	    echo 'Please update your nsis packager';\
+	    exit 1; \
+	fi; \
+	eval "$$MAKENSIS $(win32_destdir)/spad.nsi"; \
+	eval "$$MAKENSIS $(win32_destdir)/vlc.win32.nsi"
+
+package-win32-zip: package-win-strip
+	rm -f -- $(WINVERSION).zip
+	zip -r -9 $(WINVERSION).zip saffron-$(SAFFRON_VERSION) --exclude \*.nsi \*NSIS\* \*languages\* \*sdk\* \*helpers\* spad\* \*/plugins/plugins.dat
+
+package-win32-debug-zip: package-win-common
+	rm -f -- $(WINVERSION)-debug.zip
+	zip -r -9 $(WINVERSION)-debug.zip saffron-$(SAFFRON_VERSION) --exclude \*/plugins/plugins.dat
+
+package-win32-7zip: package-win-strip
+	7z a $(7Z_OPTS) $(WINVERSION).7z saffron-$(SAFFRON_VERSION)
+
+package-win32-debug-7zip: package-win-common
+	7z a $(7Z_OPTS) $(WINVERSION)-debug.7z saffron-$(SAFFRON_VERSION)
+
+package-win32-cleanup:
+	rm -Rf $(win32_destdir) $(win32_debugdir)
+
+package-win32: package-win32-zip package-win32-7zip package-win32-exe
+
+package-win32-debug: package-win32-debug-zip package-win32-debug-7zip
+
+package-win32-release: package-win32-src $(win32_destdir)/NSIS/nsProcess.dll package-win-sdk
+# No MSI sources: msi/*.wxs still carry VLC's names, keys and ActiveX plugin
+
+	7z a $(7Z_OPTS) $(WINVERSION)-release.7z $(win32_debugdir) "$(win32_destdir)/"
+
+#######
+# WinCE
+#######
+package-wince: package-win-strip
+	rm -f -- saffron-$(SAFFRON_VERSION)-wince.zip
+	zip -r -9 saffron-$(SAFFRON_VERSION)-wince.zip saffron-$(SAFFRON_VERSION)
+
+.PHONY: package-win-install package-win-common package-win-strip package-win32-src package-win32-exe package-win32-zip package-win32-debug-zip package-win32-7zip package-win32-debug-7zip package-win32-cleanup package-win32 package-win32-debug package-wince
+
+EXTRA_DIST += \
+	extras/package/win32/vlc.exe.manifest \
+	extras/package/win32/libvlc.dll.manifest \
+	extras/package/win32/configure.sh \
+	extras/package/win32/NSIS/vlc.win32.nsi.in \
+	extras/package/win32/NSIS/spad.nsi.in \
+	extras/package/win32/NSIS/saffron-branding.bmp \
+	extras/package/win32/NSIS/languages/AfrikaansExtra.nsh \
+	extras/package/win32/NSIS/languages/AlbanianExtra.nsh \
+	extras/package/win32/NSIS/languages/ArabicExtra.nsh \
+	extras/package/win32/NSIS/languages/AsturianExtra.nsh \
+	extras/package/win32/NSIS/languages/BasqueExtra.nsh \
+	extras/package/win32/NSIS/languages/BosnianExtra.nsh \
+	extras/package/win32/NSIS/languages/BretonExtra.nsh \
+	extras/package/win32/NSIS/languages/BulgarianExtra.nsh \
+	extras/package/win32/NSIS/languages/CatalanExtra.nsh \
+	extras/package/win32/NSIS/languages/CorsicanExtra.nsh \
+	extras/package/win32/NSIS/languages/CroatianExtra.nsh \
+	extras/package/win32/NSIS/languages/CzechExtra.nsh \
+	extras/package/win32/NSIS/languages/DanishExtra.nsh \
+	extras/package/win32/NSIS/languages/DutchExtra.nsh \
+	extras/package/win32/NSIS/languages/EnglishExtra.nsh \
+	extras/package/win32/NSIS/languages/EstonianExtra.nsh \
+	extras/package/win32/NSIS/languages/FinnishExtra.nsh \
+	extras/package/win32/NSIS/languages/FrenchExtra.nsh \
+	extras/package/win32/NSIS/languages/GalicianExtra.nsh \
+	extras/package/win32/NSIS/languages/GermanExtra.nsh \
+	extras/package/win32/NSIS/languages/GreekExtra.nsh \
+	extras/package/win32/NSIS/languages/HebrewExtra.nsh \
+	extras/package/win32/NSIS/languages/HungarianExtra.nsh \
+	extras/package/win32/NSIS/languages/IcelandicExtra.nsh \
+	extras/package/win32/NSIS/languages/IndonesianExtra.nsh \
+	extras/package/win32/NSIS/languages/ItalianExtra.nsh \
+	extras/package/win32/NSIS/languages/JapaneseExtra.nsh \
+	extras/package/win32/NSIS/languages/KhmerExtra.nsh \
+	extras/package/win32/NSIS/languages/KoreanExtra.nsh \
+	extras/package/win32/NSIS/languages/LatvianExtra.nsh \
+	extras/package/win32/NSIS/languages/LithuanianExtra.nsh \
+	extras/package/win32/NSIS/languages/MalayExtra.nsh \
+	extras/package/win32/NSIS/languages/MongolianExtra.nsh \
+	extras/package/win32/NSIS/languages/NorwegianExtra.nsh \
+	extras/package/win32/NSIS/languages/NorwegianNynorskExtra.nsh \
+	extras/package/win32/NSIS/languages/PolishExtra.nsh \
+	extras/package/win32/NSIS/languages/PortugueseExtra.nsh \
+	extras/package/win32/NSIS/languages/PortugueseBRExtra.nsh \
+	extras/package/win32/NSIS/languages/RomanianExtra.nsh \
+	extras/package/win32/NSIS/languages/RussianExtra.nsh \
+	extras/package/win32/NSIS/languages/ScotsGaelicExtra.nsh \
+	extras/package/win32/NSIS/languages/SerbianExtra.nsh \
+	extras/package/win32/NSIS/languages/SimpChineseExtra.nsh \
+	extras/package/win32/NSIS/languages/SlovakExtra.nsh \
+	extras/package/win32/NSIS/languages/SlovenianExtra.nsh \
+	extras/package/win32/NSIS/languages/SpanishExtra.nsh \
+	extras/package/win32/NSIS/languages/SwedishExtra.nsh \
+	extras/package/win32/NSIS/languages/ThaiExtra.nsh \
+	extras/package/win32/NSIS/languages/TradChineseExtra.nsh \
+	extras/package/win32/NSIS/languages/TurkishExtra.nsh \
+	extras/package/win32/NSIS/languages/UkrainianExtra.nsh \
+	extras/package/win32/NSIS/languages/UzbekExtra.nsh \
+	extras/package/win32/NSIS/languages/WelshExtra.nsh

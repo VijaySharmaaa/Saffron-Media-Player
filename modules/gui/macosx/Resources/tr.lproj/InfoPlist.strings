@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron, kullanıcının isteği üzerine kameraya erişmek istiyor.";
+"NSMicrophoneUsageDescription" = "Saffron, kullanıcının isteği üzerine mikrofona erişmek istiyor.";
+"NSAppleEventsUsageDescription" = "Saffron, dış ortam oynatıcıları duraklatmak ve oynatma istiyor.";
+"NSDesktopFolderUsageDescription" = "Saffron, kullanıcının isteği üzerine masaüstü klasörüne erişmek istiyor.";
+"NSDocumentsFolderUsageDescription" = "Saffron, kullanıcının isteği üzerine belgeler klasörüne erişmek istiyor.";
+"NSDownloadsFolderUsageDescription" = "Saffron, kullanıcının isteği üzerine indirmeler klasörüne erişmek istiyor.";
+"NSNetworkVolumesUsageDescription" = "Saffron, kullanıcının isteği üzerine ağ birimine erişmek istiyor.";
+"NSRemovableVolumesUsageDescription" = "Saffron, kullanıcının isteği üzerine çıkarılabilir bir birime erişmek istiyor.";

@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron ibɣa ad ikcem ɣer tkamirat akken i d-yessuter useqdac. ";
+"NSMicrophoneUsageDescription" = "Saffron ibɣa ad ikcem ɣer usawaḍ akken i d-yessuter useqdac. ";
+"NSAppleEventsUsageDescription" = "Saffron ibɣa ad iḥbes ad iɛawed ad isseddu imeɣriyen imidyaten izɣarayen. ";
+"NSDesktopFolderUsageDescription" = "Saffron ibɣa ad ikcem ɣer ukaram n uselkim akken i d-yessuter useqdac. ";
+"NSDocumentsFolderUsageDescription" = "Saffron ibɣa ad ikcem ɣer ukaram n yisemliyen akken i d-yessuter useqdac. ";
+"NSDownloadsFolderUsageDescription" = "Saffron ibɣa ad ikcem ɣer ukaram n yisadaren akken i d-yessuter useqdac. ";
+"NSNetworkVolumesUsageDescription" = "Saffron ibɣa ad ikcem ɣer ubleɣ n uzeṭṭa akken i t-id-yessuter useqdac. ";
+"NSRemovableVolumesUsageDescription" = "Saffron ibɣa ad ikcem ɣer ubleɣ yettwakkasen akken i d-yessuter useqdac. ";

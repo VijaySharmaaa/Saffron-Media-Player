@@ -1,0 +1,877 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="APPLICATIONFOLDER">
+            <Component Id='CompAudioFileAssociation' Guid='2002fc1b-ac31-4a7d-9f12-a1d10213b558'>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".3ga" Value="Saffron.3ga.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".3ga" Value="" Type="string" />
+                <ProgId Id='Saffron.3ga.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='3ga'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".669" Value="Saffron.669.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".669" Value="" Type="string" />
+                <ProgId Id='Saffron.669.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='669'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".a52" Value="Saffron.a52.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".a52" Value="" Type="string" />
+                <ProgId Id='Saffron.a52.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='a52'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".aac" Value="Saffron.aac.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".aac" Value="" Type="string" />
+                <ProgId Id='Saffron.aac.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='aac'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ac3" Value="Saffron.ac3.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ac3" Value="" Type="string" />
+                <ProgId Id='Saffron.ac3.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ac3'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".adt" Value="Saffron.adt.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".adt" Value="" Type="string" />
+                <ProgId Id='Saffron.adt.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='adt'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".adts" Value="Saffron.adts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".adts" Value="" Type="string" />
+                <ProgId Id='Saffron.adts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='adts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".aif" Value="Saffron.aif.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".aif" Value="" Type="string" />
+                <ProgId Id='Saffron.aif.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='aif'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".aifc" Value="Saffron.aifc.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".aifc" Value="" Type="string" />
+                <ProgId Id='Saffron.aifc.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='aifc'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".aiff" Value="Saffron.aiff.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".aiff" Value="" Type="string" />
+                <ProgId Id='Saffron.aiff.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='aiff'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".au" Value="Saffron.au.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".au" Value="" Type="string" />
+                <ProgId Id='Saffron.au.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='au'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".amr" Value="Saffron.amr.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".amr" Value="" Type="string" />
+                <ProgId Id='Saffron.amr.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='amr'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".aob" Value="Saffron.aob.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".aob" Value="" Type="string" />
+                <ProgId Id='Saffron.aob.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='aob'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ape" Value="Saffron.ape.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ape" Value="" Type="string" />
+                <ProgId Id='Saffron.ape.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ape'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".caf" Value="Saffron.caf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".caf" Value="" Type="string" />
+                <ProgId Id='Saffron.caf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='caf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".cda" Value="Saffron.cda.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".cda" Value="" Type="string" />
+                <ProgId Id='Saffron.cda.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='cda'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".dts" Value="Saffron.dts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".dts" Value="" Type="string" />
+                <ProgId Id='Saffron.dts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='dts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".flac" Value="Saffron.flac.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".flac" Value="" Type="string" />
+                <ProgId Id='Saffron.flac.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='flac'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".it" Value="Saffron.it.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".it" Value="" Type="string" />
+                <ProgId Id='Saffron.it.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='it'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m4a" Value="Saffron.m4a.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m4a" Value="" Type="string" />
+                <ProgId Id='Saffron.m4a.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m4a'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m4p" Value="Saffron.m4p.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m4p" Value="" Type="string" />
+                <ProgId Id='Saffron.m4p.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m4p'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mid" Value="Saffron.mid.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mid" Value="" Type="string" />
+                <ProgId Id='Saffron.mid.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mid'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mka" Value="Saffron.mka.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mka" Value="" Type="string" />
+                <ProgId Id='Saffron.mka.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mka'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mlp" Value="Saffron.mlp.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mlp" Value="" Type="string" />
+                <ProgId Id='Saffron.mlp.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mlp'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mod" Value="Saffron.mod.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mod" Value="" Type="string" />
+                <ProgId Id='Saffron.mod.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mod'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp1" Value="Saffron.mp1.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp1" Value="" Type="string" />
+                <ProgId Id='Saffron.mp1.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp1'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp3" Value="Saffron.mp3.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp3" Value="" Type="string" />
+                <ProgId Id='Saffron.mp3.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp3'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpc" Value="Saffron.mpc.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpc" Value="" Type="string" />
+                <ProgId Id='Saffron.mpc.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpc'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".oma" Value="Saffron.oma.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".oma" Value="" Type="string" />
+                <ProgId Id='Saffron.oma.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='oma'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".oga" Value="Saffron.oga.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".oga" Value="" Type="string" />
+                <ProgId Id='Saffron.oga.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='oga'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".qcp" Value="Saffron.qcp.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".qcp" Value="" Type="string" />
+                <ProgId Id='Saffron.qcp.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='qcp'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".rmi" Value="Saffron.rmi.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".rmi" Value="" Type="string" />
+                <ProgId Id='Saffron.rmi.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='rmi'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".snd" Value="Saffron.snd.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".snd" Value="" Type="string" />
+                <ProgId Id='Saffron.snd.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='snd'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".s3m" Value="Saffron.s3m.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".s3m" Value="" Type="string" />
+                <ProgId Id='Saffron.s3m.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='s3m'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".spx" Value="Saffron.spx.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".spx" Value="" Type="string" />
+                <ProgId Id='Saffron.spx.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='spx'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".tta" Value="Saffron.tta.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".tta" Value="" Type="string" />
+                <ProgId Id='Saffron.tta.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='tta'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".voc" Value="Saffron.voc.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".voc" Value="" Type="string" />
+                <ProgId Id='Saffron.voc.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='voc'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".vqf" Value="Saffron.vqf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".vqf" Value="" Type="string" />
+                <ProgId Id='Saffron.vqf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='vqf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".w64" Value="Saffron.w64.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".w64" Value="" Type="string" />
+                <ProgId Id='Saffron.w64.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='w64'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".wav" Value="Saffron.wav.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".wav" Value="" Type="string" />
+                <ProgId Id='Saffron.wav.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='wav'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".wma" Value="Saffron.wma.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".wma" Value="" Type="string" />
+                <ProgId Id='Saffron.wma.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='wma'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".wv" Value="Saffron.wv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".wv" Value="" Type="string" />
+                <ProgId Id='Saffron.wv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='wv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".xa" Value="Saffron.xa.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".xa" Value="" Type="string" />
+                <ProgId Id='Saffron.xa.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='xa'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".xm" Value="Saffron.xm.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".xm" Value="" Type="string" />
+                <ProgId Id='Saffron.xm.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='xm'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+            </Component>
+            <Component Id='CompVideoFileAssociation' Guid='7a0068e9-e9ef-4dac-ab83-daf43ac6600c'>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".3g2" Value="Saffron.3g2.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".3g2" Value="" Type="string" />
+                <ProgId Id='Saffron.3g2.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='3g2'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".3gp" Value="Saffron.3gp.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".3gp" Value="" Type="string" />
+                <ProgId Id='Saffron.3gp.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='3gp'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".3gp2" Value="Saffron.3gp2.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".3gp2" Value="" Type="string" />
+                <ProgId Id='Saffron.3gp2.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='3gp2'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".3gpp" Value="Saffron.3gpp.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".3gpp" Value="" Type="string" />
+                <ProgId Id='Saffron.3gpp.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='3gpp'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".amv" Value="Saffron.amv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".amv" Value="" Type="string" />
+                <ProgId Id='Saffron.amv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='amv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".asf" Value="Saffron.asf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".asf" Value="" Type="string" />
+                <ProgId Id='Saffron.asf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='asf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".avi" Value="Saffron.avi.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".avi" Value="" Type="string" />
+                <ProgId Id='Saffron.avi.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='avi'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".dav" Value="Saffron.dav.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".dav" Value="" Type="string" />
+                <ProgId Id='Saffron.dav.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='dav'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".divx" Value="Saffron.divx.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".divx" Value="" Type="string" />
+                <ProgId Id='Saffron.divx.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='divx'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".drc" Value="Saffron.drc.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".drc" Value="" Type="string" />
+                <ProgId Id='Saffron.drc.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='drc'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".dv" Value="Saffron.dv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".dv" Value="" Type="string" />
+                <ProgId Id='Saffron.dv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='dv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".f4v" Value="Saffron.f4v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".f4v" Value="" Type="string" />
+                <ProgId Id='Saffron.f4v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='f4v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".flv" Value="Saffron.flv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".flv" Value="" Type="string" />
+                <ProgId Id='Saffron.flv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='flv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".gxf" Value="Saffron.gxf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".gxf" Value="" Type="string" />
+                <ProgId Id='Saffron.gxf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='gxf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m1v" Value="Saffron.m1v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m1v" Value="" Type="string" />
+                <ProgId Id='Saffron.m1v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m1v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m2t" Value="Saffron.m2t.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m2t" Value="" Type="string" />
+                <ProgId Id='Saffron.m2t.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m2t'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m2v" Value="Saffron.m2v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m2v" Value="" Type="string" />
+                <ProgId Id='Saffron.m2v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m2v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m2ts" Value="Saffron.m2ts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m2ts" Value="" Type="string" />
+                <ProgId Id='Saffron.m2ts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m2ts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m4v" Value="Saffron.m4v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m4v" Value="" Type="string" />
+                <ProgId Id='Saffron.m4v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m4v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mkv" Value="Saffron.mkv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mkv" Value="" Type="string" />
+                <ProgId Id='Saffron.mkv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mkv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mov" Value="Saffron.mov.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mov" Value="" Type="string" />
+                <ProgId Id='Saffron.mov.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mov'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp2" Value="Saffron.mp2.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp2" Value="" Type="string" />
+                <ProgId Id='Saffron.mp2.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp2'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp2v" Value="Saffron.mp2v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp2v" Value="" Type="string" />
+                <ProgId Id='Saffron.mp2v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp2v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp4" Value="Saffron.mp4.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp4" Value="" Type="string" />
+                <ProgId Id='Saffron.mp4.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp4'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mp4v" Value="Saffron.mp4v.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mp4v" Value="" Type="string" />
+                <ProgId Id='Saffron.mp4v.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mp4v'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpa" Value="Saffron.mpa.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpa" Value="" Type="string" />
+                <ProgId Id='Saffron.mpa.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpa'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpe" Value="Saffron.mpe.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpe" Value="" Type="string" />
+                <ProgId Id='Saffron.mpe.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpe'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpeg" Value="Saffron.mpeg.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpeg" Value="" Type="string" />
+                <ProgId Id='Saffron.mpeg.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpeg'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpeg1" Value="Saffron.mpeg1.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpeg1" Value="" Type="string" />
+                <ProgId Id='Saffron.mpeg1.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpeg1'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpeg2" Value="Saffron.mpeg2.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpeg2" Value="" Type="string" />
+                <ProgId Id='Saffron.mpeg2.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpeg2'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpeg4" Value="Saffron.mpeg4.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpeg4" Value="" Type="string" />
+                <ProgId Id='Saffron.mpeg4.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpeg4'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpg" Value="Saffron.mpg.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpg" Value="" Type="string" />
+                <ProgId Id='Saffron.mpg.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpg'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mpv2" Value="Saffron.mpv2.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mpv2" Value="" Type="string" />
+                <ProgId Id='Saffron.mpv2.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mpv2'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mts" Value="Saffron.mts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mts" Value="" Type="string" />
+                <ProgId Id='Saffron.mts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mtv" Value="Saffron.mtv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mtv" Value="" Type="string" />
+                <ProgId Id='Saffron.mtv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mtv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".mxf" Value="Saffron.mxf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".mxf" Value="" Type="string" />
+                <ProgId Id='Saffron.mxf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='mxf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".nsv" Value="Saffron.nsv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".nsv" Value="" Type="string" />
+                <ProgId Id='Saffron.nsv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='nsv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".nuv" Value="Saffron.nuv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".nuv" Value="" Type="string" />
+                <ProgId Id='Saffron.nuv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='nuv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ogg" Value="Saffron.ogg.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ogg" Value="" Type="string" />
+                <ProgId Id='Saffron.ogg.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ogg'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ogm" Value="Saffron.ogm.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ogm" Value="" Type="string" />
+                <ProgId Id='Saffron.ogm.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ogm'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ogx" Value="Saffron.ogx.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ogx" Value="" Type="string" />
+                <ProgId Id='Saffron.ogx.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ogx'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ogv" Value="Saffron.ogv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ogv" Value="" Type="string" />
+                <ProgId Id='Saffron.ogv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ogv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".rec" Value="Saffron.rec.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".rec" Value="" Type="string" />
+                <ProgId Id='Saffron.rec.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='rec'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".rm" Value="Saffron.rm.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".rm" Value="" Type="string" />
+                <ProgId Id='Saffron.rm.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='rm'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".rmvb" Value="Saffron.rmvb.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".rmvb" Value="" Type="string" />
+                <ProgId Id='Saffron.rmvb.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='rmvb'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".tod" Value="Saffron.tod.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".tod" Value="" Type="string" />
+                <ProgId Id='Saffron.tod.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='tod'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ts" Value="Saffron.ts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ts" Value="" Type="string" />
+                <ProgId Id='Saffron.ts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".tts" Value="Saffron.tts.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".tts" Value="" Type="string" />
+                <ProgId Id='Saffron.tts.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='tts'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".vob" Value="Saffron.vob.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".vob" Value="" Type="string" />
+                <ProgId Id='Saffron.vob.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='vob'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".vro" Value="Saffron.vro.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".vro" Value="" Type="string" />
+                <ProgId Id='Saffron.vro.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='vro'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".webm" Value="Saffron.webm.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".webm" Value="" Type="string" />
+                <ProgId Id='Saffron.webm.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='webm'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".wmv" Value="Saffron.wmv.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".wmv" Value="" Type="string" />
+                <ProgId Id='Saffron.wmv.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='wmv'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+            </Component>
+            <Component Id='CompOtherFileAssociation' Guid='f1646cbf-6a80-48ad-95cc-175b03af22de'>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".asx" Value="Saffron.asx.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".asx" Value="" Type="string" />
+                <ProgId Id='Saffron.asx.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='asx'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".b4s" Value="Saffron.b4s.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".b4s" Value="" Type="string" />
+                <ProgId Id='Saffron.b4s.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='b4s'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".bin" Value="Saffron.bin.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".bin" Value="" Type="string" />
+                <ProgId Id='Saffron.bin.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='bin'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".cue" Value="Saffron.cue.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".cue" Value="" Type="string" />
+                <ProgId Id='Saffron.cue.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='cue'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ifo" Value="Saffron.ifo.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ifo" Value="" Type="string" />
+                <ProgId Id='Saffron.ifo.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ifo'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m3u" Value="Saffron.m3u.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m3u" Value="" Type="string" />
+                <ProgId Id='Saffron.m3u.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m3u'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".m3u8" Value="Saffron.m3u8.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".m3u8" Value="" Type="string" />
+                <ProgId Id='Saffron.m3u8.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='m3u8'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".pls" Value="Saffron.pls.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".pls" Value="" Type="string" />
+                <ProgId Id='Saffron.pls.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='pls'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".ram" Value="Saffron.ram.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".ram" Value="" Type="string" />
+                <ProgId Id='Saffron.ram.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='ram'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".sdp" Value="Saffron.sdp.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".sdp" Value="" Type="string" />
+                <ProgId Id='Saffron.sdp.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='sdp'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".vlc" Value="Saffron.vlc.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".vlc" Value="" Type="string" />
+                <ProgId Id='Saffron.vlc.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='vlc'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+                <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities\FileAssociations" Name=".xspf" Value="Saffron.xspf.Document" Type="string" />
+                <RegistryValue Root="HKCR" Key="Applications\saffron.exe\SupportedTypes" Name=".xspf" Value="" Type="string" />
+                <ProgId Id='Saffron.xspf.Document' Description='Video File' Icon='saffron.ico' Advertise='no'>
+                    <Extension Id='xspf'>
+                        <Verb Id='open' Command='Play with Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --no-playlist-enqueue &quot;%1&quot;" />
+                        <Verb Id='enqueue' Command='Enqueue in Saffron media player' TargetFile="saffron.exe" Argument="--started-from-file --playlist-enqueue &quot;%1&quot;" />
+                    </Extension>
+                </ProgId>
+            </Component>
+        </DirectoryRef>
+    </Fragment>
+</Wix>

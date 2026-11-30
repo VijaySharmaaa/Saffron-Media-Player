@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="tile"><rect width="100" height="100" rx="22"/></clipPath>
+    <pattern id="hz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#FF8A1F"/><rect width="6.5" height="16" fill="#141413"/>
+    </pattern>
+    <linearGradient id="tileFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22201F"/><stop offset="1" stop-color="#121110"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#F25A4F"/><stop offset="0.55" stop-color="#D42A2F"/><stop offset="1" stop-color="#9E141B"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2DED8"/>
+    </linearGradient>
+    <radialGradient id="pom" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#F1EEEA"/><stop offset="1" stop-color="#D3CEC7"/>
+    </radialGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6DFE8"/>
+    </linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.3" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <g id="flake" stroke="#FFFFFF" stroke-linecap="round" fill="none">
+      <path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3" stroke-width="1.2"/>
+      <path d="M-1.6 -4.6L0 -3.2L1.6 -4.6M-1.6 4.6L0 3.2L1.6 4.6" stroke-width="0.9"/>
+    </g>
+  </defs>
+
+  <rect width="100" height="100" rx="22" fill="url(#tileFill)"/>
+  <g clip-path="url(#tile)">
+    <!-- falling snow -->
+    <g fill="#FFFFFF">
+      <circle cx="74" cy="34" r="1.2" opacity="0.75"/><circle cx="90" cy="46" r="1" opacity="0.6"/>
+      <circle cx="12" cy="44" r="1.1" opacity="0.6"/><circle cx="20" cy="62" r="0.9" opacity="0.5"/>
+      <circle cx="86" cy="64" r="1.3" opacity="0.7"/><circle cx="66" cy="12" r="0.9" opacity="0.6"/>
+      <circle cx="10" cy="14" r="1" opacity="0.5"/>
+    </g>
+    <use href="#flake" transform="translate(84 18)"/>
+    <use href="#flake" transform="translate(93 33) scale(0.55)" opacity="0.85"/>
+    <use href="#flake" transform="translate(13 76) scale(0.5)" opacity="0.7"/>
+
+    <!-- the mark -->
+    <path d="M34 24 L78 50 L34 76 Z" fill="url(#hz)" stroke="#FF8A1F" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- snow drift -->
+    <path d="M-2 89 C 12 81, 28 80.5, 44 87.5 C 58 81, 78 78.5, 102 85.5 L102 102 L-2 102 Z" fill="url(#snow)"/>
+    <path d="M-2 89 C 12 81, 28 80.5, 44 87.5 C 58 81, 78 78.5, 102 85.5" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.9"/>
+  </g>
+
+  <!-- winter hat on the top vertex -->
+  <g filter="url(#lift)">
+    <path d="M19.5 29.8 C 20.8 18, 28.6 8.2, 40.6 6.4 C 50.8 4.9, 59.6 9.6, 62.8 17.6 C 63.9 20.7, 61.2 23.4, 58.4 21.8 C 55.6 17, 51 13.8, 46.2 14.1 C 47.3 18.6, 48.8 22.5, 50.8 25.9 Z" fill="url(#hat)"/>
+    <path d="M40.6 6.4 C 44.6 11.2, 47.2 17.6, 50.8 25.9" fill="none" stroke="#7E0F15" stroke-opacity="0.35" stroke-width="1.3"/>
+    <path d="M25.6 22.6 C 27.6 15.6, 32.4 10.6, 38.6 8.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.8" stroke-linecap="round"/>
+    <g transform="rotate(-8 35 27.6)">
+      <rect x="16" y="22.6" width="38.5" height="10" rx="5" fill="url(#fur)"/>
+      <g fill="#FFFFFF">
+        <circle cx="19.5" cy="23.6" r="2.6"/><circle cx="24.5" cy="23" r="2.8"/><circle cx="29.8" cy="23.3" r="2.6"/>
+        <circle cx="35" cy="22.9" r="2.8"/><circle cx="40.2" cy="23.3" r="2.6"/><circle cx="45.4" cy="23" r="2.8"/>
+        <circle cx="50.6" cy="23.5" r="2.5"/>
+      </g>
+      <g fill="#E6E2DC">
+        <circle cx="21" cy="31.8" r="2.2"/><circle cx="27" cy="32.2" r="2.3"/><circle cx="33" cy="32" r="2.2"/>
+        <circle cx="39" cy="32.3" r="2.3"/><circle cx="45" cy="32" r="2.2"/><circle cx="50.5" cy="31.6" r="2"/>
+      </g>
+    </g>
+    <circle cx="60.6" cy="21.2" r="6" fill="url(#pom)"/>
+    <g fill="#FFFFFF">
+      <circle cx="56" cy="18.6" r="1.5"/><circle cx="58.6" cy="15.8" r="1.5"/><circle cx="62.8" cy="15.8" r="1.4"/>
+      <circle cx="65.8" cy="19.4" r="1.4"/><circle cx="65.6" cy="23.6" r="1.3"/>
+    </g>
+  </g>
+  <!-- rim: the same edge as the app tile -->
+  <rect x="0.5" y="0.5" width="99" height="99" rx="21.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.07"/>
+</svg>

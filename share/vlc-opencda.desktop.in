@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Saffron media player (Audio CD)
+Name[fr]=Lecteur multimédia Saffron (CD Audio)
+NoDisplay=true
+Exec=@bindir@/vlc --started-from-file cdda://%f
+Icon=vlc
+Terminal=false
+Type=Application
+MimeType=x-content/audio-cdda

@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron нужно обращаться к камере по запросу пользователя.";
+"NSMicrophoneUsageDescription" = "Saffron нужно обращаться к микрофону по запросу пользователя.";
+"NSAppleEventsUsageDescription" = "Saffron нужно приостанавливать/продолжать воспроизведение на внешних плеерах.";
+"NSDesktopFolderUsageDescription" = "Saffron нужно обращаться к папке на рабочем столе по запросу пользователя.";
+"NSDocumentsFolderUsageDescription" = "Saffron нужно обращаться к папке документов по запросу пользователя.";
+"NSDownloadsFolderUsageDescription" = "Saffron нужно обращаться к папке с загруженными файлами по запросу пользователя.";
+"NSNetworkVolumesUsageDescription" = "Saffron нужно обращаться к сетевому ресурсу по запросу пользователя.";
+"NSRemovableVolumesUsageDescription" = "Saffron нужно обращаться к съёмному носителю по запросу пользователя.";

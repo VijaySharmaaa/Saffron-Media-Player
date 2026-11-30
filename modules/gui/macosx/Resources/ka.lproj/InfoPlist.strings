@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron ითხოვს წვდომას კამერასთან მომხმარებლის სურვილით.";
+"NSMicrophoneUsageDescription" = "Saffron ითხოვს წვდომას მიკროფონთან მომხმარებლის სურვილით.";
+"NSAppleEventsUsageDescription" = "Saffron ითხოვს შეჩერებისა და გაშვების მართვის შესაძლებლობას გარეშე დამკვრელებზე.";
+"NSDesktopFolderUsageDescription" = "Saffron ითხოვს წვდომას სამუშაო ეკრანის საქაღალდესთან მომხმარებლის სურვილით.";
+"NSDocumentsFolderUsageDescription" = "Saffron ითხოვს წვდომას დოკუმენტების საქაღალდესთან მომხმარებლის სურვილით.";
+"NSDownloadsFolderUsageDescription" = "Saffron ითხოვს წვდომას ჩამოტვირთვების საქაღალდესთან მომხმარებლის სურვილით.";
+"NSNetworkVolumesUsageDescription" = "Saffron ითხოვს წვდომას ქსელურ დანაყოფთან მომხმარებლის სურვილით.";
+"NSRemovableVolumesUsageDescription" = "Saffron ითხოვს წვდომას მოსახსნელ დანაყოფთან მომხმარებლის სურვილით.";

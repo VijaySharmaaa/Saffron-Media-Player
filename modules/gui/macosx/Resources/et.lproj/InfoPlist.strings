@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Kasutaja soovil vajab Saffron luba kaamera kasutamiseks.";
+"NSMicrophoneUsageDescription" = "Kasutaja soovil vajab Saffron luba mikrofoni kasutamiseks.";
+"NSAppleEventsUsageDescription" = "Kasutaja soovil vajab Saffron luba väliste meediamängijate peatamiseks ja töö jätkamiseks.";
+"NSDesktopFolderUsageDescription" = "Kasutaja soovil vajab Saffron luba ligipääsuks töölauakaustale.";
+"NSDocumentsFolderUsageDescription" = "Kasutaja soovil vajab Saffron luba ligipääsuks dokumentide kaustale.";
+"NSDownloadsFolderUsageDescription" = "Kasutaja soovil vajab Saffron luba ligipääsuks allalaaditud failide kaustale.";
+"NSNetworkVolumesUsageDescription" = "Kasutaja soovil vajab Saffron luba ligipääsuks andmekandjale võrgus.";
+"NSRemovableVolumesUsageDescription" = "Kasutaja soovil vajab Saffron luba ligipääsuks eemaldatavale andmekandjale.";

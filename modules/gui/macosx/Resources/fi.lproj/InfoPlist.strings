@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron haluaa lupaa käyttää kameraa käyttäjän pyynnöstä.";
+"NSMicrophoneUsageDescription" = "Saffron haluaa lupaa käyttää mikrofonia käyttäjän pyynnöstä.";
+"NSAppleEventsUsageDescription" = "Saffron haluaa pysähtyä ja jatkaa toisilla mediasoittimilla.";
+"NSDesktopFolderUsageDescription" = "Saffron haluaa lupaa käyttää työpöydän kansiota käyttäjän pyynnöstä.";
+"NSDocumentsFolderUsageDescription" = "Saffron haluaa lupaa käyttää asiakirjat kansiota käyttäjän pyynnöstä.";
+"NSDownloadsFolderUsageDescription" = "Saffron haluaa lupaa käyttää lataukset kansiota käyttäjän pyynnöstä.";
+"NSNetworkVolumesUsageDescription" = "Saffron haluaa lupaa käyttää verkkolevyä käyttäjän pyynnöstä.";
+"NSRemovableVolumesUsageDescription" = "Saffron haluaa lupaa käyttää siirrettävää levyä käyttäjän pyynnöstä.";

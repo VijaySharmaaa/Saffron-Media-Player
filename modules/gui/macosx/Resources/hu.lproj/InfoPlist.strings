@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni a kamerához.";
+"NSMicrophoneUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni a mikrofonhoz.";
+"NSAppleEventsUsageDescription" = "A Saffron szüneteltetni és folytatni szeretné a külső médialejátszókat.";
+"NSDesktopFolderUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni az asztal mappájához.";
+"NSDocumentsFolderUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni a dokumentumok mappájához.";
+"NSDownloadsFolderUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni a letöltések mappájához.";
+"NSNetworkVolumesUsageDescription" = "A Saffron felhasználói kérésre szeretne hozzáférni egy hálózati kötethez.";
+"NSRemovableVolumesUsageDescription" = "A Saffron felhasználó kérésre szeretne hozzáférni egy cserélhető kötethez.";

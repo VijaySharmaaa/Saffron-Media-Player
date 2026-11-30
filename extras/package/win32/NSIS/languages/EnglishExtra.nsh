@@ -1,0 +1,72 @@
+!insertmacro LANGFILE_EXT English
+${LangFileString} Name_Section01 "Media Player (required)"
+${LangFileString} Name_Section02a "Start Menu Shortcut"
+${LangFileString} Name_Section02b "Desktop Shortcut"
+${LangFileString} Name_Section05 "Discs Playback"
+${LangFileString} Name_Section06 "File type associations"
+${LangFileString} Name_SectionGroupAudio "Audio Files"
+${LangFileString} Name_SectionGroupVideo "Video Files"
+${LangFileString} Name_SectionGroupOther "Other"
+${LangFileString} Name_Section07 "Context Menus"
+${LangFileString} Name_Section08 "Delete preferences and cache"
+
+${LangFileString} Desc_Section01 \
+    "The media player itself"
+${LangFileString} Desc_Section02a \
+    "Adds icons to your start menu for easy access"
+${LangFileString} Desc_Section02b \
+    "Adds icon to your desktop for easy access"
+${LangFileString} Desc_Section05 \
+    "DVD and CD playback registration"
+${LangFileString} Desc_Section06 \
+    "Sets Saffron media player as the default application for the specified file type"
+${LangFileString} Desc_Section07 \
+    "Add context menu items ('Play With Saffron' and 'Add To Saffron's Playlist')"
+${LangFileString} Desc_Section08 \
+    "Deletes Saffron media player preferences and cache files leftover from previous installations"
+
+${LangFileString} Name_Section91 "Uninstall"
+${LangFileString} Name_Section92 "Delete preferences and cache"
+
+${LangFileString} Desc_Section91 \
+"Uninstall Saffron media player and all its components"
+${LangFileString} Desc_Section92 \
+"Deletes Saffron media player preferences and cache files"
+
+${LangFileString} ShellAssociation_Play "Play"
+${LangFileString} ContextMenuEntry_PlayWith "Play with Saffron media player"
+${LangFileString} ContextMenuEntry_AddToPlaylist "Add to Saffron media player's Playlist"
+
+${LangFileString} Link_VisitWebsite "Visit the Saffron media player website"
+
+${LangFileString} Name_InstTypeRecommended "Recommended"
+${LangFileString} Name_InstTypeMinimum "Minimum"
+${LangFileString} Name_InstTypeFull "Full"
+
+${LangFileString} Action_OnArrivalDVD "Play DVD movie"
+${LangFileString} Action_OnArrivalAudioCD "Play audio CD"
+${LangFileString} Action_OnArrivalVCDMovie "Play VCD movie"
+${LangFileString} Action_OnArrivalSVCDMovie "Play SVCD movie"
+${LangFileString} Action_OnArrivalVideoFiles "Play video files"
+${LangFileString} Action_OnArrivalMusicFiles "Play audio files"
+${LangFileString} Action_OnArrivalDVDAudio "Play audio DVD"
+${LangFileString} Action_OnArrivalBluray "Play Blu-ray"
+
+${LangFileString} License_NextText "You are now aware of your rights. Click Next to continue."
+
+${LangFileString} Detail_CheckProcesses "Checking processes..."
+${LangFileString} MessageBox_VLCRunning "Saffron appears to be running and will now be closed."
+${LangFileString} MessageBox_VLCUnableToClose "This installer was unable to close Saffron, please do it manually."
+${LangFileString} MessageBox_InstallAborted "Installation aborted!"
+
+${LangFileString} Reinstall_Headline "Already Installed"
+${LangFileString} Reinstall_HeadlineInstall "Choose how you want to install Saffron."
+${LangFileString} Reinstall_HeadlineMaintenance "Choose the maintenance option to perform."
+${LangFileString} Reinstall_MessageOlder "An older version of Saffron is installed on your system. Select the operation you want to perform and click Next to continue."
+${LangFileString} Reinstall_MessageNewer "A newer version of Saffron is already installed! It is not recommended that you downgrade to an older version. Select the operation you want to perform and click Next to continue."
+${LangFileString} Reinstall_MessageSame "Saffron ${VERSION} is already installed. Select the operation you want to perform and click Next to continue."
+${LangFileString} Reinstall_OptionUpgrade "Upgrade Saffron using previous settings (recommended)"
+${LangFileString} Reinstall_OptionDowngrade "Downgrade Saffron using previous settings (recommended)"
+${LangFileString} Reinstall_OptionComponents "Add/Remove/Reinstall components"
+${LangFileString} Reinstall_OptionAdvanced "Change settings (advanced)"
+${LangFileString} Reinstall_OptionUninstall "Uninstall Saffron"

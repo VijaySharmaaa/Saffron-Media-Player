@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron želi pristupiti kameri na zahtjev korisnika.";
+"NSMicrophoneUsageDescription" = "Saffron želi pristupiti mikrofonu na zahtjev korisnika.";
+"NSAppleEventsUsageDescription" = "Saffron želi zaustaviti i nastaviti rad vanjskih izvođača medija.";
+"NSDesktopFolderUsageDescription" = "Saffron želi pristupiti mapi radne površine na zahtjev korisnika.";
+"NSDocumentsFolderUsageDescription" = "Saffron želi pristupiti mapi dokumenata na zahtjev korisnika.";
+"NSDownloadsFolderUsageDescription" = "Saffron želi pristupiti mapi preuzimanja na zahtjev korisnika.";
+"NSNetworkVolumesUsageDescription" = "Saffron želi pristupiti mreži na zahtjev korisnika.";
+"NSRemovableVolumesUsageDescription" = "Saffron želi pristupiti prenosivom disku na zahtjev korisnika.";

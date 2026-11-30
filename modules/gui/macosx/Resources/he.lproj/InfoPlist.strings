@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "היישום Saffron רוצה לגשת למצלמה לבקשת המשתמש.";
+"NSMicrophoneUsageDescription" = "היישום Saffron רוצה לגשת למיקרופון לבקשת המשתמש.";
+"NSAppleEventsUsageDescription" = "היישום Saffron רוצה להשהות ולהמשיך נגני מדיה חיצוניים.";
+"NSDesktopFolderUsageDescription" = "היישום Saffron רוצה לגשת לתיקיית שולחן העבודה לבקשת המשתמש.";
+"NSDocumentsFolderUsageDescription" = "היישום Saffron רוצה לגשת לתיקיית המסמכים לבקשת המשתמש.";
+"NSDownloadsFolderUsageDescription" = "היישום Saffron רוצה לגשת לתיקיית ההורדות לבקשת המשתמש.";
+"NSNetworkVolumesUsageDescription" = "היישום Saffron רוצה לגשת לכרך ברשת לבקשת המשתמש.";
+"NSRemovableVolumesUsageDescription" = "היישום Saffron רוצה לגשת להתקן נתיק לבקשת המשתמש.";

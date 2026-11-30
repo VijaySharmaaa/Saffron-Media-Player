@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2016-2017 Jean-Baptiste Kempf CC-0 -->
+
+<component type="desktop-application">
+    <id>org.videolan.vlc</id>
+    <launchable type="desktop-id">vlc.desktop</launchable>
+    <metadata_license>CC0-1.0</metadata_license>
+    <name>Saffron</name>
+    <summary>Saffron media player, based on VLC media player</summary>
+    <description>
+        <p>
+            Saffron is a free and open source multimedia player that plays most
+            multimedia files as well as DVDs, Audio CDs, VCDs, and various
+            streaming protocols.
+        </p>
+        <p>
+            Saffron media player is based on VLC media player 3.0.x. Unofficial;
+            not affiliated with or endorsed by VideoLAN.
+        </p>
+    </description>
+    <url type="homepage">https://github.com/VijaySharmaaa/Saffron-Media-Player</url>
+    <url type="bugtracker">https://github.com/VijaySharmaaa/Saffron-Media-Player/issues</url>
+    <releases>
+        <release version="@VERSION@" date="@VERSION_DATE@" />
+    </releases>
+    <provides>
+        <library>libvlc.so.5</library>
+    </provides>
+    <project_license>GPL-2.0+</project_license>
+    <developer_name>Vijay Sharma</developer_name>
+    <update_contact>vijaysharma9375@gmail.com</update_contact>
+    <content_rating type="oars-1.1" />
+</component>

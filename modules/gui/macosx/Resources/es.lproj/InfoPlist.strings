@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron quiere acceder a la cámara a solicitud el usuario.";
+"NSMicrophoneUsageDescription" = "Saffron quiere acceder al micrófono a solicitud el usuario.";
+"NSAppleEventsUsageDescription" = "Saffron quiere pausar y reanudar reproductores de medios externos.";
+"NSDesktopFolderUsageDescription" = "Saffron quiere acceder a la carpeta escritorio a solicitud el usuario.";
+"NSDocumentsFolderUsageDescription" = "Saffron quiere acceder a la carpeta documentos a solicitud el usuario.";
+"NSDownloadsFolderUsageDescription" = "Saffron quiere acceder a la carpeta descargas a solicitud el usuario.";
+"NSNetworkVolumesUsageDescription" = "Saffron quiere acceder al volumen de red a solicitud el usuario.";
+"NSRemovableVolumesUsageDescription" = "Saffron quiere acceder al volumen extraíble a solicitud el usuario.";

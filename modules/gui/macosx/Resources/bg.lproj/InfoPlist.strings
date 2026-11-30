@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron иска достъп до камерата, по заявка на потребителя.";
+"NSMicrophoneUsageDescription" = "Saffron иска достъп до микрофона, по заявка на потребителя.";
+"NSAppleEventsUsageDescription" = "Saffron иска да може спира на пауза и продължава възпроизвеждането на външни медийни плеъри.";
+"NSDesktopFolderUsageDescription" = "Saffron иска достъп до папката на работния плот, по заявка на потребителя.";
+"NSDocumentsFolderUsageDescription" = "Saffron иска достъп до папката с документите, по заявка на потребителя.";
+"NSDownloadsFolderUsageDescription" = "Saffron иска достъп до папката за свалени файлове, по заявка на потребителя.";
+"NSNetworkVolumesUsageDescription" = "Saffron иска достъп до мрежово устройство за съхранение, по заявка на потребителя.";
+"NSRemovableVolumesUsageDescription" = "Saffron иска достъп до преносимо устройство за съхранение, по заявка на потребителя.";

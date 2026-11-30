@@ -1,0 +1,72 @@
+!insertmacro LANGFILE_EXT Catalan
+${LangFileString} Name_Section01 "Reproductor multimèdia (requerit)"
+${LangFileString} Name_Section02a "Drecera de menú d'inici"
+${LangFileString} Name_Section02b "Drecera d'escriptori"
+${LangFileString} Name_Section05 "Reproducció de discos"
+${LangFileString} Name_Section06 "Associació de tipus de fitxer"
+${LangFileString} Name_SectionGroupAudio "Fitxers d'àudio"
+${LangFileString} Name_SectionGroupVideo "Fitxers de vídeo"
+${LangFileString} Name_SectionGroupOther "Altres"
+${LangFileString} Name_Section07 "Menús contextuals"
+${LangFileString} Name_Section08 "Esborra les preferències i la memòria cau"
+
+${LangFileString} Desc_Section01 \
+    "El mateix reproductor multimèdia"
+${LangFileString} Desc_Section02a \
+    "Afegeix icones al menú d'inici per a un accés més fàcil"
+${LangFileString} Desc_Section02b \
+    "Afegeix una icona a l'escriptori per a un accés fàcil"
+${LangFileString} Desc_Section05 \
+    "Registre de reproducció CD i DVD"
+${LangFileString} Desc_Section06 \
+    "Estableix el reproductor multimèdia Saffron com a aplicació per defecte per al tipus de fitxer especificat"
+${LangFileString} Desc_Section07 \
+    "Afegeix elements al menú contextual («Reprodueix amb el Saffron» i «Afegeix a la llista de reproducció del Saffron»)"
+${LangFileString} Desc_Section08 \
+    "Esborra les preferències i la memòria cau d'instal·lacions anteriors del reproductor multimèdia Saffron"
+
+${LangFileString} Name_Section91 "Desinstal·la"
+${LangFileString} Name_Section92 "Esborra les preferències i la memòria cau"
+
+${LangFileString} Desc_Section91 \
+"Desinstal·la el reproductor multimèdia Saffron i tots els seus components"
+${LangFileString} Desc_Section92 \
+"Esborra totes les preferències i fitxers de memòria cau del reproductor multimèdia Saffron"
+
+${LangFileString} ShellAssociation_Play "Reprodueix"
+${LangFileString} ContextMenuEntry_PlayWith "Reprodueix amb el reproductor multimèdia Saffron"
+${LangFileString} ContextMenuEntry_AddToPlaylist "Afegeix a la llista de reproducció del reproductor multimèdia Saffron"
+
+${LangFileString} Link_VisitWebsite "Visita el lloc web del reproductor multimèdia Saffron"
+
+${LangFileString} Name_InstTypeRecommended "Recomanat"
+${LangFileString} Name_InstTypeMinimum "Mínim"
+${LangFileString} Name_InstTypeFull "Complet"
+
+${LangFileString} Action_OnArrivalDVD "Reprodueix una pel·lícula en DVD"
+${LangFileString} Action_OnArrivalAudioCD "Reprodueix un CD d'àudio"
+${LangFileString} Action_OnArrivalVCDMovie "Reprodueix una pel·lícula en VCD"
+${LangFileString} Action_OnArrivalSVCDMovie "Reprodueix una pel·lícula en SVCD"
+${LangFileString} Action_OnArrivalVideoFiles "Reprodueix fitxers de vídeo"
+${LangFileString} Action_OnArrivalMusicFiles "Reprodueix fitxers d'àudio"
+${LangFileString} Action_OnArrivalDVDAudio "Reprodueix DVD d'àudio"
+${LangFileString} Action_OnArrivalBluray "Reprodueix Blu-ray"
+
+${LangFileString} License_NextText "Ara esteu al corrent dels vostres drets. Feu clic a «Següent» per continuar."
+
+${LangFileString} Detail_CheckProcesses "S'estan comprovant els processos..."
+${LangFileString} MessageBox_VLCRunning "El Saffron s'està executant i es tancarà."
+${LangFileString} MessageBox_VLCUnableToClose "L'instal·lador no ha pogut tancar el Saffron, feu-ho manualment."
+${LangFileString} MessageBox_InstallAborted "S'ha interromput la instal·lació"
+
+${LangFileString} Reinstall_Headline "Ja s'ha instal·lat"
+${LangFileString} Reinstall_HeadlineInstall "Trieu com voleu instal·lar el Saffron."
+${LangFileString} Reinstall_HeadlineMaintenance "Trieu l'opció de manteniment que s'ha de dur a terme."
+${LangFileString} Reinstall_MessageOlder "Existeix una versió més antiga del Saffron instal·lada al sistema. Seleccioneu l'operació amb la qual voleu procedir i feu clic a «Següent» per continuar."
+${LangFileString} Reinstall_MessageNewer "Existeix una versió més nova del Saffron instal·lada al sistema. No es recomana instal·lar una versió més antiga. Seleccioneu l'operació amb la qual voleu procedir i feu clic a «Següent» per continuar."
+${LangFileString} Reinstall_MessageSame "La versió ${VERSION} del Saffron ja es troba instal·lada. Seleccioneu l'operació que voleu dur a terme i feu clic a «Següent» per continuar."
+${LangFileString} Reinstall_OptionUpgrade "Actualitza el Saffron fent servir els paràmetres existents (recomanat)"
+${LangFileString} Reinstall_OptionDowngrade "Instal·la la versió més antiga fent servir els paràmetres existents (recomanat)"
+${LangFileString} Reinstall_OptionComponents "Afegeix/Elimina/Torna a instal·lar components"
+${LangFileString} Reinstall_OptionAdvanced "Canvia els paràmetres (avançat)"
+${LangFileString} Reinstall_OptionUninstall "Desinstal·la el Saffron"

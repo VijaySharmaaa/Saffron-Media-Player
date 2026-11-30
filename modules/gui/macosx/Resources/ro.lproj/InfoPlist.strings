@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron dorește să acceseze camera la cererea utilizatorului.";
+"NSMicrophoneUsageDescription" = "Saffron dorește să acceseze microfonul la cererea utilizatorului.";
+"NSAppleEventsUsageDescription" = "Saffron dorește să oprească redarea și să reia playerele media externe.";
+"NSDesktopFolderUsageDescription" = "Saffron dorește să acceseze folderul desktop la cererea utilizatorului.";
+"NSDocumentsFolderUsageDescription" = "Saffron dorește să acceseze folderul de documente la cererea utilizatorului.";
+"NSDownloadsFolderUsageDescription" = "Saffron dorește să acceseze folderul de descărcări, la cererea utilizatorului.";
+"NSNetworkVolumesUsageDescription" = "Saffron dorește să acceseze un volum din rețea la cererea utilizatorului.";
+"NSRemovableVolumesUsageDescription" = "Saffron dorește să acceseze un volum amovibil, la cererea utilizatorului.";

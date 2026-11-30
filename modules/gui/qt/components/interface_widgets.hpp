@@ -1,0 +1,312 @@
+/*****************************************************************************
+ * interface_widgets.hpp : Custom widgets for the main interface
+ ****************************************************************************
+ * Copyright (C) 2006-2008 the VideoLAN team
+ * $Id$
+ *
+ * Authors: Clément Stenac <zorglub@videolan.org>
+ *          Jean-Baptiste Kempf <jb@videolan.org>
+ *          Rafaël Carré <funman@videolanorg>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+ *****************************************************************************/
+
+#ifndef VLC_QT_INTERFACE_WIDGETS_HPP_
+#define VLC_QT_INTERFACE_WIDGETS_HPP_
+
+#ifdef HAVE_CONFIG_H
+# include "config.h"
+#endif
+
+#include "main_interface.hpp" /* Interface integration */
+#include "input_manager.hpp"  /* Speed control */
+
+#include "components/controller.hpp"
+#include "components/controller_widget.hpp"
+#include "dialogs_provider.hpp"
+#include "components/info_panels.hpp"
+
+#include <QWidget>
+#include <QFrame>
+#include <QLabel>
+#include <QMouseEvent>
+#include <QPropertyAnimation>
+#include <QAbstractNativeEventFilter>
+#include <QPointer>
+
+class QMenu;
+class QSlider;
+struct vout_window_t;
+
+/******************** Video Widget ****************/
+class VideoWidget : public QFrame, public QAbstractNativeEventFilter
+{
+    Q_OBJECT
+public:
+    VideoWidget( intf_thread_t *, QWidget* p_parent );
+    virtual ~VideoWidget();
+
+    bool request( struct vout_window_t * );
+    void release( bool forced );
+    void sync( void );
+    /* The picture in host (the now-playing bar's thumb, the mini player's
+     * art), scaled to fit; NULL brings it back here */
+    void setHost( QWidget * );
+
+protected:
+    QPaintEngine *paintEngine() const Q_DECL_OVERRIDE
+    {
+        return NULL;
+    }
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    bool nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result) override;
+#else
+    bool nativeEventFilter(const QByteArray &eventType, void *message, long *result) override;
+#endif
+    virtual void resizeEvent(QResizeEvent *) Q_DECL_OVERRIDE;
+    bool eventFilter( QObject *, QEvent * ) Q_DECL_OVERRIDE;
+    void mousePressEvent(QMouseEvent *) Q_DECL_OVERRIDE;
+    void mouseMoveEvent(QMouseEvent *) Q_DECL_OVERRIDE;
+    void mouseReleaseEvent(QMouseEvent *) Q_DECL_OVERRIDE;
+    void mouseDoubleClickEvent(QMouseEvent *) Q_DECL_OVERRIDE;
+    QSize physicalSize() const;
+
+private:
+    int qtMouseButton2VLC( Qt::MouseButton );
+    intf_thread_t *p_intf;
+    vout_window_t *p_window;
+
+    QWidget *stable;
+    QLayout *layout;
+    QPointer<QWidget> host;
+    QList<QPointer<QWidget> > watched;
+    QWidget *nativeVideo() const;
+    void place();
+    void follow();
+    void fitHost();
+
+    bool enable_mouse_events;
+
+    void reportSize();
+
+signals:
+    void sizeChanged( int, int );
+
+public slots:
+    void setSize( unsigned int, unsigned int );
+};
+
+/******************** Background Widget ****************/
+class BackgroundWidget : public QWidget
+{
+    Q_OBJECT
+public:
+    BackgroundWidget( intf_thread_t * );
+    void setExpandstoHeight( bool b_expand ) { b_expandPixmap = b_expand; }
+    void setWithArt( bool b_withart_ ) { b_withart = b_withart_; };
+    static const int BRAND_ART = 128;  /* the brand art's size, as stock */
+private:
+    intf_thread_t *p_intf;
+    QString pixmapUrl;  /* the art; empty for defaultArt */
+    bool b_expandPixmap;
+    bool b_withart;
+    QPropertyAnimation *fadeAnimation;
+    void contextMenuEvent( QContextMenuEvent *event ) Q_DECL_OVERRIDE;
+protected:
+    void paintEvent( QPaintEvent *e ) Q_DECL_OVERRIDE;
+    void showEvent( QShowEvent * e ) Q_DECL_OVERRIDE;
+    void updateDefaultArt( const QString& );
+    static const int MARGIN = 5;
+    QString defaultArt;  /* a Theme::brandIcon() stem */
+public slots:
+    void toggle(){ isVisible() ? hide() : show(); }
+    void updateArt( const QString& );
+    void titleUpdated( const QString& );
+};
+
+class EasterEggBackgroundWidget : public BackgroundWidget
+{
+    Q_OBJECT
+
+public:
+    EasterEggBackgroundWidget( intf_thread_t * );
+    virtual ~EasterEggBackgroundWidget();
+
+public slots:
+    void animate();
+
+protected:
+    void paintEvent( QPaintEvent *e ) Q_DECL_OVERRIDE;
+    void showEvent( QShowEvent *e ) Q_DECL_OVERRIDE;
+    void hideEvent( QHideEvent * ) Q_DECL_OVERRIDE;
+    void resizeEvent( QResizeEvent * ) Q_DECL_OVERRIDE;
+
+private slots:
+    void spawnFlakes();
+    void reset();
+
+private:
+    struct flake
+    {
+        QPoint point;
+        bool b_fat;
+    };
+    QTimer *timer;
+    std::list<flake *> *flakes;
+    int i_rate;
+    int i_speed;
+    bool b_enabled;
+    static const int MAX_FLAKES = 1000;
+};
+
+class ClickableQLabel : public QLabel
+{
+    Q_OBJECT
+public:
+    void mouseDoubleClickEvent( QMouseEvent *event ) override
+    {
+        Q_UNUSED( event );
+        emit doubleClicked();
+    }
+signals:
+    void doubleClicked();
+};
+
+class TimeLabel : public ClickableQLabel
+{
+    Q_OBJECT
+public:
+    enum Display
+    {
+        Elapsed,
+        Remaining,
+        Both
+    };
+
+    TimeLabel( intf_thread_t *_p_intf, TimeLabel::Display _displayType = TimeLabel::Both );
+protected:
+    void mousePressEvent( QMouseEvent *event ) Q_DECL_OVERRIDE
+    {
+        if( displayType == TimeLabel::Elapsed ) return;
+        toggleTimeDisplay();
+        event->accept();
+    }
+    void mouseDoubleClickEvent( QMouseEvent *event ) Q_DECL_OVERRIDE
+    {
+        if( displayType != TimeLabel::Both ) return;
+        event->accept();
+        toggleTimeDisplay();
+        ClickableQLabel::mouseDoubleClickEvent( event );
+    }
+private:
+    intf_thread_t *p_intf;
+    bool b_remainingTime;
+    float cachedPos;
+    int64_t cachedTime;
+    int cachedLength;
+    TimeLabel::Display displayType;
+
+    void toggleTimeDisplay();
+    void refresh();
+private slots:
+    void setRemainingTime( bool );
+    void setDisplayPosition( float pos, int64_t time, int length );
+    void setDisplayPosition( float pos );
+signals:
+    void broadcastRemainingTime( bool );
+};
+
+/* the rate playing: the input's (an item's :rate), else the next one's */
+float currentRate( intf_thread_t * );
+
+/* "1.00×", accent when not 1 (DESIGN_SPEC 3); a click opens the speed popover */
+class SpeedLabel : public QToolButton
+{
+    Q_OBJECT
+public:
+    SpeedLabel( intf_thread_t *, QWidget * );
+
+private slots:
+    void setRate( float );
+private:
+    intf_thread_t *p_intf;
+};
+
+/******************** Speed Control Widgets ****************/
+/* The fine control under the speed popover's presets: any rate VLC takes */
+class SpeedControlWidget : public QFrame
+{
+    Q_OBJECT
+public:
+    SpeedControlWidget( intf_thread_t *, QWidget * );
+    void updateControls( float );
+private:
+    intf_thread_t* p_intf;
+    QSlider* speedSlider;
+    int lastValue;
+
+public slots:
+    void activateOnState();
+
+private slots:
+    void updateRate( int );
+    void resetRate();
+};
+
+class CoverArtLabel : public QLabel
+{
+    Q_OBJECT
+public:
+    CoverArtLabel( QWidget *parent, intf_thread_t * );
+    void setItem( input_item_t * );
+    virtual ~CoverArtLabel();
+    /* draw the art as large as the label's square, not only at its minimum */
+    void setFill( bool b ) { b_fill = b; }
+
+protected:
+    void resizeEvent( QResizeEvent *e ) Q_DECL_OVERRIDE
+    {
+        QLabel::resizeEvent( e );
+        if ( !b_fill ) return;
+        /* a square as wide as the label: at least that tall (the layout's
+         * heightForWidth would grow the rows to their size hints) */
+        if ( minimumHeight() != width() )
+            setMinimumHeight( width() );
+        showArtUpdate( artUrl );
+    }
+    void mouseDoubleClickEvent( QMouseEvent *event ) Q_DECL_OVERRIDE
+    {
+        if( ! p_item && qobject_cast<MetaPanel *>(this->window()) == NULL )
+        {
+            THEDP->mediaInfoDialog();
+        }
+        event->accept();
+    }
+private:
+    intf_thread_t *p_intf;
+    input_item_t *p_item;
+    QString artUrl;  /* the last one shown */
+    bool b_fill;
+
+public slots:
+    void showArtUpdate( const QString& );
+    void showArtUpdate( input_item_t * );
+    void askForUpdate();
+    void setArtFromFile();
+    void clear();
+};
+
+#endif

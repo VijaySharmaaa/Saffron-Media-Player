@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron cheret atzèdere a sa fotocàmera, comente pedidu dae s'impreadore.";
+"NSMicrophoneUsageDescription" = "Saffron cheret atzèdere a su micròfonu, comente pedidu dae s'impreadore.";
+"NSAppleEventsUsageDescription" = "Saffron cheret pònnere in pàusa e fàghere sighire cun sa riprodutzione sos riproduidores esternos de cuntenutos multimediales.";
+"NSDesktopFolderUsageDescription" = "Saffron cheret atzèdere a sa cartella \"Iscrivania\", comente pedidu dae s'impreadore.";
+"NSDocumentsFolderUsageDescription" = "Saffron cheret atzèdere a sa cartella de sos documentos, comente pedidu dae s'impreadore.";
+"NSDownloadsFolderUsageDescription" = "Saffron cheret atzèdere a sa cartella de sos iscarrigamentos, comente pedidu dae s'impreadore.";
+"NSNetworkVolumesUsageDescription" = "Saffron cheret atzèdere a unu volume de retza, comente pedidu dae s'impreadore.";
+"NSRemovableVolumesUsageDescription" = "Saffron cheret atzèdere a unu volume rimovìbile, comente pedidu dae s'impreadore.";

@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron vil have adgang til kameraet, som anmodet af brugeren.";
+"NSMicrophoneUsageDescription" = "Saffron vil have adgang til mikrofonen, som anmodet af brugeren.";
+"NSAppleEventsUsageDescription" = "Saffron vil pause og genoptage eksterne medieafspillere, som anmodet af brugeren.";
+"NSDesktopFolderUsageDescription" = "Saffron vil have adgang til skrivebordsmappen, som anmodet af brugeren.";
+"NSDocumentsFolderUsageDescription" = "Saffron vil have adgang til dokumentmappen, som anmodet af brugeren.";
+"NSDownloadsFolderUsageDescription" = "Saffron vil have adgang til downloadmappen, som anmodet af brugeren.";
+"NSNetworkVolumesUsageDescription" = "Saffron vil have adgang til en netværksdiskenhed, som anmodet af brugeren.";
+"NSRemovableVolumesUsageDescription" = "Saffron vil have adgang til en flytbar diskenhed, som anmodet af brugeren.";

@@ -1,0 +1,35 @@
+#define VERSION_NUMBER @SAFFRON_VERSION_MAJOR@,@SAFFRON_VERSION_MINOR@,0,0
+
+#include <winuser.h>
+
+VLC_ICON ICON "saffron.ico"
+
+1 VERSIONINFO
+FILETYPE 1
+FILEOS 4
+PRODUCTVERSION VERSION_NUMBER
+FILEVERSION VERSION_NUMBER
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904E4"
+    BEGIN
+      VALUE "CompanyName", "Vijay Sharma"
+      VALUE "ProductName", "Saffron media player"
+      VALUE "ProductVersion", "@SAFFRON_VERSION@"
+      VALUE "InternalName", "saffron"
+      VALUE "OriginalFilename", "saffron.exe"
+      VALUE "FileVersion", "@SAFFRON_VERSION@"
+      VALUE "FileDescription", "Saffron media player"
+      VALUE "Comments", "Based on VLC media player @VERSION@"
+      VALUE "LegalCopyright", "Copyright \251 @COPYRIGHT_YEARS@ VideoLAN and VLC Authors; Saffron changes Copyright \251 Vijay Sharma"
+      VALUE "LegalTrademarks", "Saffron media player is based on VLC media player 3.0.x. Unofficial; not affiliated with or endorsed by VideoLAN."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1252
+  END
+END
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "vlc.exe.manifest"

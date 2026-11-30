@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup ke kameře.";
+"NSMicrophoneUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup k mikrofonu.";
+"NSAppleEventsUsageDescription" = "Saffron chce zastavovat a znovu spouštět externí přehrávače médií.";
+"NSDesktopFolderUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup k ploše.";
+"NSDocumentsFolderUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup k dokumentům.";
+"NSDownloadsFolderUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup ke staženým souborům.";
+"NSNetworkVolumesUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup k síťovému disku.";
+"NSRemovableVolumesUsageDescription" = "Na základě žádosti uživatele chce Saffron přístup k odnímatelný disku.";

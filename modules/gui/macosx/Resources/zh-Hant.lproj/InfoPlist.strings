@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron希望根據用戶要求存取攝像機。";
+"NSMicrophoneUsageDescription" = "Saffron希望根據用戶要求存取麥克風。";
+"NSAppleEventsUsageDescription" = "Saffron希望暫停並恢復外部媒體播放器。";
+"NSDesktopFolderUsageDescription" = "Saffron希望根據用戶請求存取桌面文件夾。";
+"NSDocumentsFolderUsageDescription" = "Saffron希望根據用戶請求存取文件。";
+"NSDownloadsFolderUsageDescription" = "Saffron希望根據用戶請求存取下載文件夾。";
+"NSNetworkVolumesUsageDescription" = "Saffron希望根據用戶請求存取網絡資料夾。";
+"NSRemovableVolumesUsageDescription" = "Saffron希望根據用戶請求存取可移除的儲存媒體。";

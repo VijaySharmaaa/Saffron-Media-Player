@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding="utf-8"?>
+<!--
+
+ * Copyright (C) 2011 VideoLAN and its authors
+ *
+ * Author: Ludovic Fauvet <etix@videolan.org>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+
+-->
+<?include $(sys.CURRENTDIR)/config.wxi?>
+<Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+    <Product
+        Id='*'
+        Name='$(var.ProductName)'
+        Language='1033'
+        Version='$(var.VersionLong)'
+        Manufacturer='$(var.Manufacturer)'
+        UpgradeCode='3fdf955b-d76d-49b2-a060-7e6cebb97b05'>
+        <Package
+            Description='$(var.ProductName)'
+            Manufacturer='$(var.Manufacturer)'
+            InstallPrivileges='elevated'
+            InstallScope='perMachine'
+            InstallerVersion='200'
+            Compressed='yes'
+            Platform="$(var.Platform)" />
+
+        <Condition Message="This application is only supported on Windows XP or higher.">
+            <![CDATA[Installed OR (VersionNT >= 501)]]>
+        </Condition>
+
+        <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A later version of [ProductName] is already installed. Setup will now exit."/>
+        <Property Id="NSISLOCATION">
+            <RegistrySearch Id="NSISLOCATION" Type="raw" Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Saffron media player" Name="UninstallString" />
+        </Property>
+
+        <Icon Id="saffron.ico" SourceFile="$(var.SourceDir)/saffron.ico"/>
+
+        <!-- The about link that appears in Add & Remove Programs. -->
+        <Property Id="ARPURLINFOABOUT" Value="$(var.AboutURL)" />
+        <!-- The help link that appears in Add & Remove Programs. -->
+        <Property Id="ARPHELPLINK" Value="$(var.SupportURL)" />
+        <!-- The support contact that appears in Add & Remove Programs. -->
+        <Property Id="ARPCONTACT" Value="vijaysharma9375@gmail.com" />
+        <!-- The update link that appears in Add & Remove Programs. -->
+        <Property Id="ARPURLUPDATEINFO" Value="$(var.UpdatesURL)" />
+        <!-- The icon that appears in Add & Remove Programs. -->
+        <Property Id="ARPPRODUCTICON" Value="saffron.ico" />
+
+
+        <Property Id="ApplicationFolderName" Value="$(var.AppFolder)" />
+        <Property Id="WixAppFolder" Value="WixPerMachineFolder" />
+        <Property Id="APPLICATIONFOLDER">
+            <RegistrySearch Id="FindInstallRegDir" Type="raw" Root="HKLM" Win64="$(var.Win64)" Key="Software\Saffron" Name="InstallDir" />
+        </Property>
+
+        <WixVariable Id="WixUISupportPerUser" Value="1" />
+        <WixVariable Id="WixUILicenseRtf" Value="LICENSE.rtf" />
+        <WixVariable Id="WixUIBannerBmp" Value="bannrbmp.bmp" />
+
+        <Media Id='1' Cabinet='product.cab' EmbedCab='yes' CompressionLevel="high" />
+
+        <CustomAction Id="Overwrite_WixSetDefaultPerMachineFolder" Property="WixPerMachineFolder"
+            Value="[$(var.PlatformProgramFilesFolder)][ApplicationFolderName]" Execute="immediate" />
+        <InstallUISequence>
+            <Custom Action="Overwrite_WixSetDefaultPerMachineFolder" After="WixSetDefaultPerMachineFolder" />
+        </InstallUISequence>
+        <InstallExecuteSequence>
+            <Custom Action="Overwrite_WixSetDefaultPerMachineFolder" After="WixSetDefaultPerMachineFolder" />
+        </InstallExecuteSequence>
+
+        <SetProperty Id="ARPINSTALLLOCATION" Value="[APPLICATIONFOLDER]" After="CostFinalize" />
+
+        <Directory Id='TARGETDIR' Name='SourceDir'>
+            <Directory Id='$(var.PlatformProgramFilesFolder)' Name='PFiles'>
+                    <Directory Id='APPLICATIONFOLDER' Name='$(var.AppFolder)' FileSource="$(var.SourceDir)">
+
+                        <Component Id="InstallRegDir" Guid="$(var.CompInstallRegDir)" DiskId="1" Win64="$(var.Win64)">
+                            <RegistryKey Id='RegInstallDir' Root='HKLM' Key='Software\Saffron' Action='createAndRemoveOnUninstall' >
+                                <RegistryValue Name='InstallDir' Type='string' Value='[APPLICATIONFOLDER]' />
+                            </RegistryKey>
+                        </Component>
+
+                        <Component Id='CompSaffron' Guid='$(var.CompSaffronExe)' Win64="$(var.Win64)">
+                            <File Id='saffron.exe' Name='saffron.exe' KeyPath='yes' Vital='yes' DiskId='1' />
+
+                            <Shortcut Id="DesktopShortcut"
+                                Directory="DesktopFolder"
+                                Name="$(var.ProductName)"
+                                WorkingDirectory="APPLICATIONFOLDER"
+                                Description="$(var.ProductName)"
+                                Icon='saffron.ico'
+                                Advertise='yes' />
+
+                            <!-- Capabilities keys for Vista/7 "Set Program Access and Defaults" -->
+                            <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities" Name="ApplicationDescription" Value="$(var.ProductName)" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities" Name="ApplicationIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\Capabilities" Name="ApplicationName" Value="$(var.ProductName)" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Clients\Media\Saffron\shell\Open\command" Value="&quot;[#saffron.exe]&quot; --started-from-file &quot;%1&quot;" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="$(var.ShortProductName)" Value="Software\Clients\Media\Saffron\Capabilities" Type="string" />
+
+                            <!-- Open With... contextual menu -->
+                            <RegistryValue Root="HKCR" Key="Applications\saffron.exe\shell\open" Name="$(var.ShortProductName)" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- App Paths to support Start, Run -->
+                            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\saffron.exe" Value="[#saffron.exe]" Type="string" />
+                            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\saffron.exe" Name="Path" Value="[APPLICATIONFOLDER]" Type="string" />
+                        </Component>
+
+                        <Component Id='CompTXT' Guid='7af30a3d-28a1-4f3f-90b7-534c1440871e' Win64="$(var.Win64)">
+                            <File Id='AUTHORS.txt' Name='AUTHORS.txt'  DiskId='1' />
+                            <File Id='COPYING.txt' Name='COPYING.txt' DiskId='1' />
+                            <File Id='NEWS.txt' Name='NEWS.txt' DiskId='1' />
+                            <File Id='README.txt' Name='README.txt' DiskId='1' />
+                            <File Id='THANKS.txt' Name='THANKS.txt' DiskId='1' />
+                        </Component>
+
+                        <Component Id='CompLibvlccore' Guid='047c3f39-8b6d-4fea-9354-d2cc04f33f8f' Win64="$(var.Win64)">
+                            <File Id='libvlccore.dll' Name='libvlccore.dll' KeyPath='yes' Vital='yes' DiskId='1' />
+                        </Component>
+
+                        <Component Id='CompLibvlc' Guid='def15857-c26d-474b-b6bb-a57694212d4f' Win64="$(var.Win64)">
+                            <File Id='libvlc.dll' Name='libvlc.dll' KeyPath='yes' Vital='yes' DiskId='1' />
+                        </Component>
+
+                        <Component Id='CompCacheGen' Guid='06e37f8c-19db-4c7d-8568-3e9e2bd761f8' Win64="$(var.Win64)">
+                            <File Id='vlc_cache_gen.exe' Name='vlc-cache-gen.exe' KeyPath='yes' DiskId='1' />
+                        </Component>
+
+                        <Component Id='CompIcon' Guid='49fd5bd4-f9e9-4782-a3fe-49ad1bf405b0' Win64="$(var.Win64)">
+                            <File Id='saffron.ico' Name='saffron.ico' KeyPath='yes' DiskId='1' />
+                        </Component>
+
+                        <Directory Id='PLUGINSDIR' Name='plugins'>
+                            <Component Id='CompPluginsCache' Guid='972edb51-9082-4022-9283-27de2b2e3fe5' Win64="$(var.Win64)">
+                                <RemoveFile Id="RemovePluginsCache" Name="plugins.dat" On="uninstall" />
+                            </Component>
+                        </Directory>
+
+                        <Component Id='CompPlayDiscs' Guid='ee726d4a-6f99-4e46-8617-fee1722277fe' Win64="$(var.Win64)">
+                            <!-- Audio CD -->
+                            <RegistryValue Root="HKCR" Key="AudioCD\shell\PlayWithSaffron" Value="Play with Saffron media player" Type="string" />
+                            <RegistryValue Root="HKCR" Key="AudioCD\shell\PlayWithSaffron\command" Value="&quot;[#saffron.exe]&quot; --started-from-file cdda:///%1" Type="string" />
+                            <!-- DVD -->
+                            <RegistryValue Root="HKCR" Key="DVD\shell\PlayWithSaffron" Value="Play with Saffron media player" Type="string" />
+                            <RegistryValue Root="HKCR" Key="DVD\shell\PlayWithSaffron\command" Value="&quot;[#saffron.exe]&quot; --started-from-file dvd:///%1" Type="string" />
+
+                            <!-- DVD video Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayDVDMovieOnArrival" Name="SaffronPlayDVDMovieOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDMovieOnArrival" Name="Action" Value="Play DVD movie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDMovieOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDMovieOnArrival" Name="InvokeProgID" Value="Saffron.DVDMovie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDMovieOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDMovieOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- Audio CD Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayCDAudioOnArrival" Name="SaffronPlayCDAudioOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayCDAudioOnArrival" Name="Action" Value="Play audio CD" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayCDAudioOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayCDAudioOnArrival" Name="InvokeProgID" Value="Saffron.CDAudio" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayCDAudioOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayCDAudioOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- VCD Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayVideoCDMovieOnArrival" Name="SaffronPlayVCDMovieOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVCDMovieOnArrival" Name="Action" Value="Play VCD movie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVCDMovieOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVCDMovieOnArrival" Name="InvokeProgID" Value="Saffron.VCDMovie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVCDMovieOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVCDMovieOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- SVCD Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlaySuperVideoCDMovieOnArrival" Name="SaffronPlaySVCDMovieOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlaySVCDMovieOnArrival" Name="Action" Value="Play SVCD movie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlaySVCDMovieOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlaySVCDMovieOnArrival" Name="InvokeProgID" Value="Saffron.SVCDMovie" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlaySVCDMovieOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlaySVCDMovieOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- DVD Audio Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayDVDAudioOnArrival" Name="SaffronPlayDVDAudioOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDAudioOnArrival" Name="Action" Value="Play audio DVD" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDAudioOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDAudioOnArrival" Name="InvokeProgID" Value="Saffron.OPENFolder" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDAudioOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayDVDAudioOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- Generic video files Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayVideoFilesOnArrival" Name="SaffronPlayVideoFilesOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVideoFilesOnArrival" Name="Action" Value="Play video files" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVideoFilesOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVideoFilesOnArrival" Name="InvokeProgID" Value="Saffron.OPENFolder" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVideoFilesOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayVideoFilesOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+                            <!-- Generic audio files Handler -->
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\EventHandlers\PlayMusicFilesOnArrival" Name="SaffronPlayMusicFilesOnArrival" Value="" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayMusicFilesOnArrival" Name="Action" Value="Play audio files" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayMusicFilesOnArrival" Name="DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayMusicFilesOnArrival" Name="InvokeProgID" Value="Saffron.OPENFolder" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayMusicFilesOnArrival" Name="InvokeVerb" Value="Open" Type="string" />
+                            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\SaffronPlayMusicFilesOnArrival" Name="Provider" Value="$(var.ProductName)" Type="string" />
+
+
+                            <RegistryValue Root="HKCR" Key="Saffron.DVDMovie" Value="Saffron DVD Movie" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.DVDMovie\shell" Value="Open" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.DVDMovie\shell\open\command" Value="&quot;[#saffron.exe]&quot; --started-from-file dvd:///%1" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.DVDMovie\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+
+                            <RegistryValue Root="HKCR" Key="Saffron.CDAudio" Value="Saffron CD Audio" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.CDAudio\shell" Value="Open" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.CDAudio\shell\open\command" Value="&quot;[#saffron.exe]&quot; --started-from-file cdda:///%1" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.CDAudio\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+
+                            <RegistryValue Root="HKCR" Key="Saffron.VCDMovie" Value="Saffron VCD Movie" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.VCDMovie\shell" Value="Open" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.VCDMovie\shell\open\command" Value="&quot;[#saffron.exe]&quot; --started-from-file vcd:///%1" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.VCDMovie\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+
+                            <RegistryValue Root="HKCR" Key="Saffron.SVCDMovie" Value="Saffron SVCD Movie" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.SVCDMovie\shell" Value="Open" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.SVCDMovie\shell\open\command" Value="&quot;[#saffron.exe]&quot; --started-from-file vcd:///%1" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.SVCDMovie\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+
+                            <RegistryValue Root="HKCR" Key="Saffron.OPENFolder" Value="Saffron Play Content" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.OPENFolder\shell" Value="Open" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.OPENFolder\shell\open\command" Value="&quot;[#saffron.exe]&quot; %1" Type="string" />
+                            <RegistryValue Root="HKCR" Key="Saffron.OPENFolder\DefaultIcon" Value="[#saffron.exe],0" Type="string" />
+                        </Component>
+                    </Directory>
+            </Directory>
+
+            <!-- shortcuts -->
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ProgramMenuProductFolder" Name="$(var.ShortProductName)" />
+            </Directory>
+            <Directory Id="DesktopFolder" Name="Desktop"/>
+        </Directory>
+
+        <DirectoryRef Id="ProgramMenuProductFolder">
+            <Component Id="CompProgramMenuShortcuts" Guid="*" Win64="$(var.Win64)">
+                <!-- create folders -->
+                <CreateFolder Directory="ProgramMenuProductFolder" />
+                <!-- remove folder -->
+                <RemoveFolder Id="RemoveProgramMenuProductFolder"
+                              Directory="ProgramMenuProductFolder"
+                              On="uninstall" />
+                <!-- Application shortcuts -->
+                <Shortcut Id="SaffronShortcut" Name="$(var.ProductName)" Target="[APPLICATIONFOLDER]saffron.exe" />
+                <Shortcut Id="SkinShortcut" Name="$(var.ProductName) skinned" Target="[APPLICATIONFOLDER]saffron.exe" Arguments="-Iskins" />
+                <Shortcut Id="SaffronCleanShortcut" Name="$(var.ProductName) - reset preferences and cache files" Target="[APPLICATIONFOLDER]saffron.exe" Arguments="--reset-config --reset-plugins-cache vlc://quit" />
+                <Shortcut Id="NEWSShortcut" Name="Release Notes" Target="[APPLICATIONFOLDER]NEWS.txt" />
+                <util:InternetShortcut Id="WebsiteShortcut" Name="Saffron Website" Target="$(var.AboutURL)"/>
+                <util:InternetShortcut Id="DocumentationShortcut" Name="Documentation" Target="$(var.AboutURL)"/>
+                <!-- RegistryValue which serves as KeyPath -->
+                <RegistryValue Root="HKCU"
+                               Key="Software\Saffron"
+                               Name="StartMenuShortcuts"
+                               Type="integer"
+                               Value="1"
+                               KeyPath="yes" />
+             </Component>
+        </DirectoryRef>
+
+        <Feature Id='Saffron' Title='$(var.ProductName)' Level='1' Absent="disallow" AllowAdvertise="no" Display="expand" Description="The $(var.ProductName) application">
+            <ComponentRef Id='InstallRegDir' />
+            <ComponentRef Id='CompSaffron' />
+            <ComponentRef Id='CompLibvlccore' />
+            <ComponentRef Id='CompLibvlc' />
+            <ComponentRef Id='CompCacheGen' />
+            <ComponentRef Id='CompIcon' />
+            <ComponentRef Id='CompTXT' />
+            <ComponentRef Id='CompPluginsCache' />
+            <ComponentRef Id='CompProgramMenuShortcuts' />
+
+            <ComponentGroupRef Id='CompPluginsGroup' />
+            <ComponentGroupRef Id='CompLocaleGroup' />
+            <ComponentGroupRef Id='CompLuaGroup' />
+            <ComponentGroupRef Id='CompSkinsGroup' />
+
+            <Feature Id='FILEASSOCIATION' Title='File associations' Level='1' AllowAdvertise="no">
+                <Feature Id='VIDEOFILEASSOCIATION' Title='Video' Level='1' AllowAdvertise="no">
+                    <ComponentRef Id='CompVideoFileAssociation' />
+                </Feature>
+                <Feature Id='AUDIOFILEASSOCIATION' Title='Audio' Level='1' AllowAdvertise="no">
+                    <ComponentRef Id='CompAudioFileAssociation' />
+                </Feature>
+                <Feature Id='OTHERFILEASSOCIATION' Title='Others' Level='1' AllowAdvertise="no">
+                    <ComponentRef Id='CompOtherFileAssociation' />
+                </Feature>
+            </Feature>
+            <Feature Id='DISCSPLAYBACK' Title='Disc associations' Level='1' AllowAdvertise="no">
+                <ComponentRef Id='CompPlayDiscs' />
+            </Feature>
+        </Feature>
+
+        <UIRef Id="WixUI_Advanced" />
+        <UIRef Id="WixUI_ErrorProgressText" />
+
+        <InstallExecuteSequence>
+            <!-- <RemoveExistingProducts After="InstallValidate" /> -->
+            <Custom Action="ExecSaffronNSISUninstall" Before="InstallValidate">NSISLOCATION AND NOT Installed</Custom>
+            <Custom Action="ExecCacheGen" Before="InstallFinalize">REINSTALL OR NOT Installed</Custom>
+            <Custom Action="SetExecCacheGen" Before="ExecCacheGen">REINSTALL OR NOT Installed</Custom>
+        </InstallExecuteSequence>
+
+        <!-- Uninstall an older Saffron installed with the NSIS installer -->
+        <CustomAction Id            = "ExecSaffronNSISUninstall"
+                      Directory     = "APPLICATIONFOLDER"
+                      ExeCommand    = "[NSISLOCATION] /S"
+                      Execute       = "immediate"
+                      Impersonate   = "no"
+                      Return        = "check" />
+        <!-- Launch silently vlc-cache-gen.exe during install -->
+        <CustomAction Id            = "SetExecCacheGen"
+                      Property      = "ExecCacheGen"
+                      Value         = "&quot;[#vlc_cache_gen.exe]&quot; &quot;[APPLICATIONFOLDER]plugins&quot;" />
+        <CustomAction Id            = "ExecCacheGen"
+                      BinaryKey     = "WixCA"
+                      DllEntry      = "CAQuietExec"
+                      Execute       = "deferred"
+                      Impersonate   = "no"
+                      Return        = "ignore" />
+
+        <!-- Launch Saffron after setup exits -->
+        <CustomAction Id            = "StartAppOnExit"
+                      FileKey       = "saffron.exe"
+                      ExeCommand    = ""
+                      Execute       = "immediate"
+                      Impersonate   = "yes"
+                      Return        = "asyncNoWait" />
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT"
+          Value="Launch Saffron media player when setup exits." />
+        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+
+        <UI>
+            <Publish Dialog  = "ExitDialog"
+                     Control = "Finish"
+                     Order   = "1"
+                     Event   = "DoAction"
+                     Value   = "StartAppOnExit">
+                WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed
+            </Publish>
+            <ProgressText Action="ExecCacheGen">Generating modules cache...</ProgressText>
+       </UI>
+   </Product>
+</Wix>
+

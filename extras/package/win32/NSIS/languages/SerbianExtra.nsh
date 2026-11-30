@@ -1,0 +1,72 @@
+!insertmacro LANGFILE_EXT Serbian
+${LangFileString} Name_Section01 "Медијски плејер (обавезно)"
+${LangFileString} Name_Section02a "Пречица у менију „Старт“"
+${LangFileString} Name_Section02b "Пречица на радној површини"
+${LangFileString} Name_Section05 "Репродукција дискова"
+${LangFileString} Name_Section06 "Повезаности датотека"
+${LangFileString} Name_SectionGroupAudio "Аудио-записи"
+${LangFileString} Name_SectionGroupVideo "Видео-записи"
+${LangFileString} Name_SectionGroupOther "Друго"
+${LangFileString} Name_Section07 "Контекстуални менији"
+${LangFileString} Name_Section08 "Обриши поставке и кеш"
+
+${LangFileString} Desc_Section01 \
+    "Сâм медијски плејер"
+${LangFileString} Desc_Section02a \
+    "Додаје иконе за брз приступ у мени „Старт“"
+${LangFileString} Desc_Section02b \
+    "Додаје икону за брз приступ на радну површину"
+${LangFileString} Desc_Section05 \
+    "Регистровање DVD и CD репродукције"
+${LangFileString} Desc_Section06 \
+    "Поставља Saffron Media Player као подразумевани програм за наведени тип датотека"
+${LangFileString} Desc_Section07 \
+    "Додаје ставке у контекстуални мени („Репродукуј помоћу Saffron-а“ и „Додај у плејлисту Saffron-а“)"
+${LangFileString} Desc_Section08 \
+    "Брише датотеке са поставкама и кешом Saffron Media Player-а које су остале од претходних инсталација"
+
+${LangFileString} Name_Section91 "Деинсталирај"
+${LangFileString} Name_Section92 "Обриши поставке и кеш"
+
+${LangFileString} Desc_Section91 \
+"Деинсталирај Saffron Media Player и све његове компоненте"
+${LangFileString} Desc_Section92 \
+"Брише датотеке са поставкама и кешом Saffron Media Player-а"
+
+${LangFileString} ShellAssociation_Play "Репродукуј"
+${LangFileString} ContextMenuEntry_PlayWith "Репродукуј помоћу Saffron Media Player-а"
+${LangFileString} ContextMenuEntry_AddToPlaylist "Додај у плејлисту Saffron Media Player-а"
+
+${LangFileString} Link_VisitWebsite "Посети сајт Saffron Media Player-а"
+
+${LangFileString} Name_InstTypeRecommended "Препоручено"
+${LangFileString} Name_InstTypeMinimum "Минимална"
+${LangFileString} Name_InstTypeFull "Пуна"
+
+${LangFileString} Action_OnArrivalDVD "Репродукуј DVD филм"
+${LangFileString} Action_OnArrivalAudioCD "Репродукуј аудио CD"
+${LangFileString} Action_OnArrivalVCDMovie "Репродукуј VCD филм"
+${LangFileString} Action_OnArrivalSVCDMovie "Репродукуј SVCD филм"
+${LangFileString} Action_OnArrivalVideoFiles "Репродукуј видео-записе"
+${LangFileString} Action_OnArrivalMusicFiles "Репродукуј аудио-записе"
+${LangFileString} Action_OnArrivalDVDAudio "Репродукуј аудио DVD"
+${LangFileString} Action_OnArrivalBluray "Репродукуј Blu-ray"
+
+${LangFileString} License_NextText "Сада сте свесни својих права. Кликните на „У реду“ да бисте наставили."
+
+${LangFileString} Detail_CheckProcesses "Проверавам процесе…"
+${LangFileString} MessageBox_VLCRunning "Изгледа да је Saffron покренут. Сада ће бити затворен."
+${LangFileString} MessageBox_VLCUnableToClose "Инсталациони програм не може да затвори Saffron. Учините то ручно."
+${LangFileString} MessageBox_InstallAborted "Инсталација је прекинута!"
+
+${LangFileString} Reinstall_Headline "Већ је инсталиран"
+${LangFileString} Reinstall_HeadlineInstall "Изаберите како желите да инсталирате Saffron."
+${LangFileString} Reinstall_HeadlineMaintenance "Изаберите опцију одржавања коју желите да извршите."
+${LangFileString} Reinstall_MessageOlder "На вашем систему је инсталирана старија верзија Saffron-а. Изаберите жељену радњу и кликните на „Следеће“ да бисте наставили."
+${LangFileString} Reinstall_MessageNewer "Инсталирана је новија верзија Saffron-а. Не препоручујемо вам да се враћате на старију верзију. Изаберите жељену радњу и кликните на „Следеће“ да бисте наставили."
+${LangFileString} Reinstall_MessageSame "Saffron ${VERSION} је већ инсталиран. Изаберите жељену радњу и кликните на „Следеће“ да бисте наставили."
+${LangFileString} Reinstall_OptionUpgrade "Надогради Saffron помоћу претходних поставки (препоручује се)"
+${LangFileString} Reinstall_OptionDowngrade "Уназади Saffron помоћу претходних поставки (препоручује се)"
+${LangFileString} Reinstall_OptionComponents "Додај, уклони или поново инсталирај компоненте"
+${LangFileString} Reinstall_OptionAdvanced "Промени поставке (напредно)"
+${LangFileString} Reinstall_OptionUninstall "Деинсталирај Saffron"

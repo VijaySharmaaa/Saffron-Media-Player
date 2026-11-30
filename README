@@ -1,0 +1,58 @@
+README for Saffron media player
+===============================
+
+Saffron media player is a free and open source media player, encoder and
+streamer for Windows. It plays most multimedia files, discs, devices and
+network streams, and can convert to or stream in various formats.
+
+Saffron media player is based on VLC media player 3.0.x. Unofficial; not
+affiliated with or endorsed by VideoLAN.
+
+Saffron keeps the upstream playback engine and adds a redesigned Windows
+interface. Options, command-line switches and hotkeys are the same as in the
+upstream 3.0.x release, so the upstream documentation applies. Report
+problems with Saffron to the Saffron project (see Links below).
+
+Saffron is released under the GNU General Public License, version 2 or later
+(see COPYING). AUTHORS and THANKS list the upstream authors and contributors.
+
+Links:
+======
+
+Saffron website . . . . . . https://github.com/VijaySharmaaa/Saffron-Media-Player
+Source code . . . . . . . . https://github.com/VijaySharmaaa/Saffron-Media-Player
+Problems and requests . . . https://github.com/VijaySharmaaa/Saffron-Media-Player/issues
+Upstream documentation  . . https://wiki.videolan.org/Documentation:Documentation/
+Upstream hacking guide  . . https://wiki.videolan.org/Hacker_Guide
+
+Source Code Content:
+===================
+AUTHORS            - The upstream authors.
+COPYING            - The GPL license.
+COPYING.LIB        - The LGPL license.
+INSTALL            - Installation and building instructions.
+NEWS               - Saffron release notes, followed by the upstream history.
+README             - This file.
+README.md          - Saffron overview and how to build it from source.
+THANKS             - Upstream contributors.
+
+bin/               - The saffron program.
+compat/            - compatibility library for operating systems missing
+                     essential functionalities.
+contrib/           - Facilities for retrieving external libraries and building
+                     them for systems that don't have the right versions.
+doc/               - Miscellaneous documentation of the engine.
+extras/analyser    - Code analyser and editor specific files.
+extras/buildsystem - different buildsystems specific files.
+extras/misc        - Files that don't fit in the other extras/ categories.
+extras/package     - Packaging files, such as the Windows installer.
+extras/tools/      - Facilities for retrieving external building tools needed
+                     for systems that don't have the right versions.
+include/           - Header files.
+lib/               - libVLC (engine library) source code.
+modules/           - Plugins and modules. Most of the code is here, including
+                     the Saffron interface in modules/gui/qt.
+po/                - Translations.
+share/             - Common Resources files.
+src/               - libvlccore source code.
+test/              - testing system.

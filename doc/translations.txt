@@ -1,0 +1,4 @@
+This file is part of VLC media player, on which Saffron media player is based.
+
+This file is outdated.
+Please refer to http://developers.videolan.org/i18n/vlc-howto.html

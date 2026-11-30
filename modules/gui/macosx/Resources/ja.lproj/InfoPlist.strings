@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffronはユーザー要求と同様にカメラにアクセスする必要があります。";
+"NSMicrophoneUsageDescription" = "Saffronはユーザー要求と同様にマイクにアクセスする必要があります。";
+"NSAppleEventsUsageDescription" = "Saffronは外部のメディアプレイヤーを一時停止したり再開する必要があります。";
+"NSDesktopFolderUsageDescription" = "Saffronはユーザー要求と同様にデスクトップフォルダーにアクセスする必要があります。";
+"NSDocumentsFolderUsageDescription" = "Saffronはユーザー要求と同様にドキュメントフォルダーにアクセスする必要があります。";
+"NSDownloadsFolderUsageDescription" = "Saffronはユーザー要求と同様にダウンロードフォルダーにアクセスする必要があります。";
+"NSNetworkVolumesUsageDescription" = "Saffronはユーザー要求と同様にネットワークボリュームにアクセスする必要があります。";
+"NSRemovableVolumesUsageDescription" = "Saffronはユーザー要求と同様にリムーバブルボリュームにアクセスする必要があります。";

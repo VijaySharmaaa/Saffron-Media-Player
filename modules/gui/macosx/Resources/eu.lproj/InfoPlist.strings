@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffronek kamera erabili nahi du erabiltzaileari eskatu bezala.";
+"NSMicrophoneUsageDescription" = "Saffronek mikrofonoa erabili nahi du erabiltzaileari eskatu bezala.";
+"NSAppleEventsUsageDescription" = "Saffronek kanpoko multimedia erreproduzigailuak pausarazi eta berrekin nahi ditu.";
+"NSDesktopFolderUsageDescription" = "Saffronek mahaigaineko karpeta erabili nahi du erabiltzaileari eskatu bezala.";
+"NSDocumentsFolderUsageDescription" = "Saffronek dokumentuen karpeta erabili nahi du erabiltzaileari eskatu bezala.";
+"NSDownloadsFolderUsageDescription" = "Saffronek deskargen karpeta erabili nahi du erabiltzaileari eskatu bezala.";
+"NSNetworkVolumesUsageDescription" = "Saffronek sareko bolumen bat erabili nahi du erabiltzaileari eskatu bezala.";
+"NSRemovableVolumesUsageDescription" = "Saffronek bolumen aldagarri bat erabili nahi du erabiltzaileari eskatu bezala.";

@@ -1,0 +1,37 @@
+<?xml version='1.0'?>
+<Include>
+    <?define ShortProductName = "Saffron" ?>
+    <?define ProductName = "Saffron media player" ?>
+    <?define Manufacturer = "Vijay Sharma" ?>
+    <?define AboutURL = "@SAFFRON_WEBSITE@" ?>
+    <?define SupportURL = "@SAFFRON_WEBSITE@" ?>
+    <?define UpdatesURL = "@SAFFRON_WEBSITE@" ?>
+
+    <?define VerMajor = "@SAFFRON_VERSION_MAJOR@" ?>
+    <?define VerMinor = "@SAFFRON_VERSION_MINOR@" ?>
+    <?define VerPatch = "0" ?>
+    <?define VerExtra = "0" ?>
+    <?define Version = "$(var.VerMajor).$(var.VerMinor).$(var.VerPatch)" ?>
+    <?define VersionLong = "$(var.Version).$(var.VerExtra)" ?>
+
+    <?define SourceDir = "." ?>
+
+    <?define Platform= "@WINDOWS_ARCH@" ?>
+
+    <?if $(var.Platform) = "x86" ?>
+        <?define Win64 = "no" ?>
+        <?define PlatformString = "32-bit"?>
+        <?define PlatformProgramFilesFolder = "ProgramFilesFolder" ?>
+    <?else ?>
+        <?define Win64 = "yes" ?>
+        <?define PlatformString = "64-bit"?>
+        <?define PlatformProgramFilesFolder = "ProgramFiles64Folder" ?>
+    <?endif ?>
+
+    <?define AppFolder = "Saffron" ?>
+
+
+    <?define BaseGuid = "c84aca6f-44b1-444d-ac4a-0fa144fc52" ?>
+    <?define CompInstallRegDir = "$(var.BaseGuid)10" ?>
+    <?define CompSaffronExe = "$(var.BaseGuid)11" ?>
+</Include>

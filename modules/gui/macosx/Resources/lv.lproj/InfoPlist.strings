@@ -1,0 +1,10 @@
+/* Localized versions of Info.plist keys */
+
+"NSCameraUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt kamerai.";
+"NSMicrophoneUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt mikrofonam.";
+"NSAppleEventsUsageDescription" = "Saffron vēlas pauzēt un atsākt ārējos mediju atskaņotājus.";
+"NSDesktopFolderUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt darbvirsmas mapei.";
+"NSDocumentsFolderUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt dokumentu mapei.";
+"NSDownloadsFolderUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt lejupielāžu mapei.";
+"NSNetworkVolumesUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt tīkla sējumam.";
+"NSRemovableVolumesUsageDescription" = "Saffron pēc lietotāja pieprasījuma vēlas piekļūt noņemamam sējumam.";
