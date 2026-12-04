@@ -160,7 +160,8 @@ def render(jobs):
 
 
 def level(n):
-    return 'solid' if n <= 20 else 'one' if n <= 32 else 'full'
+    # the owner's choice (2026-12-04): the same striped mark at every size, 16 px included
+    return 'full'
 
 
 def main():

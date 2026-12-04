@@ -4,6 +4,32 @@ Saffron media player release notes
 Saffron media player is based on VLC media player 3.0.25. Unofficial; not
 affiliated with or endorsed by VideoLAN.
 
+Saffron 1.0.2 (based on VLC media player 3.0.25):
+-------------------------------------------------
+
+ * The installer no longer adds the "skinned" and "reset preferences and
+   cache files" entries to the Start menu, and removes the ones older
+   versions added. Their names looked like the player's own entry, so they
+   were easy to pin by mistake; a pinned reset entry wiped all settings and
+   closed at once. Preferences > Reset Preferences still resets the
+   settings, and Preferences > Interface still switches to the skinned look
+ * Continue playback and Continue watching resume 10 seconds before the
+   point where you stopped, so you pick up the scene again; a file stopped
+   in its first 10 seconds starts from the beginning
+ * The progress bar under the video is longer: the times sit right beside
+   it. Its knob now moves smoothly instead of in steps four times a
+   second, and the loading animation glides instead of bouncing
+ * A video file goes to the player page as it starts, instead of showing
+   Home until its picture comes, also when picked from Home while another
+   one plays; the progress bar no longer stutters there
+ * As a video starts, a stale copy of the controls no longer shows above
+   the real ones, and the controls no longer cut off the volume percentage
+   until the window is resized
+ * Leaving full screen puts a maximised window straight back edge to edge,
+   with a short cross-fade instead of passing through its normal size (it could
+   also stay at its normal size while marked maximised), and restoring it
+   afterwards no longer makes it taller by the title bar
+
 Saffron 1.0.1 (based on VLC media player 3.0.25):
 -------------------------------------------------
 

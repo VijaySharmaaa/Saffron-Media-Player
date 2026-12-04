@@ -262,8 +262,6 @@
                               On="uninstall" />
                 <!-- Application shortcuts -->
                 <Shortcut Id="SaffronShortcut" Name="$(var.ProductName)" Target="[APPLICATIONFOLDER]saffron.exe" />
-                <Shortcut Id="SkinShortcut" Name="$(var.ProductName) skinned" Target="[APPLICATIONFOLDER]saffron.exe" Arguments="-Iskins" />
-                <Shortcut Id="SaffronCleanShortcut" Name="$(var.ProductName) - reset preferences and cache files" Target="[APPLICATIONFOLDER]saffron.exe" Arguments="--reset-config --reset-plugins-cache vlc://quit" />
                 <Shortcut Id="NEWSShortcut" Name="Release Notes" Target="[APPLICATIONFOLDER]NEWS.txt" />
                 <util:InternetShortcut Id="WebsiteShortcut" Name="Saffron Website" Target="$(var.AboutURL)"/>
                 <util:InternetShortcut Id="DocumentationShortcut" Name="Documentation" Target="$(var.AboutURL)"/>

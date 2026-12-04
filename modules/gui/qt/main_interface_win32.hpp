@@ -49,6 +49,7 @@ protected:
     virtual void resizeEvent( QResizeEvent *event ) Q_DECL_OVERRIDE;
     virtual bool event( QEvent * ) Q_DECL_OVERRIDE;
     virtual void updateCustomFrame( bool fullscreen ) Q_DECL_OVERRIDE;
+    virtual void leavingFullScreen() Q_DECL_OVERRIDE;
 
 private:
     HWND WinId( QWidget *);
@@ -60,6 +61,15 @@ private:
     ITaskbarList3 *p_taskbl;
     UINT taskbar_wmsg;
     bool b_frameFullScreen;   /* the margins updateCustomFrame() last set */
+    /* a maximised window's restore rectangle as full screen began: Qt 5.6
+     * hands back one grown by the caption */
+    RECT normalBeforeFullScreen;
+    bool b_normalBeforeFullScreen;
+    /* and its maximised rectangle: leaving full screen goes straight back to
+     * it, not through the normal size Qt restores first */
+    RECT maxBeforeFullScreen;
+    bool b_leavingFullScreen;
+    bool b_redrawOff;   /* drawing paused for the way out of full screen */
 
 private slots:
     void changeThumbbarButtons( int );

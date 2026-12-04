@@ -655,8 +655,9 @@ QWidget *AbstractController::createWidget( buttonType_e button, int options )
                                                   ? TimeLabel::Elapsed : TimeLabel::Remaining );
             timeLabel->setProperty( "role", "deckTime" );
             timeLabel->setFont( Theme::instance()->font( Theme::Meta ) );
-            if( button == TIME_LABEL_ELAPSED )
-                timeLabel->setAlignment( Qt::AlignLeft | Qt::AlignVCenter );
+            /* each time sits against the seek bar; spare width goes outside */
+            timeLabel->setAlignment( ( button == TIME_LABEL_ELAPSED ? Qt::AlignRight : Qt::AlignLeft )
+                                     | Qt::AlignVCenter );
             widget = timeLabel;
         }
         break;
@@ -1189,7 +1190,11 @@ void ControlsWidget::resizeEvent( QResizeEvent *e )
 /* and when its content changes width (the expert row, the aspect badge) */
 bool ControlsWidget::event( QEvent *e )
 {
-    if( e->type() == QEvent::LayoutRequest )
+    /* and when shown: before, its buttons are not polished yet and measure
+     * smaller, so a deck first laid out hidden (the player page behind Home)
+     * thought it all fit and cut its last item, the volume label, until the
+     * next layout change */
+    if( e->type() == QEvent::LayoutRequest || e->type() == QEvent::Show )
         fitDeck( width() );
     return AbstractController::event( e );
 }

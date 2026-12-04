@@ -6,7 +6,7 @@ Saffron media player is a modified version of VLC media player.
 Based on:  VLC media player 3.0.24 (3.0.x branch), upstream commit
            c128d1f15c3c858e452535b0573d38f22e91ff37
            https://code.videolan.org/videolan/vlc/-/tree/3.0.x
-Changed by: Vijay Sharma, 2026-11-10 to 2026-11-30
+Changed by: Vijay Sharma, 2026-11-10 to 2026-12-04
 
 As the GNU General Public License version 2 asks (section 2a), this file
 lists every file that was changed (M), added (A), deleted (D) or renamed (R)

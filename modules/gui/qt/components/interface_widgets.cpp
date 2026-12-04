@@ -253,11 +253,12 @@ void VideoWidget::setSize( unsigned int w, unsigned int h )
 }
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-bool VideoWidget::nativeEventFilter(const QByteArray &eventType, void *message, qintptr *)
+bool VideoWidget::nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result)
 #else
-bool VideoWidget::nativeEventFilter(const QByteArray &eventType, void *message, long *)
+bool VideoWidget::nativeEventFilter(const QByteArray &eventType, void *message, long *result)
 #endif
 {
+    Q_UNUSED( result );   /* Windows only */
 #if defined(QT_HAS_X11)
 # if defined(QT_HAS_XCB)
     if ( eventType == "xcb_generic_event_t" )
@@ -275,6 +276,29 @@ bool VideoWidget::nativeEventFilter(const QByteArray &eventType, void *message, 
         MSG* msg = static_cast<MSG*>( message );
         if ( msg->message == WM_SIZE )
             reportSize();
+        /* Qt draws nothing real in these native windows (no paint engine),
+         * but answering their WM_PAINT it copies its backing store over them:
+         * as a video starts that still held the deck drawn where the video
+         * now is, and a strip the picture did not cover yet showed it (a time
+         * label, or a whole deck). Paint them here, the video's own window
+         * excluded, and keep Qt out. */
+        else if ( msg->message == WM_PAINT && msg->hwnd &&
+                  ( msg->hwnd == reinterpret_cast<HWND>( internalWinId() ) ||
+                    ( stable && msg->hwnd == reinterpret_cast<HWND>( stable->internalWinId() ) ) ) )
+        {
+            PAINTSTRUCT ps;
+            if ( HDC dc = BeginPaint( msg->hwnd, &ps ) )
+            {
+                const QColor c = Theme::instance()->color( Theme::VideoSurface );
+                HBRUSH brush = CreateSolidBrush( RGB( c.red(), c.green(), c.blue() ) );
+                FillRect( dc, &ps.rcPaint, brush );
+                DeleteObject( brush );
+                EndPaint( msg->hwnd, &ps );
+            }
+            if ( result )   /* NULL from the event loop, set from the window procedure */
+                *result = 0;
+            return true;
+        }
     }
 #endif
     // Let Qt handle that event in any case
@@ -1076,8 +1100,12 @@ TimeLabel::TimeLabel( intf_thread_t *_p_intf, TimeLabel::Display _displayType  )
               this, &TimeLabel::setRemainingTime );
 
 
-    auto updateStyle = [this]() {
-        setStyleSheet( "TimeLabel {  padding-left: 4px; padding-right: 4px; }" );
+    /* no padding on the side that faces the seek bar */
+    const int padLeft = _displayType == TimeLabel::Remaining ? 0 : 4;
+    const int padRight = _displayType == TimeLabel::Elapsed ? 0 : 4;
+    auto updateStyle = [this, padLeft, padRight]() {
+        setStyleSheet( QString( "TimeLabel { padding-left: %1px; padding-right: %2px; }" )
+                       .arg( padLeft ).arg( padRight ) );
     };
 
     updateStyle();
@@ -1106,15 +1134,12 @@ void TimeLabel::refresh()
 
 void TimeLabel::setDisplayPosition( float pos, int64_t t, int length )
 {
-    /* the deck's seek-row labels keep at least the token width */
-    const QSize deckMin( displayType == TimeLabel::Both ? 0
-                         : Theme::instance()->px( RedesignTokens::Deck::TimeW ), 0 );
     /* the design's minus sign, U+2212 */
     const QChar minus( 0x2212 );
     cachedPos = pos;
     if( pos == -1.f )
     {
-        setMinimumSize( deckMin );
+        setMinimumSize( 0, 0 );
         if( displayType == TimeLabel::Both )
             setText( "--:--/--:--" );
         else
@@ -1145,7 +1170,6 @@ void TimeLabel::setDisplayPosition( float pos, int64_t t, int length )
     }
     /* shortcut: equal-width digits come from the font (Segoe UI's default
        figures); Qt 5.6 cannot ask for tnum. The minimum size stops jitter. */
-    minsize = minsize.expandedTo( deckMin );
 
     switch( displayType )
     {

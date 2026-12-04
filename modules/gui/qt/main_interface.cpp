@@ -38,6 +38,7 @@
 #include "util/theme.hpp"
 
 #include "components/interface_widgets.hpp"     // bgWidget, videoWidget
+#include "components/library/thumbnailer.hpp"  // Thumbnailer::isVideo
 #include "components/toast.hpp"
 #include "components/drop_overlay.hpp"
 #include "components/video_overlays.hpp"
@@ -748,18 +749,21 @@ void MainInterface::onInputChanged( bool hasInput )
         b_audioModeCheck = true;
         /* a stream buffers before it plays: show the player at once, where
          * the buffering ring is (the prototype's startStream()); audio mode
-         * then takes over from it as for a file. Files keep the page until
-         * they play, as before.
-         * shortcut: b_browsing can't tell a stream the user opened from the
-         * playlist moving on, so one opened while browsing during playback
-         * keeps the page (as audio mode does); clear it in the Open paths
-         * if that matters. */
+         * then takes over from it as for a file. A video file too: its video
+         * comes once decoding starts, and Home showed until then with the
+         * now-playing bar. Other files keep the page until they play. The
+         * playlist moving on while browsing keeps the page (b_browsing);
+         * media the user opens clears it (mediaOpened). */
         input_item_t *item = input_GetItem( THEMIM->getInput() );
         char *uri = input_item_GetURI( item );
         QWidget *current = stackCentralW->currentWidget();
-        if( uri && strncmp( uri, "file://", 7 ) && !b_browsing && isLibraryPage( current )
+        if( uri && ( strncmp( uri, "file://", 7 ) || Thumbnailer::isVideo( qfu( uri ) ) )
+         && !b_browsing && isLibraryPage( current )
          && current != sidebar->page( Sidebar::Preferences ) )
-            showTab( bgWidget );
+            /* a video output kept from the last input asks for no window
+             * again: the video then, not the art page it never left */
+            showTab( videoWidget && videoWidget->hasWindow() ? static_cast<QWidget *>( videoWidget )
+                                                             : bgWidget );
         free( uri );
         /* a new audio output (device change) starts without the tap */
         SpectrumWidget::setTap( p_intf, true );
@@ -1401,6 +1405,13 @@ void MainInterface::setVideoFullScreen( bool fs )
     }
     else
     {
+        /* now, not from the event the vout posts: shown while the window
+         * changes underneath, it went white */
+        if( fullscreenControls )
+            QMetaObject::invokeMethod( fullscreenControls, "hideFSC", Qt::DirectConnection );
+        /* before the first change below (the deck and title bar back) */
+        if( isFullScreen() )
+            leavingFullScreen();
         setMinimalView( b_minimalView );
         if( focusBeforeFullScreen && focusBeforeFullScreen->isVisible() )
             focusBeforeFullScreen->setFocus( Qt::OtherFocusReason );
@@ -2711,6 +2722,7 @@ void MainInterface::setInterfaceFullScreen( bool fs )
     }
     else
     {
+        leavingFullScreen();
         setWindowState( windowState() & ~Qt::WindowFullScreen );
         updateCustomFrame( false );
     }

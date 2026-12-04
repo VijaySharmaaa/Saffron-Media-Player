@@ -180,8 +180,15 @@ namespace RedesignTokens
         static const int SeekTick = 250, VolumeFill = 120, EqBand = 150, Toggle = 150, PlayPress = 100;
         static const int PlayPressScale = 92;   /* percent of its size while pressed */
         static const int ImmersiveIdle = 2500, ImmersiveFade = 300;
-        /* the seek bar's loading bounce: one sweep, shown after the delay */
+        /* the seek bar's loading glide: one sweep, shown after the delay */
         static const int SeekLoading = 2000, SeekLoadingDelay = 500;
+        /* the knob's smooth travel: a repaint per frame (~60 fps), at most
+         * SeekLead ms past the last position report, and a report up to
+         * SeekJitter ms behind the knob is not a step back */
+        static const int SeekFrame = 16, SeekLead = 500, SeekJitter = 300;
+        /* a report moving the knob less than SeekSnap ms of media eases it
+         * there (time constant SeekEase ms) instead of a jump */
+        static const int SeekSnap = 2000, SeekEase = 90;
         static const int SlideOffset = 28, RiseOffset = 8, DropOffset = 6, ToastOffset = 12;
     }
 
@@ -278,7 +285,7 @@ namespace RedesignTokens
     namespace Deck
     {
         static const int PadX = 16, PadTop = 10, PadBottom = 12, RowGap = 6, Gap = 4;
-        static const int SeekRowGap = 12, TimeW = 52;
+        static const int SeekRowGap = 4;
         static const int SeparatorH = 20, SeparatorMargin = 6;
         static const int PlayGlyph = 28, KnobHalo = 3, ChapterGap = 2;
         static const int VolumeH = 24, VolumeTickH = 16, VolumeLabelW = 40;

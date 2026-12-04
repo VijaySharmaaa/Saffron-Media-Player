@@ -28,6 +28,7 @@
 #include "menus.hpp"
 #include "util/qt_dirs.hpp"
 #include "components/library/thumbnailer.hpp"
+#include "main_interface.hpp"
 
 #include <QStringList>
 #include <QDateTime>
@@ -310,6 +311,8 @@ int Open::openMRLwithOptions( intf_thread_t* p_intf,
     /* Add to recent items, only if played */
     if( i_ret == VLC_SUCCESS && b_start && b_playlist )
         RecentsMRL::getInstance( p_intf )->addRecent( mrl );
+    if( i_ret == VLC_SUCCESS && b_start && p_intf->p_sys->p_mi )
+        p_intf->p_sys->p_mi->mediaOpened();
 
     /* Free options */
     if ( ppsz_options != NULL )

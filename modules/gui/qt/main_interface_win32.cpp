@@ -41,6 +41,7 @@
 #include <cassert>
 
 #include <QTimer>
+#include <QVariantAnimation>
 #include <QWindow>
 #include <qpa/qplatformnativeinterface.h>
 /* the contribs only expose qplatformnativeinterface.h among the QPA
@@ -109,6 +110,9 @@ MainInterfaceWin32::MainInterfaceWin32( intf_thread_t *_p_intf )
     , himl( NULL )
     , p_taskbl( NULL )
     , b_frameFullScreen( false )
+    , b_normalBeforeFullScreen( false )
+    , b_leavingFullScreen( false )
+    , b_redrawOff( false )
 {
     /* Volume keys */
     _p_intf->p_sys->disable_volume_keys = var_InheritBool( _p_intf, "qt-disable-volume-keys" );
@@ -130,9 +134,13 @@ MainInterfaceWin32::MainInterfaceWin32( intf_thread_t *_p_intf )
 void MainInterfaceWin32::updateCustomFrame( bool fullscreen )
 {
     if( !titleBar->hasCaptionButtons() || !windowHandle() || !windowHandle()->handle() )
+    {
+        b_leavingFullScreen = false;
         return;
+    }
     HWND hwnd = WinId( this );
     QMargins margins;
+    LONG border = 0;   /* the side frame: a maximised window hangs that far off its monitor */
     if( !fullscreen )
     {
         /* the frames at the dpi of the window's screen: Windows 10 scales
@@ -150,6 +158,7 @@ void MainInterfaceWin32::updateCustomFrame( bool fullscreen )
         if( !dpiFor || !adjustForDpi || !adjustForDpi( &r, style, FALSE, exStyle, dpiFor( hwnd ) ) )
             AdjustWindowRectEx( &r, style, FALSE, exStyle );
         margins.setTop( r.top );
+        border = -r.left;
     }
     /* Qt keeps the client size when the margins change: a maximised window
      * must keep its rectangle */
@@ -168,6 +177,21 @@ void MainInterfaceWin32::updateCustomFrame( bool fullscreen )
     placement.length = sizeof( placement );
     const bool placed = zoomed && oldMargins != margins && !fullscreen && !b_frameFullScreen
                      && IsWindowVisible( hwnd ) && GetWindowPlacement( hwnd, &placement );
+    const bool fromFullScreen = b_frameFullScreen && !fullscreen;
+    if( fullscreen && !b_frameFullScreen )
+    {
+        /* full screen comes and goes at once: no minimise/maximise animation
+         * on the way back (Qt restores, then maximises), on again after */
+        WinTheme::setDword( hwnd, WinTheme::ATTR_NO_TRANSITIONS, TRUE, 0 );
+        WINDOWPLACEMENT wp;
+        wp.length = sizeof( wp );
+        b_normalBeforeFullScreen = zoomed && GetWindowPlacement( hwnd, &wp );
+        if( b_normalBeforeFullScreen )
+        {
+            normalBeforeFullScreen = wp.rcNormalPosition;
+            maxBeforeFullScreen = before;
+        }
+    }
     b_frameFullScreen = fullscreen;
     native->setWindowProperty( windowHandle()->handle(), "WindowsCustomMargins",
                                QVariant::fromValue( margins ) );
@@ -175,17 +199,126 @@ void MainInterfaceWin32::updateCustomFrame( bool fullscreen )
      * queued event: take it now, or a resize() right after (the video
      * closing at the end of full screen) moves the window by that height */
     QWindowSystemInterface::flushWindowSystemEvents( QEventLoop::ExcludeUserInputEvents );
+    if( fromFullScreen && !zoomed )
+        b_normalBeforeFullScreen = false;
+    if( fromFullScreen )
+        QTimer::singleShot( 0, this, [this]() {
+            WinTheme::setDword( WinId( this ), WinTheme::ATTR_NO_TRANSITIONS, FALSE, 0 );
+        } );
     if( zoomed )
     {
+        /* back from full screen, Qt 5.6 puts the normal rectangle back on a
+         * window Windows still has maximised, whose maximise then does
+         * nothing: it stayed that small, maximised. Take the maximised
+         * rectangle of its monitor instead. */
+        MONITORINFO mi;
+        mi.cbSize = sizeof( mi );
+        const HMONITOR monitor = MonitorFromWindow( hwnd, MONITOR_DEFAULTTONEAREST );
+        if( fromFullScreen && b_normalBeforeFullScreen
+            && MonitorFromRect( &maxBeforeFullScreen, MONITOR_DEFAULTTONEAREST ) == monitor )
+            before = maxBeforeFullScreen;
+        else if( fromFullScreen && GetMonitorInfo( monitor, &mi ) )
+        {
+            before = mi.rcWork;
+            InflateRect( &before, border, border );
+        }
         SetWindowPos( hwnd, NULL, before.left, before.top, before.right - before.left,
                       before.bottom - before.top,
                       SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED );
+        /* and the size it restores to, as it was before full screen */
+        WINDOWPLACEMENT wp;
+        wp.length = sizeof( wp );
+        if( fromFullScreen && b_normalBeforeFullScreen && GetWindowPlacement( hwnd, &wp ) )
+        {
+            wp.rcNormalPosition = normalBeforeFullScreen;
+            SetWindowPlacement( hwnd, &wp );
+        }
         if( placed )
         {
             placement.rcNormalPosition.top += oldMargins.top() - margins.top();
             SetWindowPlacement( hwnd, &placement );
         }
     }
+    b_leavingFullScreen = false;
+}
+
+/* A picture of the window as it is, shown over it in a layered popup that
+ * fades out over ms: the window can change underneath, the eye sees a
+ * cross-fade. GDI and layered windows, no Qt window to wait for. */
+static void crossFadeFrom( HWND hwnd, int ms, QObject *owner )
+{
+    RECT r;
+    if( !GetWindowRect( hwnd, &r ) )
+        return;
+    const int w = r.right - r.left, h = r.bottom - r.top;
+    HDC screen = GetDC( NULL );
+    HDC mem = CreateCompatibleDC( screen );
+    HBITMAP bmp = CreateCompatibleBitmap( screen, w, h );
+    HGDIOBJ old = SelectObject( mem, bmp );
+    /* the window alone, its video included (PW_RENDERFULLCONTENT, Windows
+     * 8.1+): no other window, such as the full-screen controller hiding */
+    if( !PrintWindow( hwnd, mem, 2 /* PW_RENDERFULLCONTENT */ ) )
+        BitBlt( mem, 0, 0, w, h, screen, r.left, r.top, SRCCOPY );
+    HWND layer = CreateWindowExW( WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW
+                                  | WS_EX_NOACTIVATE | WS_EX_TOPMOST, L"STATIC", NULL, WS_POPUP,
+                                  r.left, r.top, w, h, NULL, NULL, GetModuleHandleW( NULL ), NULL );
+    POINT dst = { r.left, r.top }, src = { 0, 0 };
+    SIZE size = { w, h };
+    BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, 0 };
+    if( !layer || !UpdateLayeredWindow( layer, screen, &dst, &size, mem, &src, 0, &blend, ULW_ALPHA ) )
+    {
+        if( layer )
+            DestroyWindow( layer );
+        SelectObject( mem, old );
+        DeleteObject( bmp );
+        DeleteDC( mem );
+        ReleaseDC( NULL, screen );
+        return;
+    }
+    ShowWindow( layer, SW_SHOWNOACTIVATE );
+    ReleaseDC( NULL, screen );
+
+    QVariantAnimation *fade = new QVariantAnimation( owner );
+    fade->setStartValue( 255 );
+    fade->setEndValue( 0 );
+    fade->setDuration( ms );
+    fade->setEasingCurve( QEasingCurve::OutCubic );
+    QObject::connect( fade, &QVariantAnimation::valueChanged, [layer]( const QVariant &v ) {
+        BLENDFUNCTION b = { AC_SRC_OVER, 0, static_cast<BYTE>( v.toInt() ), 0 };
+        UpdateLayeredWindow( layer, NULL, NULL, NULL, NULL, NULL, 0, &b, ULW_ALPHA );
+    } );
+    QObject::connect( fade, &QVariantAnimation::finished, [layer, mem, bmp, old]() {
+        DestroyWindow( layer );
+        SelectObject( mem, old );
+        DeleteObject( bmp );
+        DeleteDC( mem );
+    } );
+    fade->start( QAbstractAnimation::DeleteWhenStopped );
+}
+
+void MainInterfaceWin32::leavingFullScreen()
+{
+    b_leavingFullScreen = b_frameFullScreen && b_normalBeforeFullScreen;
+    /* the way back takes a few steps (style, size, the deck coming back,
+     * the video's new size), each drawn as it came: a white strip, then
+     * the layout, then the picture. Draw none of them, then the result at
+     * once, when the event loop is back from the layout they posted */
+    HWND hwnd = WinId( this );
+    /* called first by the video's way out, then by the window's */
+    if( b_redrawOff || !b_frameFullScreen || !hwnd || !IsWindowVisible( hwnd ) )
+        return;
+    b_redrawOff = true;
+    /* and a cross-fade into it, unless Windows animations are off */
+    const int ms = Theme::instance()->duration( Theme::ViewChange );
+    if( ms > 0 )
+        crossFadeFrom( hwnd, ms, this );
+    SendMessage( hwnd, WM_SETREDRAW, FALSE, 0 );
+    QTimer::singleShot( 0, this, [this]() {
+        HWND h = WinId( this );
+        b_redrawOff = false;
+        SendMessage( h, WM_SETREDRAW, TRUE, 0 );
+        RedrawWindow( h, NULL, NULL, RDW_ERASE | RDW_FRAME | RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW );
+    } );
 }
 
 /* A maximised client rect covering the whole monitor reads as full screen
@@ -443,6 +576,21 @@ bool MainInterfaceWin32::nativeEventFilter(const QByteArray &, void *message, lo
                 if( result )
                     *result = 0;
                 return true;
+        }
+    }
+
+    /* leaving full screen, maximised: every move or resize Qt makes on the
+     * way (its normal rectangle first) lands on the maximised one instead */
+    if( msg->message == WM_WINDOWPOSCHANGING && b_leavingFullScreen && msg->hwnd == WinId( this ) )
+    {
+        WINDOWPOS *pos = reinterpret_cast<WINDOWPOS *>( msg->lParam );
+        if( ( pos->flags & ( SWP_NOSIZE | SWP_NOMOVE ) ) != ( SWP_NOSIZE | SWP_NOMOVE ) )
+        {
+            pos->x = maxBeforeFullScreen.left;
+            pos->y = maxBeforeFullScreen.top;
+            pos->cx = maxBeforeFullScreen.right - maxBeforeFullScreen.left;
+            pos->cy = maxBeforeFullScreen.bottom - maxBeforeFullScreen.top;
+            pos->flags &= ~( SWP_NOSIZE | SWP_NOMOVE );
         }
     }
 

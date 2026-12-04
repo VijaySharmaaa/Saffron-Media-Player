@@ -124,7 +124,7 @@ void SeekStyle::drawComplexControl( ComplexControl cc, const QStyleOptionComplex
         painter->drawRoundedRect( QRectF( bar.left(), bar.top(), sliderPos, track ), radius, radius );
     }
 
-    /* loading: a segment bouncing along the track */
+    /* loading: a segment gliding along the track */
     if( slideroptions->buffering == 0.0 && slideroptions->animationloading > 0.0 )
     {
         const qreal w = bar.width() / 6;

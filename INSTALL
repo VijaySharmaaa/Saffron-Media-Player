@@ -45,15 +45,15 @@ Inside the build image:
    make -C win64 -j"$(nproc)"
    make -C win64 package-win-common
 
-The runnable program is then win64/saffron-1.0.1/saffron.exe. Copy that folder
+The runnable program is then win64/saffron-1.0.2/saffron.exe. Copy that folder
 to Windows and start saffron.exe; run it with -vvv to see detailed messages.
 
 
 Packages
 ========
 
-   make -C win64 package-win32-exe     installer, saffron-1.0.1-win64.exe
-   make -C win64 package-win32-zip     portable archive, saffron-1.0.1-win64.zip
-   make -C win64 package-win32-7zip    portable archive, saffron-1.0.1-win64.7z
+   make -C win64 package-win32-exe     installer, saffron-1.0.2-win64.exe
+   make -C win64 package-win32-zip     portable archive, saffron-1.0.2-win64.zip
+   make -C win64 package-win32-7zip    portable archive, saffron-1.0.2-win64.7z
 
-The portable archives unpack to a saffron-1.0.1 folder.
+The portable archives unpack to a saffron-1.0.2 folder.

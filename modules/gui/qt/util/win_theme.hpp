@@ -34,6 +34,7 @@ namespace WinTheme
 
     enum
     {
+        ATTR_NO_TRANSITIONS = 3,    /* DWMWA_TRANSITIONS_FORCEDISABLED, Vista+ */
         ATTR_DARK_1809      = 19,   /* undocumented, builds 17763..18984 */
         ATTR_DARK           = 20,   /* DWMWA_USE_IMMERSIVE_DARK_MODE, 18985+ */
         ATTR_CORNER         = 33,   /* DWMWA_WINDOW_CORNER_PREFERENCE, 22000+ */

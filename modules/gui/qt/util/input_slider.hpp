@@ -36,6 +36,7 @@
 #include <QSlider>
 #include <QPainter>
 #include <QTime>
+#include <QElapsedTimer>
 
 class QMouseEvent;
 class QWheelEvent;
@@ -104,6 +105,26 @@ private:
     qreal mLoading;
     QSequentialAnimationGroup *animLoading;
     QTimer *startAnimLoadingTimer;
+
+    /* smooth travel: the core reports the position 4 times a second; between
+     * reports the knob moves on from the last one at the playback rate */
+    float f_anchorPos;       /* -1: none */
+    QElapsedTimer anchorClock;
+    float f_rate;
+    bool b_playing;
+    /* the last report, and whether it moved on from the one before: at the
+     * start (and while buffering) "playing" comes before the clock moves */
+    float f_lastReport;
+    bool b_moving;
+    QTimer *smoothTimer;
+    float shownPos() const;
+    /* what the knob shows: shownPos() eased in when a report moves it a
+     * little (playback starting), at once for a seek */
+    float f_displayPos;
+    QElapsedTimer displayClock;
+    float displayedPos();
+    void reanchor();
+    void updateSmoothTimer();
 
     WheelToVLCConverter wheelEventConverter;
 

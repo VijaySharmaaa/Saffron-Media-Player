@@ -382,16 +382,17 @@ ${MementoSection} "$(Name_Section02a)" SEC02a
   CreateDirectory "$SMPROGRAMS\Saffron"
   CreateShortCut "$SMPROGRAMS\Saffron\Saffron media player.lnk" \
     "$INSTDIR\saffron.exe" ""
-  CreateShortCut "$SMPROGRAMS\Saffron\Saffron media player skinned.lnk" \
-    "$INSTDIR\saffron.exe" "-Iskins"
   CreateShortCut "$SMPROGRAMS\Saffron\Documentation.lnk" \
     "$INSTDIR\Documentation.url"
   CreateShortCut "$SMPROGRAMS\Saffron\Release Notes.lnk" \
     "$INSTDIR\NEWS.txt" ""
   CreateShortCut "$SMPROGRAMS\Saffron\Saffron Website.lnk" \
     "$INSTDIR\Saffron Website.url"
-  CreateShortCut "$SMPROGRAMS\Saffron\Saffron media player - reset preferences and cache files.lnk" \
-    "$INSTDIR\saffron.exe" "--reset-config --reset-plugins-cache vlc://quit"
+  ; no skinned or reset entries: their names look like the player's, so they got
+  ; pinned by mistake (the reset one wipes the settings). Drop the ones older
+  ; installs created.
+  Delete "$SMPROGRAMS\Saffron\Saffron media player skinned.lnk"
+  Delete "$SMPROGRAMS\Saffron\Saffron media player - reset preferences and cache files.lnk"
 ${MementoSectionEnd}
 
 ${MementoSection} "$(Name_Section02b)" SEC02b

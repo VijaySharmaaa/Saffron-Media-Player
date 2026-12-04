@@ -64,6 +64,8 @@ public:
     /* The picture in host (the now-playing bar's thumb, the mini player's
      * art), scaled to fit; NULL brings it back here */
     void setHost( QWidget * );
+    /* a video output holds the window (it stays for the next input) */
+    bool hasWindow() const { return stable != NULL; }
 
 protected:
     QPaintEngine *paintEngine() const Q_DECL_OVERRIDE

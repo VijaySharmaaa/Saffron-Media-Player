@@ -49,6 +49,8 @@
 #include <QApplication>
 #include <QSequentialAnimationGroup>
 
+#include <cmath>
+
 namespace {
     int const MIN_SLIDER_VALUE = 0;
     int const MAX_SLIDER_VALUE = 10000;
@@ -68,6 +70,13 @@ SeekSlider::SeekSlider( intf_thread_t *p_intf, Qt::Orientation q, QWidget *_pare
     inputLength = 0;
     b_seekable = true;
     alternativeStyle = NULL;
+    f_anchorPos = -1.f;
+    f_rate = 1.f;
+    f_lastReport = -1.f;
+    b_moving = false;
+    f_displayPos = -1.f;
+    smoothTimer = NULL;    /* made below; setPosition() runs before */
+    b_playing = THEMIM->getIM()->playingStatus() == PLAYING_S;
 
     /* Timer used to fire intermediate updatePos() when sliding */
     seekLimitTimer = new QTimer( this );
@@ -106,17 +115,17 @@ SeekSlider::SeekSlider( intf_thread_t *p_intf, Qt::Orientation q, QWidget *_pare
     QPropertyAnimation *animLoadingIn = new QPropertyAnimation( this, "loadingProperty", this );
     animLoadingIn->setStartValue( 0.0 );
     animLoadingIn->setEndValue( 1.0 );
-    animLoadingIn->setEasingCurve( QEasingCurve::OutBounce );
+    animLoadingIn->setEasingCurve( QEasingCurve::InOutSine );
     QPropertyAnimation *animLoadingOut = new QPropertyAnimation( this, "loadingProperty", this );
     animLoadingOut->setStartValue( 1.0 );
     animLoadingOut->setEndValue( 0.0 );
-    animLoadingOut->setEasingCurve( QEasingCurve::OutBounce );
+    animLoadingOut->setEasingCurve( QEasingCurve::InOutSine );
 
     animLoading = new QSequentialAnimationGroup( this );
     animLoading->addAnimation( animLoadingIn );
     animLoading->addAnimation( animLoadingOut );
     animLoading->setLoopCount( -1 );
-    /* Windows animations turned off while it bounces: it stops at the next turn */
+    /* Windows animations turned off while it glides: it stops at the next turn */
     connect( animLoading, &QAbstractAnimation::currentLoopChanged, this, [this]() {
         if( Theme::instance()->duration( Theme::SeekLoading ) == 0 )
         {
@@ -124,6 +133,36 @@ SeekSlider::SeekSlider( intf_thread_t *p_intf, Qt::Orientation q, QWidget *_pare
             mLoading = 0.0;
             update();
         }
+    } );
+
+    smoothTimer = new QTimer( this );
+    smoothTimer->setTimerType( Qt::PreciseTimer );
+    smoothTimer->setInterval( RedesignTokens::Motion::SeekFrame );
+    connect( smoothTimer, &QTimer::timeout, this, [this]() {
+        if( isVisible() )
+            update();
+        else
+            smoothTimer->stop();    /* setPosition() starts it again once shown */
+    } );
+    /* a seek by the user (drag, click, keys, wheel): the knob is there now */
+    connect( this, &SeekSlider::sliderDragged, this, [this]( float pos ) {
+        if( f_anchorPos >= 0.f )
+        {
+            f_anchorPos = pos;
+            f_displayPos = pos;
+            anchorClock.restart();
+            update();
+        }
+    } );
+    connect( THEMIM->getIM(), &InputManager::rateChanged, this, [this]( float rate ) {
+        reanchor();
+        f_rate = rate;
+    } );
+    connect( THEMIM->getIM(), &InputManager::playingStatusChanged, this, [this]( int status ) {
+        reanchor();
+        b_playing = status == PLAYING_S;
+        updateSmoothTimer();
+        update();
     } );
 
     startAnimLoadingTimer = new QTimer( this );
@@ -219,6 +258,11 @@ void SeekSlider::setPosition( float pos, int64_t time, int length )
         mTimeTooltip->hide();
         isSliding = false;
         setValue( 0 );
+        f_anchorPos = -1.f;
+        f_displayPos = -1.f;
+        f_lastReport = -1.f;
+        b_moving = false;
+        updateSmoothTimer();
         return;
     }
     else if( !isEnabled() )
@@ -230,8 +274,20 @@ void SeekSlider::setPosition( float pos, int64_t time, int length )
         b_refocus = false;
     }
 
+    inputLength = length;
     if( !isSliding )
     {
+        /* a report a little behind the knob is the report's own delay, not a
+         * step back: keep the knob going instead of twitching it back */
+        b_moving = f_lastReport >= 0.f && pos > f_lastReport;
+        f_lastReport = pos;
+        const float shown = shownPos();
+        const float jitter = length > 0
+            ? RedesignTokens::Motion::SeekJitter / 1000.f * f_rate / length : 0.f;
+        f_anchorPos = ( shown > pos && shown - pos < jitter ) ? shown : pos;
+        anchorClock.restart();
+        updateSmoothTimer();
+
         setValue( pos * static_cast<float>( maximum() ) );
         if ( animLoading != NULL && pos >= 0.0f && animLoading->state() != QAbstractAnimation::Stopped )
         {
@@ -240,8 +296,51 @@ void SeekSlider::setPosition( float pos, int64_t time, int length )
         }
 
     }
+}
 
-    inputLength = length;
+float SeekSlider::shownPos() const
+{
+    if( f_anchorPos < 0.f || !b_playing || !b_moving || inputLength <= 0 || !anchorClock.isValid() )
+        return f_anchorPos;
+    /* at most SeekLead ahead of the last report: a stalled input (buffering)
+     * holds the knob there until the next one */
+    const qint64 ms = qMin( anchorClock.elapsed(), qint64( RedesignTokens::Motion::SeekLead ) );
+    return qMin( 1.f, f_anchorPos + ms * f_rate / ( inputLength * 1000.f ) );
+}
+
+float SeekSlider::displayedPos()
+{
+    const float target = shownPos();
+    const qint64 ms = displayClock.isValid() ? displayClock.restart() : 0;
+    if( !displayClock.isValid() )
+        displayClock.start();
+    const float snap = inputLength > 0
+        ? RedesignTokens::Motion::SeekSnap / 1000.f * f_rate / inputLength : 0.f;
+    if( f_displayPos < 0.f || target < 0.f || !b_playing || qAbs( target - f_displayPos ) > snap )
+        f_displayPos = target;
+    else
+        f_displayPos += ( target - f_displayPos )
+                        * ( 1.f - std::exp( -ms / float( RedesignTokens::Motion::SeekEase ) ) );
+    return f_displayPos;
+}
+
+void SeekSlider::reanchor()
+{
+    if( f_anchorPos >= 0.f )
+        f_anchorPos = shownPos();
+    anchorClock.restart();
+}
+
+void SeekSlider::updateSmoothTimer()
+{
+    if( !smoothTimer )
+        return;
+    const bool run = alternativeStyle && b_playing && f_anchorPos >= 0.f && inputLength > 0
+                     && b_seekable && isVisible();
+    if( run && !smoothTimer->isActive() )
+        smoothTimer->start();
+    else if( !run )
+        smoothTimer->stop();
 }
 
 void SeekSlider::startSeekTimer()
@@ -465,7 +564,9 @@ void SeekSlider::paintEvent( QPaintEvent *ev )
             option.buffering = 0.0;
         option.length = inputLength;
         option.animationloading = mLoading;
-        option.sliderPosition = sliderPosition();
+        /* dragging: where the mouse is; else where playback is now */
+        option.sliderPosition = ( isSliding || f_anchorPos < 0.f ) ? sliderPosition()
+                              : qRound( displayedPos() * maximum() );
         option.sliderValue = value();
         option.maximum = maximum();
         option.minimum = minimum();
@@ -560,7 +661,7 @@ inline float SeekSlider::getValuePercentageFromXPos( int posX )
 
 void SeekSlider::startAnimLoading()
 {
-    /* reduced motion: an endless bounce is motion, the disabled bar says enough */
+    /* reduced motion: an endless glide is motion, the disabled bar says enough */
     const int ms = Theme::instance()->duration( Theme::SeekLoading );
     if( ms == 0 )
         return;

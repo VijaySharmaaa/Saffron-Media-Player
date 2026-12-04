@@ -120,7 +120,10 @@ void InputManager::setInput( input_thread_t *_p_input )
             char *uri = input_item_GetURI( p_item );
 
             RecentsMRL *recents = RecentsMRL::getInstance( p_intf );
-            int i_time = recents->time( qfu(uri) );
+            /* resume a little before the saved point, to pick up the scene
+             * again; a point closer to the start than that is not resumed */
+            static const int i_rewind = 10000; /* ms, as time() */
+            int i_time = recents->time( qfu(uri) ) - i_rewind;
             /* a Continue watching card: the seek of qt-continue "always"
              * (MainInterface::resumePlayback), for this input only */
             if( recents->takeResume( qfu( uri ) ) )

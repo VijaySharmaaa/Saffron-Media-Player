@@ -87,6 +87,9 @@ public:
     virtual ~MainInterface();
 
     static const QEvent::Type ToolbarsNeedRebuild;
+    /* Media the user opened to play now (not the playlist moving on): it
+     * takes the player page, also from a library page browsed meanwhile */
+    void mediaOpened() { b_browsing = false; }
 
     /* Video requests from core */
     bool getVideo( struct vout_window_t *,
@@ -149,6 +152,8 @@ protected:
     void resizeWindow(int width, int height);
     /* Called before entering and after leaving full screen */
     virtual void updateCustomFrame( bool /* fullscreen */ ) {}
+    /* Called just before the window leaves full screen */
+    virtual void leavingFullScreen() {}
 
 protected:
     /* Main Widgets Creation */
