@@ -26,6 +26,7 @@
 #include <QApplication>
 #include <QEvent>
 #include <QKeyEvent>
+#include <QWheelEvent>
 
 #ifdef _WIN32
 # include <windows.h>
@@ -58,6 +59,25 @@ bool OverlayWindow::event( QEvent *e )
          * handlers (they do not read the position): sendEvent() would route
          * the drag back to its current target, this window, forever. */
         return parentWidget() && static_cast<QObject *>( parentWidget() )->event( e );
+    case QEvent::Wheel:
+        /* Qt sends the wheel to its window under the mouse, input-transparent
+         * or not: a pass-input overlay (the holiday snow over the whole
+         * player) took the wheel from the page under it. Hand it to the
+         * owner's widget under the mouse; ignored, it goes up its parents. */
+        if( ( windowFlags() & Qt::WindowTransparentForInput ) && parentWidget() )
+        {
+            QWheelEvent *w = static_cast<QWheelEvent *>( e );
+            QWidget *owner = parentWidget();
+            QWidget *target = owner->childAt( owner->mapFromGlobal( w->globalPos() ) );
+            if( !target )
+                target = owner;
+            QWheelEvent copy( target->mapFromGlobal( w->globalPos() ), w->globalPosF(), w->pixelDelta(),
+                              w->angleDelta(), w->delta(), w->orientation(), w->buttons(),
+                              w->modifiers(), w->phase() );
+            QApplication::sendEvent( target, &copy );
+            return true;
+        }
+        return QWidget::event( e );
     default:
         return QWidget::event( e );
     }

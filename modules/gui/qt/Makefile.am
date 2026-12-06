@@ -99,6 +99,7 @@ libqt_plugin_la_SOURCES = \
 	gui/qt/components/overlay_host.cpp gui/qt/components/overlay_host.hpp \
 	gui/qt/components/side_panel.cpp gui/qt/components/side_panel.hpp \
 	gui/qt/components/toast.cpp gui/qt/components/toast.hpp \
+	gui/qt/components/holiday_effects.cpp gui/qt/components/holiday_effects.hpp \
 	gui/qt/components/drop_overlay.cpp gui/qt/components/drop_overlay.hpp \
 	gui/qt/components/video_overlays.cpp gui/qt/components/video_overlays.hpp \
 	gui/qt/components/sidebar.cpp gui/qt/components/sidebar.hpp \
@@ -234,6 +235,7 @@ nodist_libqt_plugin_la_SOURCES = \
 	gui/qt/components/controller.moc.cpp \
 	gui/qt/components/overlay_host.moc.cpp \
 	gui/qt/components/toast.moc.cpp \
+	gui/qt/components/holiday_effects.moc.cpp \
 	gui/qt/components/sidebar.moc.cpp \
 	gui/qt/components/prefs_page.moc.cpp \
 	gui/qt/components/title_bar.moc.cpp \
@@ -453,6 +455,12 @@ libqt_plugin_la_RES = \
 	gui/qt/pixmaps/saffron/dark/ui/saffron-mark-32.png \
 	gui/qt/pixmaps/saffron/dark/ui/saffron-mark-36.png \
 	gui/qt/pixmaps/saffron/dark/ui/saffron-mark.svg \
+	gui/qt/pixmaps/saffron/dark/ui/santa-18.png \
+	gui/qt/pixmaps/saffron/dark/ui/santa-22.png \
+	gui/qt/pixmaps/saffron/dark/ui/santa-23.png \
+	gui/qt/pixmaps/saffron/dark/ui/santa-27.png \
+	gui/qt/pixmaps/saffron/dark/ui/santa-32.png \
+	gui/qt/pixmaps/saffron/dark/ui/santa-36.png \
 	gui/qt/pixmaps/saffron/light/app/saffron-128.png \
 	gui/qt/pixmaps/saffron/light/app/saffron-16.png \
 	gui/qt/pixmaps/saffron/light/app/saffron-20.png \
@@ -493,6 +501,41 @@ libqt_plugin_la_RES = \
 	gui/qt/pixmaps/saffron/light/ui/saffron-mark-32.png \
 	gui/qt/pixmaps/saffron/light/ui/saffron-mark-36.png \
 	gui/qt/pixmaps/saffron/light/ui/saffron-mark.svg \
+	gui/qt/pixmaps/saffron/light/ui/santa-18.png \
+	gui/qt/pixmaps/saffron/light/ui/santa-22.png \
+	gui/qt/pixmaps/saffron/light/ui/santa-23.png \
+	gui/qt/pixmaps/saffron/light/ui/santa-27.png \
+	gui/qt/pixmaps/saffron/light/ui/santa-32.png \
+	gui/qt/pixmaps/saffron/light/ui/santa-36.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-14.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-16.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-18.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-20.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-21.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-24.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-25.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-28.png \
+	gui/qt/pixmaps/saffron/holiday/bauble-32.png \
+	gui/qt/pixmaps/saffron/holiday/pile-100.png \
+	gui/qt/pixmaps/saffron/holiday/pile-125.png \
+	gui/qt/pixmaps/saffron/holiday/pile-150.png \
+	gui/qt/pixmaps/saffron/holiday/pile-175.png \
+	gui/qt/pixmaps/saffron/holiday/pile-200.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-body-100.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-body-125.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-body-150.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-body-175.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-body-200.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-sway-100.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-sway-125.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-sway-150.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-sway-175.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-sway-200.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-wave-100.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-wave-125.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-wave-150.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-wave-175.png \
+	gui/qt/pixmaps/saffron/holiday/snowman-wave-200.png \
 	gui/qt/pixmaps/sample_skins.png \
 	gui/qt/pixmaps/slower.svg \
 	gui/qt/pixmaps/slower2.svg \
@@ -568,6 +611,7 @@ libqt_plugin_la_RES = \
 	gui/qt/pixmaps/redesign/chevron_left.svg \
 	gui/qt/pixmaps/redesign/chevron_right.svg \
 	gui/qt/pixmaps/redesign/close.svg \
+	gui/qt/pixmaps/redesign/ac_unit.svg \
 	gui/qt/pixmaps/redesign/code.svg \
 	gui/qt/pixmaps/redesign/compress.svg \
 	gui/qt/pixmaps/redesign/construction.svg \

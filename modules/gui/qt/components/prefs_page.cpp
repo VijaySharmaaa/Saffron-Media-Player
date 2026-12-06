@@ -43,12 +43,14 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPainter>
+#include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSpinBox>
 #include <QStackedWidget>
 #include <QStyledItemDelegate>
+#include <QTimer>
 #include <QTreeView>
 #include <QVBoxLayout>
 
@@ -779,6 +781,20 @@ void PrefsPage::showSection( int i )
         edited[i] = false;
     }
     stack->setCurrentWidget( panels[i] );
+}
+
+void PrefsPage::reveal( const QString &name )
+{
+    QWidget *panel = stack->currentWidget();
+    QScrollArea *scroller = panel ? panel->findChild<QScrollArea *>() : NULL;
+    QPointer<QWidget> target = panel ? panel->findChild<QWidget *>( name ) : NULL;
+    if( !scroller || !target )
+        return;
+    /* once laid out: the panel may have been built just now */
+    QTimer::singleShot( 0, scroller, [scroller, target]() {
+        if( target )
+            scroller->ensureWidgetVisible( target, 0, 0 );
+    } );
 }
 
 void PrefsPage::setNarrow( bool b )

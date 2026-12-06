@@ -56,6 +56,8 @@ public slots:
     void rebuild( bool all = true );
     /* fields at the XS width (the window is narrow) */
     void setNarrow( bool );
+    /* scroll the section shown to its widget of that name */
+    void reveal( const QString &name );
 
 signals:
     /* Cancel or Save: back to where the preferences were opened from */

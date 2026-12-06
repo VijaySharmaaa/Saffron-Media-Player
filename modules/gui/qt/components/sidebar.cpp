@@ -374,6 +374,14 @@ Sidebar::Sidebar( intf_thread_t *p_intf, QWidget *parent )
     connect( Theme::instance(), &Theme::changed, this, [this]() { update(); } );
 }
 
+void Sidebar::revealPreference( int section, const QString &name )
+{
+    if( QAbstractButton *b = sections->button( section ) )
+        b->setChecked( true );
+    prefsPage->showSection( section );
+    prefsPage->reveal( name );
+}
+
 void Sidebar::showPage( int i )
 {
     if( i >= 0 && i < PageCount )

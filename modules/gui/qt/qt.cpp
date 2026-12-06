@@ -201,6 +201,10 @@ static void ShowDialog   ( intf_thread_t *, int, int, intf_dialog_args_t * );
 
 #define VOLUME_MAX_TEXT N_( "Maximum Volume displayed" )
 
+/* HOLIDAY_SPEC.md: the seasonal effects, on from Dec 15 to Jan 3 */
+#define HOLIDAY_TEXT N_( "Celebrate the holidays" )
+#define HOLIDAY_LONGTEXT N_( "On from Dec 15 to Jan 3 \xC2\xB7 you can switch it off from the player" )
+
 #define AUTORAISE_ON_PLAYBACK_TEXT N_( "When to raise the interface" )
 #define AUTORAISE_ON_PLAYBACK_LONGTEXT N_( "This option allows the interface to be raised automatically " \
     "when a video/audio playback starts, or never." )
@@ -331,6 +335,8 @@ vlc_module_begin ()
               QT_BGCONE_EXPANDS_LONGTEXT, true )
 
     add_bool( "qt-icon-change", true, ICONCHANGE_TEXT, ICONCHANGE_LONGTEXT, true )
+
+    add_bool( "qt-holiday", true, HOLIDAY_TEXT, HOLIDAY_LONGTEXT, false )
 
     add_integer_with_range( "qt-max-volume", 200, 60, 300, VOLUME_MAX_TEXT, VOLUME_MAX_TEXT, true)
 

@@ -23,11 +23,13 @@
 #include "seekstyle.hpp"
 #include "util/input_slider.hpp"
 #include "util/theme.hpp"
+#include "components/holiday_effects.hpp"
 
 #include <QProxyStyle>
 #include <QStyleFactory>
 #include <QStyleOptionSlider>
 #include <QPainter>
+#include <QtMath>
 #include <QDebug>
 
 
@@ -59,6 +61,29 @@ int SeekStyle::pixelMetric( PixelMetric metric, const QStyleOption *option, cons
     }
 
     return QProxyStyle::pixelMetric( metric, option, widget );
+}
+
+/* one period of the stripes both ways: 2 stripes along the diagonal */
+static QPixmap caneTile( int stripe, qreal dpr )
+{
+    namespace H = RedesignTokens::Holiday;
+    static QPixmap tile;
+    const int side = qRound( 2 * stripe * M_SQRT2 );
+    if( tile.width() != qRound( side * dpr ) || tile.devicePixelRatio() != dpr )
+    {
+        tile = QPixmap( QSize( side, side ) * dpr );
+        tile.setDevicePixelRatio( dpr );
+        const qreal period = side / 2.;
+        QLinearGradient cane( 0, 0, period, period );
+        cane.setSpread( QGradient::RepeatSpread );
+        cane.setColorAt( 0, QColor::fromRgba( H::CaneRed ) );
+        cane.setColorAt( .499, QColor::fromRgba( H::CaneRed ) );
+        cane.setColorAt( .5, QColor::fromRgba( H::CaneWhite ) );
+        cane.setColorAt( 1, QColor::fromRgba( H::CaneWhite ) );
+        QPainter p( &tile );
+        p.fillRect( QRectF( 0, 0, side, side ), cane );
+    }
+    return tile;
 }
 
 void SeekStyle::drawComplexControl( ComplexControl cc, const QStyleOptionComplex *option, QPainter *painter, const QWidget *widget ) const
@@ -117,10 +142,21 @@ void SeekStyle::drawComplexControl( ComplexControl cc, const QStyleOptionComplex
         painter->drawRoundedRect( QRectF( bar.left(), bar.top(), bar.width() * slideroptions->buffering,
                                           track ), radius, radius );
     }
+    namespace H = RedesignTokens::Holiday;
+    const bool holiday = ::Holiday::on() && enabled;
     if( sliderPos > 0 )
     {
-        painter->setBrush( enabled ? theme->color( Theme::AccentFill )
-                                   : theme->ink( RedesignTokens::InkAlpha::ToggleOff ) );
+        QBrush played( enabled ? theme->color( Theme::AccentFill )
+                               : theme->ink( RedesignTokens::InkAlpha::ToggleOff ) );
+        if( holiday )
+        {
+            /* HOLIDAY_SPEC: a candy cane, 45 degree stripes 7 px wide; a
+             * tile made once, as the bar repaints at every frame of play */
+            played = QBrush( caneTile( theme->px( H::CaneStripe ),
+                                       widget ? widget->devicePixelRatioF() : 1 ) );
+            played.setTransform( QTransform::fromTranslate( bar.left(), bar.top() ) );
+        }
+        painter->setBrush( played );
         painter->drawRoundedRect( QRectF( bar.left(), bar.top(), sliderPos, track ), radius, radius );
     }
 
@@ -139,6 +175,18 @@ void SeekStyle::drawComplexControl( ComplexControl cc, const QStyleOptionComplex
         const qreal knob = theme->metric( hover ? Theme::SeekKnobHover : Theme::SeekKnob ) / 2.;
         const qreal halo = knob + theme->px( RedesignTokens::Deck::KnobHalo );
         const QPointF centre( bar.left() + sliderPos, bar.center().y() );
+        if( holiday )
+        {
+            /* a glossy bauble with a gold cap (its picture), its sphere on the knob */
+            const qreal dpr = widget ? widget->devicePixelRatioF() : 1;
+            const QPixmap ball = ::Holiday::picture( QStringLiteral( "bauble" ), qCeil( 2 * knob * dpr ) );
+            const qreal side = 2 * knob * H::BaubleView / H::BaubleSphere;
+            const QRectF target( centre.x() - side * H::BaubleCX / H::BaubleView,
+                                 centre.y() - side * H::BaubleCY / H::BaubleView, side, side );
+            painter->setRenderHint( QPainter::SmoothPixmapTransform );
+            painter->drawPixmap( target, ball, QRectF( ball.rect() ) );
+            return;
+        }
         painter->setBrush( theme->color( Theme::AccentKnobHalo ) );
         painter->drawEllipse( centre, halo, halo );
         painter->setBrush( theme->color( Theme::SeekKnobFill ) );

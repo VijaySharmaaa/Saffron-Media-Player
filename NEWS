@@ -4,15 +4,28 @@ Saffron media player release notes
 Saffron media player is based on VLC media player 3.0.25. Unofficial; not
 affiliated with or endorsed by VideoLAN.
 
-Saffron 1.0.2 (based on VLC media player 3.0.25):
--------------------------------------------------
+Saffron 1.1 (based on VLC media player 3.0.25):
+-----------------------------------------------
 
+ * Christmas theme, from December 15 to January 3: snow falls around the
+   video (light in the morning, heavier as the day goes on, never over a
+   playing video or in full screen), a waving snowman and a snow pile sit
+   under the controls, the progress bar becomes a candy cane with a bauble
+   for its knob, and Santa appears in the title bar. A greeting shows once
+   a season. Preferences > Interface > Celebrate the holidays turns it all
+   off. The snow is drawn by the graphics card and moves with each screen
+   refresh; it stops while the window is minimised, the screen is off or
+   the computer is locked
+ * A video opened from File Explorer or the command line starts on the
+   player page instead of showing Home first
  * The installer no longer adds the "skinned" and "reset preferences and
    cache files" entries to the Start menu, and removes the ones older
    versions added. Their names looked like the player's own entry, so they
    were easy to pin by mistake; a pinned reset entry wiped all settings and
    closed at once. Preferences > Reset Preferences still resets the
    settings, and Preferences > Interface still switches to the skinned look
+ * Play and pause flash their icon in the middle of the video, growing and
+   fading out as on YouTube, instead of a paused badge that stayed
  * Continue playback and Continue watching resume 10 seconds before the
    point where you stopped, so you pick up the scene again; a file stopped
    in its first 10 seconds starts from the beginning
@@ -25,6 +38,9 @@ Saffron 1.0.2 (based on VLC media player 3.0.25):
  * As a video starts, a stale copy of the controls no longer shows above
    the real ones, and the controls no longer cut off the volume percentage
    until the window is resized
+ * Closing the window right as a video starts no longer leaves Saffron
+   running hidden (a hang in quitting), where it took every video opened
+   from File Explorer afterwards
  * Leaving full screen puts a maximised window straight back edge to edge,
    with a short cross-fade instead of passing through its normal size (it could
    also stay at its normal size while marked maximised), and restoring it

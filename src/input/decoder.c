@@ -570,6 +570,8 @@ static picture_t *vout_new_buffer( decoder_t *p_dec )
     return vout_GetPicture( p_owner->p_vout );
 }
 
+static int DecoderTimedWait( decoder_t *, vlc_tick_t );
+
 static subpicture_t *spu_new_buffer( decoder_t *p_dec,
                                      const subpicture_updater_t *p_updater )
 {
@@ -587,7 +589,11 @@ static subpicture_t *spu_new_buffer( decoder_t *p_dec,
         if( p_vout )
             break;
 
-        msleep( DECODER_SPU_VOUT_WAIT_DURATION );
+        /* woken when the decoder is flushed or deleted: a quit or a stop
+         * no longer waits out the attempts (6 s) for a video output that
+         * will not come */
+        if( DecoderTimedWait( p_dec, mdate() + DECODER_SPU_VOUT_WAIT_DURATION ) )
+            break;
     }
 
     if( !p_vout )

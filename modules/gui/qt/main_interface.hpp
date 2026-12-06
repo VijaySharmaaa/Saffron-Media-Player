@@ -70,6 +70,7 @@ class NowPlayingInfo;
 class NowPlayingBar;
 class AudioModePage;
 class MiniPlayer;
+class HolidayEffects;
 struct vout_window_t;
 
 class MainInterface : public QVLCMW
@@ -144,6 +145,7 @@ protected:
     void dragMoveEvent( QDragMoveEvent * ) Q_DECL_OVERRIDE;
     void dragLeaveEvent( QDragLeaveEvent * ) Q_DECL_OVERRIDE;
     void closeEvent( QCloseEvent *) Q_DECL_OVERRIDE;
+    void finishClose();   /* the video window released, then the quit */
     void keyPressEvent( QKeyEvent *) Q_DECL_OVERRIDE;
     void keyReleaseEvent( QKeyEvent *) Q_DECL_OVERRIDE;
     void wheelEvent( QWheelEvent * ) Q_DECL_OVERRIDE;
@@ -228,6 +230,7 @@ protected:
     NowPlayingBar       *nowPlayingBar;
     AudioModePage       *audioPage;
     MiniPlayer          *miniPlayer;
+    HolidayEffects      *holiday;     ///< the season's decorations
     //VisualSelector      *visualSelector;
 
     /* resume panel */
@@ -275,6 +278,7 @@ protected:
     bool                 b_statusbarVisible;
     bool                 b_nowPlayingSeen;      ///< something played: the bar can show
     bool                 b_browsing;            ///< library picked during playback
+    bool                 b_closing;             ///< closed: waiting for playback to stop
     bool                 b_audioModeCheck;      ///< new input: audio mode when audio-only
 
     static const Qt::Key kc[10]; /* easter eggs */

@@ -18,6 +18,7 @@ Output in ./assets/:
   <theme>/ui/saffron-mark-<n>.png      the flat mark at the title bar's sizes
   web/favicon.ico, web/saffron-144-<theme>.png (shown at 48 CSS px, by prefers-color-scheme)
   preview.png                         both themes side by side
+  holiday/..., <theme>/ui/santa-<n>.png  the holiday season's pictures: see holiday_assets.py
 """
 import json
 import os
@@ -25,6 +26,8 @@ import shutil
 import subprocess
 import tempfile
 from PIL import Image
+
+import holiday_assets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'assets')
@@ -197,6 +200,7 @@ def main():
     jobs.append((inst, p('installer', 'saffron-branding.png'), 164, 314))
     for pct, (w, h) in INSTALLER_SIZES.items():
         jobs.append((inst, p('installer', 'saffron-branding-%d.png' % pct), w, h))
+    jobs += holiday_assets.jobs(OUT)
     render(jobs)
 
     for th, t in THEMES.items():

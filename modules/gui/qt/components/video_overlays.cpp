@@ -39,6 +39,7 @@
 #include <QKeyEvent>
 #include <QLinearGradient>
 #include <QPainter>
+#include <QtMath>
 #include <QStyle>
 #include <QWindow>
 #include <QVariantAnimation>
@@ -50,30 +51,52 @@ namespace V = RedesignTokens::VideoOverlay;
 
 namespace
 {
-    /* The badge itself: a real button, for the click and screen readers */
-    class BadgeButton : public QAbstractButton
+    /* The play/pause flash: a dark circle with the icon, drawn at scale
+     * around the centre of a window big enough for its largest size */
+    class BezelFace : public QWidget
     {
     public:
-        explicit BadgeButton( QWidget *parent ) : QAbstractButton( parent ), scale( 1. ) {}
-        qreal scale;    /* the pop's, PopFromPercent .. 1 */
+        explicit BezelFace( QWidget *parent )
+            : QWidget( parent ), scale( 1. ), opacity( 0. ), icon( RedesignIcons::IconPlay ) {}
+        qreal scale, opacity;
+        const char *icon;
 
     protected:
         void paintEvent( QPaintEvent * ) Q_DECL_OVERRIDE
         {
             Theme *t = Theme::instance();
             QPainter p( this );
-            p.setRenderHint( QPainter::Antialiasing );
-            const QPointF c = QRectF( rect() ).center();
-            p.translate( c );
+            p.setRenderHints( QPainter::Antialiasing | QPainter::SmoothPixmapTransform );
+            p.setOpacity( opacity );
+            /* circle and glyph under one float transform: they grow together,
+             * not the glyph in whole-pixel steps against a smooth circle */
+            p.translate( QRectF( rect() ).center() );
             p.scale( scale, scale );
-            p.translate( -c );
-            p.setPen( t->ink( V::BadgeBorderAlpha ) );  /* a line width: not scaled */
+            const qreal r = t->metric( Theme::PausedBadge ) / 2.;
+            p.setPen( Qt::NoPen );
             p.setBrush( t->color( Theme::PausedBadgeBg ) );
-            p.drawEllipse( QRectF( rect() ).adjusted( .5, .5, -.5, -.5 ) );
-            const int g = t->px( V::BadgeGlyph );
-            t->icon( RedesignIcons::IconPlay, Theme::OnVideo, QSize( g, g ) )
-                .paint( &p, QRect( rect().center() - QPoint( g / 2, g / 2 ), QSize( g, g ) ) );
+            p.drawEllipse( QPointF(), r, r );
+            const qreal g = t->px( V::BadgeGlyph );
+            p.drawPixmap( QRectF( -g / 2., -g / 2., g, g ), glyph(), QRectF( glyph().rect() ) );
         }
+
+    private:
+        /* the glyph rendered once at its largest size on this screen, so the
+         * scale only ever shrinks it */
+        const QPixmap &glyph()
+        {
+            Theme *t = Theme::instance();
+            const int side = qCeil( t->px( V::BadgeGlyph ) * V::BezelGrowPercent / 100.
+                                    * devicePixelRatioF() );
+            if( cachedIcon != icon || cached.width() != side )
+            {
+                cached = t->icon( icon, Theme::OnVideo, QSize( side, side ) ).pixmap( side, side );
+                cachedIcon = icon;
+            }
+            return cached;
+        }
+        QPixmap cached;
+        const char *cachedIcon = NULL;
     };
 
     /* The header's round back button, white on the video in both themes */
@@ -174,43 +197,44 @@ QRect videoPictureRect( intf_thread_t *p_intf, const QRect &area )
  * Paused badge
  **********************************************************************/
 PausedBadge::PausedBadge( intf_thread_t *_p_intf, QWidget *owner, QWidget *video )
-    : OverlayWindow( owner, TakeInput ), p_intf( _p_intf ), im( THEMIM->getIM() ), wanted( false )
+    : OverlayWindow( owner ), p_intf( _p_intf ), im( THEMIM->getIM() ),
+      lastStatus( THEMIM->getIM()->playingStatus() )
 {
-    BadgeButton *badge = new BadgeButton( this );
-    button = badge;
-    button->setFocusPolicy( Qt::NoFocus );
-    button->setAccessibleName( qtr( "Play" ) );
-    button->setToolTip( qtr( "Play" ) );
-    button->setProperty( "hotkey", QByteArray( "key-play-pause" ) );
-    watchHotkey( p_intf, button );
-    connect( button, &QAbstractButton::clicked, THEMIM, &MainInputManager::play );
+    BezelFace *f = new BezelFace( this );
+    face = f;
 
-    pop = new QVariantAnimation( this );
-    pop->setStartValue( 0. );
-    pop->setEndValue( 1. );
-    pop->setEasingCurve( enterCurve() );
-    connect( pop, &QVariantAnimation::valueChanged, this, [this, badge]( const QVariant &v ) {
+    /* pops in a little small, eases out to its largest; holds, then fades */
+    bezel = new QVariantAnimation( this );
+    bezel->setStartValue( 0. );
+    bezel->setEndValue( 1. );
+    connect( bezel, &QVariantAnimation::valueChanged, this, [this, f]( const QVariant &v ) {
+        static const QEasingCurve grow( QEasingCurve::OutCubic ), fade( QEasingCurve::InOutQuad );
         const qreal t = v.toReal();
-        setWindowOpacity( t );
-        badge->scale = ( V::PopFromPercent + ( 100 - V::PopFromPercent ) * t ) / 100.;
-        badge->update();
+        const qreal from = V::BezelFromPercent / 100., to = V::BezelGrowPercent / 100.;
+        f->scale = from + ( to - from ) * grow.valueForProgress( t );
+        const qreal hold = V::BezelHoldPercent / 100.;
+        f->opacity = t < hold ? 1. : 1. - fade.valueForProgress( ( t - hold ) / ( 1. - hold ) );
+        f->update();
     } );
+    connect( bezel, &QVariantAnimation::finished, this, &QWidget::hide );
 
     host = new OverlayHost( video, this );
     connect( host, &OverlayHost::changed, this, &PausedBadge::place );
-    connect( im, &InputManager::playingStatusChanged, this, [this]() { refresh(); } );
-    connect( im, &InputManager::voutChanged, this, [this]() { refresh(); } );
-    refresh();
+    connect( im, &InputManager::playingStatusChanged, this, &PausedBadge::statusChanged );
+    /* its native window now, not on the first flash's first frame */
+    create();
 }
 
-void PausedBadge::refresh()
+void PausedBadge::statusChanged( int status )
 {
-    const bool now = im->playingStatus() == PAUSE_S && im->hasVideo();
-    if( now == wanted )
+    const int previous = lastStatus;
+    lastStatus = status;
+    /* a toggle only: not a video starting or ending */
+    if( !( ( previous == PLAYING_S && status == PAUSE_S )
+        || ( previous == PAUSE_S && status == PLAYING_S ) ) || !im->hasVideo() )
         return;
-    wanted = now;
     /* the hotkeys module put its play or pause icon on the video (OSD
-     * channel) just before this change; the badge says it instead, when
+     * channel) just before this change; the flash says it instead, when
      * its video shows (not in the mini player).
      * shortcut: the icon may show for a frame before the flush, upgrade
      * with a core option to skip the play/pause OSD icon */
@@ -221,34 +245,34 @@ void PausedBadge::refresh()
             vout_FlushSubpictureChannel( vout, VOUT_SPU_CHANNEL_OSD );
         vlc_object_release( vout );
     }
-    pop->stop();
     const int ms = Theme::instance()->duration( Theme::PausedBadgeFade );
-    if( wanted && ms )
+    bezel->stop();
+    if( !shown || !ms )   /* Windows animations off: no flash */
     {
-        pop->setDuration( ms );
-        pop->start();   /* from transparent: before place() shows it */
+        hide();
+        return;
     }
+    static_cast<BezelFace *>( face )->icon = status == PAUSE_S ? RedesignIcons::IconPause
+                                                               : RedesignIcons::IconPlay;
+    bezel->setDuration( ms );
+    bezel->start();
     place();
 }
 
 void PausedBadge::place()
 {
-    if( !wanted || !host->targetShown() )
+    if( bezel->state() != QAbstractAnimation::Running || !host->targetShown() )
     {
-        pop->stop();
+        bezel->stop();
         hide();
         return;
     }
-    if( pop->state() != QAbstractAnimation::Running )
-    {
-        setWindowOpacity( 1. );
-        static_cast<BadgeButton *>( button )->scale = 1.;
-    }
-    const int d = Theme::instance()->metric( Theme::PausedBadge );
-    /* centred on what an XS drawer leaves of the video */
+    /* room for the circle at its largest, centred on what an XS drawer
+     * leaves of the video */
+    const int d = Theme::instance()->metric( Theme::PausedBadge ) * V::BezelGrowPercent / 100;
     setGeometry( QRect( uncovered( host->targetRect() ).center() - QPoint( d / 2, d / 2 ),
                         QSize( d, d ) ) );
-    button->setGeometry( rect() );
+    face->setGeometry( rect() );
     show();
 }
 

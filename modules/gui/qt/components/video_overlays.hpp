@@ -54,22 +54,23 @@ bool currentVideoFormat( intf_thread_t *, video_format_t * );
  * fill and border over the whole widget, rounded by radius */
 void paintDeckGlass( QWidget *, int radius );
 
-/* Centre of the video while it is paused; a click resumes. */
+/* Centre of the video as play and pause toggle, as YouTube does: the icon of
+ * the new state in a dark circle that grows and fades out. Clicks pass. */
 class PausedBadge : public OverlayWindow
 {
 public:
     PausedBadge( intf_thread_t *, QWidget *owner, QWidget *video );
 
 private:
-    void refresh();
+    void statusChanged( int );
     void place();
 
     intf_thread_t *p_intf;
     InputManager *im;
     OverlayHost *host;
-    QAbstractButton *button;
-    QVariantAnimation *pop;
-    bool wanted;
+    QWidget *face;
+    QVariantAnimation *bezel;
+    int lastStatus;
 };
 
 /* Ring, "Buffering... N%" and the media's URL over the player view, while

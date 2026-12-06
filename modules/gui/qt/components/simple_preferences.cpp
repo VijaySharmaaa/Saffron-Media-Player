@@ -31,6 +31,7 @@
 #include "components/simple_preferences.hpp"
 #include "components/preferences_widgets.hpp"
 #include "util/theme.hpp"
+#include "components/holiday_effects.hpp"   /* the season's dates */
 
 #include <vlc_config_cat.h>
 #include <vlc_configuration.h>
@@ -41,6 +42,9 @@
 #include <QButtonGroup>
 #include <QSignalMapper>
 #include <QVBoxLayout>
+#include <QGroupBox>
+#include <QCheckBox>
+#include <QLabel>
 #include <QScrollArea>
 #include <QHeaderView>
 
@@ -897,6 +901,28 @@ SPrefsPanel::SPrefsPanel( intf_thread_t *_p_intf, QWidget *_parent,
             CONFIG_GENERIC( "qt-recentplay-filter", String, ui.filterLabel,
                     recentlyPlayedFilters );
             CONFIG_GENERIC( "qt-auto-raise", IntegerList, ui.autoRaiseLabel, autoRaiseComboBox );
+
+            /* HOLIDAY_SPEC: the seasonal effects, one switch; out of season
+             * the group stays, with its dates, so it can be set ahead */
+            {
+                QGroupBox *holidayBox = new QGroupBox( qtr( "Seasonal effects" ) );
+                holidayBox->setObjectName( "holidayGroup" );
+                QVBoxLayout *holidayLayout = new QVBoxLayout( holidayBox );
+                QCheckBox *master = new QCheckBox( qtr( "Celebrate the holidays" ) );
+                holidayLayout->addWidget( master );
+                if( !::Holiday::inSeason( ::Holiday::today() ) )
+                {
+                    QLabel *dates = new QLabel( qtr( "Christmas \xC2\xB7 Dec 15 \xE2\x80\x93 Jan 3" ) );
+                    dates->setWordWrap( true );
+                    holidayLayout->addWidget( dates );
+                }
+                if( ( p_config = config_FindConfig( "qt-holiday" ) ) )
+                {
+                    controls.append( new BoolConfigControl( VLC_OBJECT( p_intf ), p_config, NULL, master ) );
+                    master->setProperty( "vlcOption", "qt-holiday" );
+                }
+                ui.verticalLayout->insertWidget( ui.verticalLayout->count() - 1, holidayBox );
+            }
 
         END_SPREFS_CAT;
 

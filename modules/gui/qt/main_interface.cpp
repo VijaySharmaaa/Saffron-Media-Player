@@ -49,6 +49,8 @@
 #include "components/sidebar.hpp"               // Sidebar
 #include "components/now_playing.hpp"           // now-playing bar, audio mode, mini player
 #include "components/spectrum.hpp"              // SpectrumWidget::setTap
+#include "components/holiday_effects.hpp"       // HolidayEffects
+#include "components/simple_preferences.hpp"    // SPrefsInterface
 #include "util/breakpoints.hpp"                 // BreakpointWatcher
 #include "dialogs/firstrun.hpp"                 // First Run
 #include "dialogs/playlist.hpp"                 // PlaylistDialog
@@ -91,6 +93,7 @@
 #endif
 
 #include <QTimer>
+#include <QElapsedTimer>
 
 #include <vlc_actions.h>                    /* Wheel event */
 #include <vlc_vout_display.h>               /* vout_thread_t and VOUT_ events */
@@ -137,6 +140,13 @@ namespace
              && n->isVisible() && n->isEnabled() )
                 return false;
         return true;
+    }
+
+    /* Goes to the player page as it starts (onInputChanged): a stream, which
+     * buffers there, or a video file, whose picture comes once it decodes */
+    bool startsOnPlayerPage( const char *uri )
+    {
+        return uri && ( strncmp( uri, "file://", 7 ) || Thumbnailer::isVideo( qfu( uri ) ) );
     }
 
     bool isArrow( int key )
@@ -204,6 +214,7 @@ MainInterface::MainInterface( intf_thread_t *_p_intf, bool customFrame ) : QVLCM
     nowPlayingBar        = NULL;
     audioPage            = NULL;
     miniPlayer           = NULL;
+    holiday              = NULL;
     stackCentralOldWidget= NULL;
     lastWinScreen        = NULL;
     sysTray              = NULL;
@@ -229,6 +240,7 @@ MainInterface::MainInterface( intf_thread_t *_p_intf, bool customFrame ) : QVLCM
     b_nowPlayingSeen     = false;
     i_minimalSidebarW    = 0;
     b_browsing           = false;
+    b_closing            = false;
     b_effectsAside       = false;
     b_audioModeCheck     = false;
 
@@ -275,6 +287,8 @@ MainInterface::MainInterface( intf_thread_t *_p_intf, bool customFrame ) : QVLCM
     /************
      * Menu Bar *
      ************/
+    /* the season dresses the title bar's mark, the seek bar and the deck */
+    ::Holiday::setOn( ::Holiday::inSeason( ::Holiday::today() ) && var_InheritBool( p_intf, "qt-holiday" ) );
     titleBar = new TitleBar( this );
     titleBar->setCaptionButtonsVisible( customFrame );
     setMenuWidget( titleBar );
@@ -476,6 +490,19 @@ MainInterface::MainInterface( intf_thread_t *_p_intf, bool customFrame ) : QVLCM
 
     b_interfaceFullScreen = isFullScreen();
 
+    /* media from the command line plays right after the interface starts:
+     * open on the player page then, not on Home until its input comes.
+     * shortcut: the first item, which a random order may not play first,
+     * upgrade if a wrong first page shows there */
+    playlist_Lock( THEPL );
+    playlist_item_t *first = THEPL->p_playing->i_children > 0
+                           ? THEPL->p_playing->pp_children[0] : NULL;
+    char *uri = first ? input_item_GetURI( first->p_input ) : NULL;
+    playlist_Unlock( THEPL );
+    if( startsOnPlayerPage( uri ) )
+        showTab( bgWidget );
+    free( uri );
+
     setVisible( !b_hideAfterCreation );
 
     /* Switch to minimal view if needed, must be called after the show() */
@@ -613,6 +640,8 @@ void MainInterface::createDecks( bool adv )
     mainLayout->insertWidget( deckRow, inputC );
     mainLayout->insertWidget( settings->value( "MainWindow/ToolbarPos", false ).toBool() ? 0 : deckRow + 1,
                               controls );
+    if( holiday )
+        holiday->setDeck( controls );
 }
 
 void MainInterface::createFSC()
@@ -631,6 +660,21 @@ void MainInterface::createImmersiveBar()
 
 void MainInterface::reloadPrefs()
 {
+    /* the master switch: Santa in the title bar, the deck's snowman and
+     * pile, the seek bars (FSC, immersive bar too) follow */
+    const bool holidayOn = ::Holiday::inSeason( ::Holiday::today() ) && var_InheritBool( p_intf, "qt-holiday" );
+    if( holidayOn != ::Holiday::on() )
+    {
+        ::Holiday::setOn( holidayOn );
+        titleBar->updateIcons();
+        if( holiday )
+            holiday->setDeck( controls );
+        foreach( QWidget *w, QApplication::allWidgets() )
+            if( w->inherits( "SeekSlider" ) )
+                w->update();
+    }
+    if( holiday )
+        holiday->reload();
     i_notificationSetting = var_InheritInteger( p_intf, "qt-notification" );
     b_pauseOnMinimize = var_InheritBool( p_intf, "qt-pause-minimized" );
     if( !var_InheritBool( p_intf, "qt-fs-controller" ) && fullscreenControls )
@@ -757,7 +801,7 @@ void MainInterface::onInputChanged( bool hasInput )
         input_item_t *item = input_GetItem( THEMIM->getInput() );
         char *uri = input_item_GetURI( item );
         QWidget *current = stackCentralW->currentWidget();
-        if( uri && ( strncmp( uri, "file://", 7 ) || Thumbnailer::isVideo( qfu( uri ) ) )
+        if( startsOnPlayerPage( uri )
          && !b_browsing && isLibraryPage( current )
          && current != sidebar->page( Sidebar::Preferences ) )
             /* a video output kept from the last input asks for no window
@@ -894,6 +938,13 @@ void MainInterface::createMainWidget( QSettings *creationSettings )
     /* Resize even if no-auto-resize, because we are at creation */
     resizeStack( stackWidgetsSizes[bgWidget].width(), stackWidgetsSizes[bgWidget].height() );
 
+    holiday = new HolidayEffects( p_intf, this, stackCentralW, videoWidget );
+    connect( holiday, &HolidayEffects::preferencesRequested, this, [this]() {
+        if( showPreferences() )
+            sidebar->revealPreference( SPrefsInterface, QStringLiteral( "holidayGroup" ) );
+        else
+            THEDP->prefsDialog();
+    } );
     createDecks( creationSettings->value( "MainWindow/adv-controls", false ).toBool() );
 
     /* Visualisation, disabled for now, they SUCK */
@@ -2666,16 +2717,52 @@ void MainInterface::wheelEvent( QWheelEvent *e )
     e->accept();
 }
 
+/* how long a close waits for playback to stop before the quit, and how often
+ * it looks (ms) */
+static const int QuitAfterStop = 3000, QuitStopPoll = 30;
+
 void MainInterface::closeEvent( QCloseEvent *e )
 {
 //  hide();
     if ( b_minimalView )
         setMinimalView( false );
+    /* Accept session quit. Otherwise we break the desktop mamager. */
+    e->accept();
+    if( b_closing )
+        return;
+    /* Playback stops first, while the video output still has its window:
+     * taken from a running output (the forced release in finishClose), the
+     * window could be gone under a frame being presented, or a decoder could
+     * wait for a picture never freed, and the quit hung in the core while
+     * the process stayed (closed right as an HEVC video started). The window
+     * goes now; the quit follows when the input has ended, or after
+     * QuitAfterStop ms. */
+    if( THEMIM->getIM()->hasInput() )
+    {
+        b_closing = true;
+        THEMIM->stop();
+        QElapsedTimer *since = new QElapsedTimer;
+        since->start();
+        QTimer *poll = new QTimer( this );
+        connect( poll, &QTimer::timeout, this, [this, poll, since]() {
+            if( THEMIM->getIM()->hasInput() && since->elapsed() < QuitAfterStop )
+                return;
+            poll->stop();
+            poll->deleteLater();
+            delete since;
+            finishClose();
+        } );
+        poll->start( QuitStopPoll );
+        return;
+    }
+    finishClose();
+}
+
+void MainInterface::finishClose()
+{
     if( videoWidget )
         releaseVideoSlot( true );
     emit askToQuit(); /* ask THEDP to quit, so we have a unique method */
-    /* Accept session quit. Otherwise we break the desktop mamager. */
-    e->accept();
 }
 
 bool MainInterface::eventFilter( QObject *obj, QEvent *event )

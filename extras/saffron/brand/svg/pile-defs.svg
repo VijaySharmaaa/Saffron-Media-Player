@@ -1,0 +1,5 @@
+<!-- The snow pile's gradients and texture filter, from the Saffron holiday design. -->
+<linearGradient id="pG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#eef3fa"/><stop offset="0.7" stop-color="#ccd7e7"/><stop offset="1" stop-color="#a6b5cc"/></linearGradient>
+          <linearGradient id="pB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6c4d9"/><stop offset="1" stop-color="#7f90ab"/></linearGradient>
+          <filter id="pF" x="-2%" y="-60%" width="104%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.045 0.3" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9 2.4" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0.58  0 0 0 0 0.66  0 0 0 0 0.8  1.5 0 0 0 -0.9" result="gs"/><feComposite in="gs" in2="d" operator="in" result="gi"/><feMerge><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge></filter>
+        

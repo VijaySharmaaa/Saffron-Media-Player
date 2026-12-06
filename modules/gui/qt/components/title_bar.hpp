@@ -63,6 +63,8 @@ public:
      * clicked() still comes from the keyboard and accessibility clients. */
     void setMaximizeHovered( bool );
     void toggleMaximized();
+    /* the icons again: the theme or the holiday mark changed */
+    void updateIcons();
 
 signals:
     /* The cone: "go to library" */
@@ -74,7 +76,6 @@ protected:
 
 private:
     QToolButton *addButton( const QString &name );
-    void updateIcons();
     void updateLayout();
 
     QWidget *window;

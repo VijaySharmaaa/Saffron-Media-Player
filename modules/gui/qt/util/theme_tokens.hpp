@@ -147,7 +147,7 @@ namespace RedesignTokens
         static const int SidebarBarW = 3, SidebarBarInset = 9, SidebarBarRadius = 2;
         static const int PagePadTop = 28, PagePadX = 32;
         static const int IconButton = 36, IconGlyph = 22;
-        static const int PlayDeck = 44, PlayNowBar = 36, PausedBadge = 76;
+        static const int PlayDeck = 44, PlayNowBar = 36, PausedBadge = 64;
         static const int NowPlayingBarH = 76;
         static const int SeekTrack = 4, SeekTrackHover = 6, SeekKnob = 14, SeekKnobHover = 16;
         static const int VolumeW = 140;
@@ -176,7 +176,8 @@ namespace RedesignTokens
         static const int MenuDrop = 140, Popover = 160, ContextMenu = 120;
         static const int DialogBackdrop = 180, Dialog = 200, PanelSlide = 220;
         static const int ViewChange = 240, Toast = 220, ToastHold = 2400;
-        static const int PausedBadge = 180, MiniPlayer = 240, DropTarget = 150;
+        /* PausedBadge: the play/pause flash, pop to fade */
+        static const int PausedBadge = 600, MiniPlayer = 240, DropTarget = 150;
         static const int SeekTick = 250, VolumeFill = 120, EqBand = 150, Toggle = 150, PlayPress = 100;
         static const int PlayPressScale = 92;   /* percent of its size while pressed */
         static const int ImmersiveIdle = 2500, ImmersiveFade = 300;
@@ -209,8 +210,11 @@ namespace RedesignTokens
     static const QRgb BufferingScrim = 0x99000000; /* 60 % over the last frame */
     namespace VideoOverlay
     {
-        static const int BadgeGlyph = 44, BadgeBorderAlpha = 38; /* ink 0.15 */
-        static const int PopFromPercent = 96;     /* the "pop" enter scales from 0.96 */
+        static const int BadgeGlyph = 34;
+        /* the play/pause flash: starts at BezelFromPercent of its size, eases
+         * out to BezelGrowPercent, solid for the first BezelHoldPercent of
+         * its time, then fades */
+        static const int BezelFromPercent = 90, BezelGrowPercent = 130, BezelHoldPercent = 35;
         static const int Ring = 48, RingWidth = 3, RingAlpha = 38; /* white 0.15 */
         static const int RingTurn = 900;          /* ms per turn (motion.spinner) */
         static const int BufferingGap = 14;
@@ -616,6 +620,94 @@ namespace RedesignTokens
         /* the installer: at most this big (and never more than the release
          * declares) */
         static const int UpdateMaxInstaller = 512 * 1024 * 1024;
+    }
+}
+
+/* Holiday effects (redesign/docs/HOLIDAY_SPEC.md, revision 2; values from the
+ * owner's Christmas player). Sizes in px at 96 dpi, times in ms. The snowman,
+ * the pile, the knob and Santa are pictures (pixmaps/saffron/holiday, from the
+ * brand pipeline's holiday_assets.py), whose geometry is repeated here. */
+namespace RedesignTokens
+{
+    namespace Holiday
+    {
+        /* the season, local date: Dec 15 through Jan 3 */
+        static const int StartMonth = 12, StartDay = 15, EndMonth = 1, EndDay = 3;
+        /* snow moves at the screen's ~60 fps: at 33 ms Windows ran the timer
+         * in 15.6 ms steps (frames 31 and 47 ms apart, a judder); 20 ms or
+         * less gets its precise timer */
+        static const int Frame = 16;
+        /* px: where a flake on the graphics card waits, out of sight */
+        static const int OffCanvas = 10000;
+        /* a change of the fall speed (the hour's amount easing in) larger
+         * than this gives every flake a new path */
+        static const int PathSlackPercent = 1;
+        /* ms between looks at the flakes the compositor moves */
+        static const int PathStep = 100;
+
+        /* snowfall: flakes at 1200 x 720, scaled by the area (at most
+         * AreaMaxPercent of it: a 4K window keeps the cost bounded) */
+        static const int SnowLight = 45, SnowHeavy = 150;
+        static const int RefW = 1200, RefH = 720, AreaMaxPercent = 250;
+        /* by the local time (minutes of the day): light at LightAt, rising
+         * to heavy at HeavyAt, heavy until HeavyUntil, back to light by
+         * LightAt; looked at every SnowCheck, a change eases in over SnowEase */
+        static const int LightAt = 6 * 60, HeavyAt = 21 * 60, HeavyUntil = 3 * 60;
+        static const int SnowCheck = 60000, SnowEase = 30000;
+        static const int SmallPercent = 55, MidPercent = 35;   /* the rest are large */
+        /* diameters in tenths of a px */
+        static const int SmallMin = 14, SmallMax = 28, MidMin = 28, MidMax = 54;
+        static const int LargeMin = 80, LargeMax = 170;
+        /* the time to fall one window height, per layer; heavy snow is faster */
+        static const int SmallFallMin = 15000, SmallFallMax = 23000;
+        static const int MidFallMin = 9000, MidFallMax = 14000;
+        static const int LargeFallMin = 5000, LargeFallMax = 8000;
+        static const int HeavySpeedPercent = 65;    /* of the fall time */
+        static const int DriftMin = 8, DriftMax = 34;   /* sideways sway, px */
+        static const int SwayMin = 3000, SwayMax = 7000;  /* one sway, ms */
+        static const int SmallAlpha = 90, MidAlpha = 85, LargeAlpha = 45;  /* percent */
+        static const QRgb Flake = 0xFFFFFFFF;
+        /* the light theme's flakes: white would vanish on its paper */
+        static const QRgb FlakeLight = 0xFF8FA3C0;
+
+        /* the snowman: the design's 100 x 130 view, 44 px per 100 units;
+         * its pictures add SnowmanPad* units around it (SnowmanViewW/H in
+         * all). The arm turns about (70, 62) by 0 -> -9 deg in 2.4 s, the
+         * scarf's end about (54, 57) by 0 -> 4 deg in 3.2 s. Placed at
+         * SnowmanAtPermille of the deck's width, on its bottom, in a free
+         * stretch between the controls. */
+        static const int SnowmanW = 44, SnowmanViewH = 165, SnowmanViewW = 140, SnowmanUnitsH = 130;
+        static const int SnowmanPadX = 20, SnowmanPadY = 15, SnowmanAtPermille = 317, SnowmanGap = 6;
+        static const int WaveX = 70, WaveY = 62, WaveDeg = 9, Wave = 2400;
+        static const int SwayX = 54, SwayY = 57, SwayDeg = 4, Sway = 3200;
+
+        /* the snow pile: a strip PileLen units long, one unit a px across
+         * and 30 units in PileH px high (the design's 1200 px window), with
+         * PileGlow px above for its glow. Its lumps are PileLumpMin + up to
+         * PileLumpRange units wide (holiday_assets.py's pile_path), so it
+         * can be cut at a lump's end; the right cap is the last PileCap */
+        static const int PileLen = 4000, PileCap = 46, PileH = 26, PileGlow = 8, PileUnitsH = 30;
+        static const int PileSeed = 23, PileLumpMin = 40, PileLumpRange = 50;
+        /* glints: the design's 26 sparkles, 2..10 px above the bottom, each
+         * flashing once per 3..8 s (at 88..100 % of its cycle) */
+        /* 1/100 degree: the snowman is redrawn once its arm or scarf has
+         * turned this far (a tenth of a pixel at the arm's tip) */
+        static const int TurnStepCentiDeg = 25;
+        /* the snowman and glints alone move on every n-th screen refresh */
+        static const int DecorEvery = 2;
+        static const int Glints = 26, GlintSize = 2, GlintGlow = 5;
+        static const int GlintBottomMin = 2, GlintBottomRange = 8, GlintEveryMin = 3000, GlintEveryRange = 5000;
+        static const int GlintFromPercent = 88, GlintPeakPercent = 94;
+
+        /* candy-cane seek bar; the knob is the bauble picture, the sphere
+         * BaubleSphere of its BaubleView units, centred at BaubleCX/CY */
+        static const QRgb CaneRed = 0xFFE63946, CaneWhite = 0xFFFFF6F0;
+        static const int CaneStripe = 7;
+        static const int BaubleView = 220, BaubleSphere = 100, BaubleCX = 110, BaubleCY = 95;
+
+        /* the greeting toast stays until closed, or this long */
+        static const int ToastHold = 12000;
+        static const int ToastClose = 28, ToastCloseGlyph = 16;
     }
 }
 

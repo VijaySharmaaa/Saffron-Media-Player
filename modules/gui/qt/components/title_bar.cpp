@@ -21,6 +21,7 @@
 #endif
 
 #include "components/title_bar.hpp"
+#include "components/holiday_effects.hpp"   /* the holiday mark */
 #include "util/theme.hpp"
 #include "util/customwidgets.hpp"   /* setStyleProperty */
 #include "util/redesign_icons.hpp"
@@ -168,7 +169,8 @@ void TitleBar::updateIcons()
     cone->setIconSize( coneSize );
     /* the flat mark of the theme's mode, rendered at the token's size for
      * each scale: a tile shrunk to 18 px leaves an 8 px glyph */
-    cone->setIcon( Theme::brandIcon( "ui/saffron-mark" ) );
+    /* in the holiday season, Santa Claus in its place (only here) */
+    cone->setIcon( Theme::brandIcon( ::Holiday::on() ? "ui/santa" : "ui/saffron-mark" ) );
     minButton->setIconSize( glyph );
     minButton->setIcon( t->icon( RedesignIcons::IconMinimize, Theme::Text2, glyph ) );
     QIcon close = t->icon( RedesignIcons::IconClose, Theme::Text2, glyph );

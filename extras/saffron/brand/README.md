@@ -5,6 +5,10 @@ drawn as vector art and rendered to the sizes the program needs.
 
 - `svg/` holds the hand-drawn pictures (holiday, easter egg, no-cover art,
   installer side picture). They open in any SVG editor.
+- `holiday_assets.py` renders the Christmas theme's pictures (the snowman in
+  three layers, the snow pile, the bauble knob and the Santa title-bar icon)
+  from `svg/snowman.svg`, `svg/pile-defs.svg` and its own shapes; `make_assets.py`
+  runs it.
 - `make_assets.py` generates the app icon, the in-app mark and the Preferences
   section icons from one set of shapes, renders everything with `render.js`,
   and writes the results to `assets/` next to it, including `saffron.ico`.

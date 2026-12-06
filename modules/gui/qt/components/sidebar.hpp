@@ -63,6 +63,8 @@ public slots:
     void goBack();
     /* The back row names where it goes: the library or the player */
     void setBackLabel( bool library );
+    /* In Preferences: a section, scrolled to its widget of that name */
+    void revealPreference( int section, const QString &name );
 
 public:
     /* The view Preferences was opened from, NULL for none */

@@ -160,6 +160,8 @@ static const char * const IconMore           = "more_horiz";
 static const char * const IconSubmenu        = "chevron_right";
 static const char * const IconInfo           = "info";
 static const char * const IconError          = "error";
+/* the holiday effects' button and greeting (HOLIDAY_SPEC.md) */
+static const char * const IconHoliday        = "ac_unit";
 
 /* Playlist context menu (outlined; Play and Shuffle reuse the menu names) */
 static const char * const IconShowFolder     = "folder_open";

@@ -6,7 +6,7 @@ Saffron media player is a modified version of VLC media player.
 Based on:  VLC media player 3.0.24 (3.0.x branch), upstream commit
            c128d1f15c3c858e452535b0573d38f22e91ff37
            https://code.videolan.org/videolan/vlc/-/tree/3.0.x
-Changed by: Vijay Sharma, 2026-11-10 to 2026-12-04
+Changed by: Vijay Sharma, 2026-11-10 to 2026-12-06
 
 As the GNU General Public License version 2 asks (section 2a), this file
 lists every file that was changed (M), added (A), deleted (D) or renamed (R)
@@ -319,6 +319,8 @@ Files:
   M	modules/gui/qt/components/epg/EPGView.cpp
   M	modules/gui/qt/components/extended_panels.cpp
   M	modules/gui/qt/components/extended_panels.hpp
+  A	modules/gui/qt/components/holiday_effects.cpp
+  A	modules/gui/qt/components/holiday_effects.hpp
   M	modules/gui/qt/components/info_panels.cpp
   M	modules/gui/qt/components/info_widgets.cpp
   M	modules/gui/qt/components/interface_widgets.cpp
@@ -416,6 +418,7 @@ Files:
   D	modules/gui/qt/pixmaps/prefs/spref_cone_Video_64.png
   A	modules/gui/qt/pixmaps/redesign/1x_mobiledata.svg
   A	modules/gui/qt/pixmaps/redesign/LICENSE
+  A	modules/gui/qt/pixmaps/redesign/ac_unit.svg
   A	modules/gui/qt/pixmaps/redesign/add.svg
   A	modules/gui/qt/pixmaps/redesign/album.svg
   A	modules/gui/qt/pixmaps/redesign/arrow_back.svg
@@ -584,6 +587,41 @@ Files:
   A	modules/gui/qt/pixmaps/saffron/dark/ui/saffron-mark-32.png
   A	modules/gui/qt/pixmaps/saffron/dark/ui/saffron-mark-36.png
   A	modules/gui/qt/pixmaps/saffron/dark/ui/saffron-mark.svg
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-18.png
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-22.png
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-23.png
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-27.png
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-32.png
+  A	modules/gui/qt/pixmaps/saffron/dark/ui/santa-36.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-14.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-16.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-18.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-20.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-21.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-24.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-25.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-28.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/bauble-32.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/pile-100.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/pile-125.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/pile-150.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/pile-175.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/pile-200.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-body-100.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-body-125.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-body-150.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-body-175.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-body-200.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-sway-100.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-sway-125.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-sway-150.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-sway-175.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-sway-200.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-wave-100.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-wave-125.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-wave-150.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-wave-175.png
+  A	modules/gui/qt/pixmaps/saffron/holiday/snowman-wave-200.png
   A	modules/gui/qt/pixmaps/saffron/light/app/saffron-128.png
   A	modules/gui/qt/pixmaps/saffron/light/app/saffron-16.png
   A	modules/gui/qt/pixmaps/saffron/light/app/saffron-20.png
@@ -624,6 +662,12 @@ Files:
   A	modules/gui/qt/pixmaps/saffron/light/ui/saffron-mark-32.png
   A	modules/gui/qt/pixmaps/saffron/light/ui/saffron-mark-36.png
   A	modules/gui/qt/pixmaps/saffron/light/ui/saffron-mark.svg
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-18.png
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-22.png
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-23.png
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-27.png
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-32.png
+  A	modules/gui/qt/pixmaps/saffron/light/ui/santa-36.png
   D	modules/gui/qt/pixmaps/sample_complete.png
   D	modules/gui/qt/pixmaps/sample_minimal.png
   M	modules/gui/qt/pixmaps/sample_skins.png
